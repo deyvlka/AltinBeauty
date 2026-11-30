@@ -1,0 +1,93 @@
+/* =====================================================================
+   SITE CONFIG — כל פרטי העסק, הטיפולים, המוצרים והחיבורים נמצאים כאן.
+   Every business detail, service, product and integration lives here.
+   Edit this file (not app.js) to change content.
+   Text fields that appear on the site are objects: { he, en, tr }.
+   ===================================================================== */
+window.SITE_CONFIG = {
+  defaultLang: 'he',               // 'he' | 'en' | 'tr'
+  languages: ['he', 'en', 'tr'],
+  currency: '₪',
+  phoneCountryCode: '972',          // used to turn 050-... into +97250... for WhatsApp
+
+  business: {
+    name: { he: 'Aura Beauty', en: 'Aura Beauty', tr: 'Aura Güzellik' },
+    tagline: { he: 'טיפוח עור וקוסמטיקה', en: 'Skin Care & Cosmetics', tr: 'Cilt Bakımı & Kozmetik' },
+    specialist: {
+      name: 'Selin Yılmaz',
+      firstName: 'Selin',
+      experience: {
+        he: '12+ שנות ניסיון באסתטיקה וטיפוח עור',
+        en: '12+ years of aesthetics & skin-care experience',
+        tr: '12+ Yıl Estetik & Cilt Bakımı Deneyimi'
+      }
+    },
+    area: { he: 'תל אביב', en: 'Tel Aviv', tr: 'Tel Aviv' },
+    address: {
+      he: 'רחוב דיזנגוף 100, תל אביב',
+      en: '100 Dizengoff St, Tel Aviv',
+      tr: 'Dizengoff Cad. No:100, Tel Aviv'
+    },
+    phone: '03-555-0199',
+    whatsapp: '050-555-0199',        // business WhatsApp number (shown + used for wa.me links)
+    email: 'hello@aura-beauty.example',
+    instagram: '',                   // e.g. 'https://instagram.com/aura.beauty'
+    mapsUrl: '',                     // Google Maps link to the studio
+    about: {
+      he: 'פרוטוקולים מודרניים לטיפוח העור ומוצרי המשך אישיים לבית — לעור בריא וזוהר.',
+      en: 'Modern skin-care protocols and personalised home-care products for healthy, radiant skin.',
+      tr: 'Modern cilt bakımı protokolleri ve kişiye özel ev devam ürünleri ile sağlıklı, ışıldayan bir cilt için yanınızdayız.'
+    }
+  },
+
+  // Default opening hours. In Supabase mode the admin panel overrides these.
+  // openDays: 0=Sunday ... 6=Saturday
+  schedule: { startHour: 9, endHour: 18, openDays: [0, 1, 2, 3, 4], slotMinutes: 60 },
+  reminderTime: '09:00',             // shown in admin; the actual sending runs in Make.com (docs/INTEGRATIONS.md)
+
+  services: [
+    { id: 'srv1', icon: 'fa-droplet', duration: 60, price: 450,
+      name: { he: 'טיפול פנים עמוק Hydrafacial', en: 'Hydrafacial Deep Cleansing Facial', tr: 'Hydrafacial Derin Cilt Bakımı' } },
+    { id: 'srv2', icon: 'fa-gem', duration: 60, price: 520,
+      name: { he: "טיפול קולגן אנטי-אייג'ינג", en: 'Anti-Aging Collagen Treatment', tr: 'Anti-Aging Kolajen Bakımı' } },
+    { id: 'srv3', icon: 'fa-hand-sparkles', duration: 45, price: 180,
+      name: { he: "לק ג'ל ומניקור רפואי", en: 'Gel Polish & Medical Manicure', tr: 'Kalıcı Oje & Medikal Manikür' } },
+    { id: 'srv4', icon: 'fa-eye', duration: 90, price: 280,
+      name: { he: 'הרמת ריסים ועיצוב', en: 'Silk Lash Lift & Styling', tr: 'İpek Kirpik Lifting & Tasarım' } },
+    { id: 'srv5', icon: 'fa-bolt', duration: 30, price: 250,
+      name: { he: 'הסרת שיער בלייזר (אזור)', en: 'Area Laser Hair Removal', tr: 'Bölgesel Lazer Epilasyon' } },
+    { id: 'srv6', icon: 'fa-wand-magic-sparkles', duration: 60, price: 400,
+      name: { he: 'פרוטוקול פיגמנטציה ואקנה', en: 'Pigmentation & Acne Protocol', tr: 'Leke & Akne Protokolü' } }
+  ],
+
+  // Base product catalogue. Products the admin adds in the panel are shown in addition to these.
+  products: [
+    { id: 'prd1', price: 189,
+      name: { he: 'סרום לחות היאלורוני טהור', en: 'Pure Hyaluronic Acid Hydrating Serum', tr: 'Saf Hyaluronik Asit Nem Serumu' },
+      desc: { he: 'פורמולה קלינית ללחות עמוקה בשכבות העור (30 מ"ל).', en: "Clinical formula delivering deep hydration to the skin's lower layers (30 ml).", tr: 'Cildin alt katmanlarına kadar yoğun nem sağlayan klinik formül (30 ml).' },
+      tag: { he: 'רב מכר', en: 'Best Seller', tr: 'Çok Satan' } },
+    { id: 'prd2', price: 210,
+      name: { he: 'קומפלקס ויטמין C להבהרה', en: 'Vitamin C Brightening Complex', tr: 'C Vitamini Aydınlatıcı Kompleks' },
+      desc: { he: 'מפחית מראה כתמים ומעניק לעור זוהר מיידי.', en: 'Reduces the look of dark spots and gives instant radiance.', tr: 'Leke görünümünü azaltır ve cilde anında parlaklık kazandırır.' },
+      tag: { he: 'המלצת המומחית', en: "Specialist's Pick", tr: 'Uzman Önerisi' } },
+    { id: 'prd3', price: 95,
+      name: { he: 'טונר מי ורדים אורגני', en: 'Organic Rose Water Toner', tr: 'Organik Isparta Gül Suyu Toniği' },
+      desc: { he: 'טונר מרגיע ומכווץ נקבוביות, 100% זיקוק טהור.', en: 'Soothing, pore-tightening toner — 100% pure distillation.', tr: 'Gözenekleri sıkılaştıran %100 saf distilasyon yatıştırıcı tonik.' },
+      tag: { he: 'טבעי', en: 'Natural', tr: 'Doğal' } },
+    { id: 'prd4', price: 160,
+      name: { he: 'קרם הגנה נגד כתמים SPF 50+', en: 'Anti-Spot Sunscreen SPF 50+', tr: 'Leke Karşıtı Güneş Koruyucu SPF 50+' },
+      desc: { he: 'הגנה גבוהה יומיומית על בסיס מים, ללא שאריות לבנות.', en: 'Water-based daily high protection with no white cast.', tr: 'Beyaz iz bırakmayan, su bazlı günlük yüksek koruma.' },
+      tag: { he: 'חדש', en: 'New', tr: 'Yeni' } }
+  ],
+
+  /* -------------------------------------------------------------------
+     INTEGRATIONS — leave empty to run in demo mode (data stays in the
+     visitor's browser only). See docs/INTEGRATIONS.md.
+     Only PUBLIC keys go here (Supabase anon key, EmailJS public key).
+     ------------------------------------------------------------------- */
+  integrations: {
+    supabase: { url: '', anonKey: '' },
+    whatsappWebhookUrl: '',          // Make.com / n8n / Zapier webhook that sends WhatsApp (and optionally email)
+    emailjs: { publicKey: '', serviceId: '', bookingTemplateId: '', orderTemplateId: '' }
+  }
+};

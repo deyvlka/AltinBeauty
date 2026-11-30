@@ -1,0 +1,27 @@
+/* Soft transitions & base colours (from the original design) */
+html { scroll-behavior: smooth; }
+body { background-color: #FAF7F5; color: #2A2625; }
+
+.glass-nav {
+    background: rgba(250, 247, 245, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(197, 143, 128, 0.2);
+}
+
+.fade-in { animation: fadeIn 0.35s ease-out forwards; }
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hebrew: Cormorant has no Hebrew glyphs, so the italic accent falls back to Frank Ruhl Libre.
+   Synthetic italic looks poor in Hebrew, so drop it there. */
+html[lang="he"] .italic { font-style: normal; }
+
+/* Language switcher active state */
+.lang-btn { color: #6E6562; }
+.lang-btn.active { background: #2A2625; color: #fff; }
+
+/* Hide horizontal scrollbar on the date strip but keep it scrollable */
+#date-pills-container { scrollbar-width: thin; }
