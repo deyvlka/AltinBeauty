@@ -20,8 +20,10 @@ body { background-color: #FAF7F5; color: #2A2625; }
 html[lang="he"] .italic { font-style: normal; }
 
 /* Language switcher active state */
-.lang-btn { color: #6E6562; }
-.lang-btn.active { background: #2A2625; color: #fff; }
+#lang-switcher { background: #DC2626; border-color: #DC2626; }
+.lang-btn { color: #fff; }
+.lang-btn:hover { background: rgba(255, 255, 255, 0.15); }
+.lang-btn.active { background: #fff; color: #DC2626; }
 
 /* Hide horizontal scrollbar on the date strip but keep it scrollable */
 #date-pills-container { scrollbar-width: thin; }
