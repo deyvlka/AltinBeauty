@@ -70,7 +70,7 @@ window.SITE_CONFIG = {
       name: { he: 'קומפלקס ויטמין C להבהרה', en: 'Vitamin C Brightening Complex', tr: 'C Vitamini Aydınlatıcı Kompleks' },
       desc: { he: 'מפחית מראה כתמים ומעניק לעור זוהר מיידי.', en: 'Reduces the look of dark spots and gives instant radiance.', tr: 'Leke görünümünü azaltır ve cilde anında parlaklık kazandırır.' },
       tag: { he: 'המלצת המומחית', en: "Specialist's Pick", tr: 'Uzman Önerisi' } },
-    { id: 'prd3', price: 95, image: 'https://images.unsplash.com/photo-1608248543809-b9fefc2e0f0b?w=800&h=800&fit=crop&q=80',
+    { id: 'prd3', price: 95, image: 'https://images.unsplash.com/photo-1788688602339-317d6876cdf8?w=800&h=800&fit=crop&q=80',
       name: { he: 'טונר מי ורדים אורגני', en: 'Organic Rose Water Toner', tr: 'Organik Isparta Gül Suyu Toniği' },
       desc: { he: 'טונר מרגיע ומכווץ נקבוביות, 100% זיקוק טהור.', en: 'Soothing, pore-tightening toner — 100% pure distillation.', tr: 'Gözenekleri sıkılaştıran %100 saf distilasyon yatıştırıcı tonik.' },
       tag: { he: 'טבעי', en: 'Natural', tr: 'Doğal' } },
