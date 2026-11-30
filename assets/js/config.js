@@ -62,11 +62,11 @@ window.SITE_CONFIG = {
 
   // Base product catalogue. Products the admin adds in the panel are shown in addition to these.
   products: [
-    { id: 'prd1', price: 189, image: 'https://images.unsplash.com/photo-1620916569874-aec35e5e0d4c?w=800&h=800&fit=crop&q=80',
+    { id: 'prd1', price: 189, image: 'https://images.unsplash.com/photo-1774772569470-b41fadf7eb55?w=800&h=800&fit=crop&q=80',
       name: { he: 'סרום לחות היאלורוני טהור', en: 'Pure Hyaluronic Acid Hydrating Serum', tr: 'Saf Hyaluronik Asit Nem Serumu' },
       desc: { he: 'פורמולה קלינית ללחות עמוקה בשכבות העור (30 מ"ל).', en: "Clinical formula delivering deep hydration to the skin's lower layers (30 ml).", tr: 'Cildin alt katmanlarına kadar yoğun nem sağlayan klinik formül (30 ml).' },
       tag: { he: 'רב מכר', en: 'Best Seller', tr: 'Çok Satan' } },
-    { id: 'prd2', price: 210, image: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800&h=800&fit=crop&q=80',
+    { id: 'prd2', price: 210, image: 'https://images.unsplash.com/photo-1777730611102-766b6e5ec3cd?w=800&h=800&fit=crop&q=80',
       name: { he: 'קומפלקס ויטמין C להבהרה', en: 'Vitamin C Brightening Complex', tr: 'C Vitamini Aydınlatıcı Kompleks' },
       desc: { he: 'מפחית מראה כתמים ומעניק לעור זוהר מיידי.', en: 'Reduces the look of dark spots and gives instant radiance.', tr: 'Leke görünümünü azaltır ve cilde anında parlaklık kazandırır.' },
       tag: { he: 'המלצת המומחית', en: "Specialist's Pick", tr: 'Uzman Önerisi' } },
