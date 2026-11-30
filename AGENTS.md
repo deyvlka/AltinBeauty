@@ -44,6 +44,11 @@ npx serve .        # or: python3 -m http.server 8000
 ```
 Open http://localhost:8000 (demo mode). Admin panel: header button, or `/#admin`.
 
+## Publishing
+- The live site is https://deyvlka.github.io/AltinBeauty/. `.github/workflows/deploy.yml` deploys it on every push to `main` (about 1 minute).
+- To publish a change: `git pull` first, then commit and `git push origin main`. Nothing else is needed.
+- Do not add or edit `?v=` on CSS/JS links in `index.html`; the deploy stamps them with the commit id so a normal refresh shows the newest version.
+
 ## Test checklist before committing
 - [ ] Switch he → en → tr: no missing keys (a missing key shows the raw key, e.g. `booking.title`).
 - [ ] Hebrew renders RTL and icons/margins sit on the correct side.
