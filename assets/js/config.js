@@ -11,7 +11,7 @@ window.SITE_CONFIG = {
   phoneCountryCode: '972',          // used to turn 050-... into +97250... for WhatsApp
 
   business: {
-    name: { he: 'Aura Beauty', en: 'Aura Beauty', tr: 'Aura Güzellik' },
+    name: { he: 'Altin Beauty', en: 'Altin Beauty', tr: 'Altin Beauty' },
     tagline: { he: 'טיפוח עור וקוסמטיקה', en: 'Skin Care & Cosmetics', tr: 'Cilt Bakımı & Kozmetik' },
     specialist: {
       name: 'Selin Yılmaz',
