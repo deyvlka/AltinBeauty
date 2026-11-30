@@ -62,19 +62,19 @@ window.SITE_CONFIG = {
 
   // Base product catalogue. Products the admin adds in the panel are shown in addition to these.
   products: [
-    { id: 'prd1', price: 189, image: 'content/images/products/prd1.jpg',
+    { id: 'prd1', price: 189,
       name: { he: 'סרום לחות היאלורוני טהור', en: 'Pure Hyaluronic Acid Hydrating Serum', tr: 'Saf Hyaluronik Asit Nem Serumu' },
       desc: { he: 'פורמולה קלינית ללחות עמוקה בשכבות העור (30 מ\"ל).', en: \"Clinical formula delivering deep hydration to the skin's lower layers (30 ml).\", tr: 'Cildin alt katmanlarına kadar yoğun nem sağlayan klinik formül (30 ml).' },
       tag: { he: 'רב מכר', en: 'Best Seller', tr: 'Çok Satan' } },
-    { id: 'prd2', price: 210, image: 'content/images/products/prd2.jpg',
+    { id: 'prd2', price: 210,
       name: { he: 'קומפלקס ויטמין C להבהרה', en: 'Vitamin C Brightening Complex', tr: 'C Vitamini Aydınlatıcı Kompleks' },
       desc: { he: 'מפחית מראה כתמים ומעניק לעור זוהר מיידי.', en: 'Reduces the look of dark spots and gives instant radiance.', tr: 'Leke görünümünü azaltır ve cilde anında parlaklık kazandırır.' },
       tag: { he: 'המלצת המומחית', en: \"Specialist's Pick\", tr: 'Uzman Önerisi' } },
-    { id: 'prd3', price: 95, image: 'content/images/products/prd3.jpg',
+    { id: 'prd3', price: 95,
       name: { he: 'טונר מי ורדים אורגני', en: 'Organic Rose Water Toner', tr: 'Organik Isparta Gül Suyu Toniği' },
       desc: { he: 'טונר מרגיע ומכווץ נקבוביות, 100% זיקוק טהור.', en: 'Soothing, pore-tightening toner — 100% pure distillation.', tr: 'Gözenekleri sıkılaştıran %100 saf distilasyon yatıştırıcı tonik.' },
       tag: { he: 'טבעי', en: 'Natural', tr: 'Doğal' } },
-    { id: 'prd4', price: 160, image: 'content/images/products/prd4.jpg',
+    { id: 'prd4', price: 160,
       name: { he: 'קרם הגנה נגד כתמים SPF 50+', en: 'Anti-Spot Sunscreen SPF 50+', tr: 'Leke Karşıtı Güneş Koruyucu SPF 50+' },
       desc: { he: 'הגנה גבוהה יומיומית על בסיס מים, ללא שאריות לבנות.', en: 'Water-based daily high protection with no white cast.', tr: 'Beyaz iz bırakmayan, su bazlı günlük yüksek koruma.' },
       tag: { he: 'חדש', en: 'New', tr: 'Yeni' } }
