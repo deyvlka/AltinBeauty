@@ -429,7 +429,7 @@ function renderProducts() {
             </div>
             <div class="pt-4 mt-4 border-t border-sand flex items-center justify-between">
                 <span class="font-bold text-lg text-charcoal">${money(prod.price)}</span>
-                <button onclick="addToCart('${esc(prod.id)}')" class="px-4 py-2 rounded-full bg-charcoal text-white text-xs font-semibold hover:bg-roseDark transition flex items-center gap-1.5">
+                <button onclick="addToCart(this.dataset.id)" data-id="${esc(prod.id)}" class="px-4 py-2 rounded-full bg-charcoal text-white text-xs font-semibold hover:bg-roseDark transition flex items-center gap-1.5">
                     <i class="fa-solid fa-plus"></i> ${esc(t('products.add'))}
                 </button>
             </div>
@@ -469,7 +469,7 @@ function updateCartUI() {
             </div>
             <div class="flex items-center gap-3">
                 <span class="font-bold text-sm text-roseDark">${money(item.qty * item.price)}</span>
-                <button onclick="removeFromCart('${esc(item.id)}')" class="text-rose-500 hover:text-rose-700 text-xs"><i class="fa-solid fa-trash"></i></button>
+                <button onclick="removeFromCart(this.dataset.id)" data-id="${esc(item.id)}" class="text-rose-500 hover:text-rose-700 text-xs"><i class="fa-solid fa-trash"></i></button>
             </div>
         </div>`).join('');
 }
@@ -568,10 +568,10 @@ async function renderAdminDashboard() {
                     <td class="py-3.5 px-3 text-xs text-muted">${esc(apt.note || '-')}</td>
                     <td class="py-3.5 px-3 text-end whitespace-nowrap">
                         <div class="inline-flex items-center gap-1.5">
-                            <button onclick="triggerReminderWhatsApp('${esc(apt.id)}')" class="px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-whatsapp hover:text-white text-xs font-bold transition" title="${esc(t('apt.remindTitle'))}">
+                            <button onclick="triggerReminderWhatsApp(this.dataset.id)" data-id="${esc(apt.id)}" class="px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-whatsapp hover:text-white text-xs font-bold transition" title="${esc(t('apt.remindTitle'))}">
                                 <i class="fa-brands fa-whatsapp me-1"></i> ${esc(t('apt.remind'))}
                             </button>
-                            <button onclick="cancelAppointment('${esc(apt.id)}')" class="px-2.5 py-1.5 rounded-full bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white text-xs font-semibold transition" title="${esc(t('apt.cancelTitle'))}">
+                            <button onclick="cancelAppointment(this.dataset.id)" data-id="${esc(apt.id)}" class="px-2.5 py-1.5 rounded-full bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white text-xs font-semibold transition" title="${esc(t('apt.cancelTitle'))}">
                                 <i class="fa-solid fa-xmark"></i>
                             </button>
                         </div>
