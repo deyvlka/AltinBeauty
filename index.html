@@ -35,7 +35,7 @@
             }
         }
     </script>
-    <link rel="stylesheet" href="assets/css/styles.css?v=20261201-editorial2">
+    <link rel="stylesheet" href="assets/css/styles.css?v=20261201-signature3">
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-roseGold/20 selection:text-charcoal">
 
@@ -43,9 +43,9 @@
     <header class="glass-nav sticky top-0 z-40">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2">
             <!-- Brand -->
-            <a href="#" onclick="switchMainTab('customer'); return false;" class="flex items-center gap-3 group">
+            <a href="#" onclick="switchMainTab('customer'); return false;" class="ab-brand flex items-center gap-3 group">
                 <div class="w-10 h-10 rounded-full bg-roseGold/15 border border-roseGold/40 flex items-center justify-center text-roseGold group-hover:bg-roseGold group-hover:text-white transition">
-                    <i class="fa-solid fa-spa text-lg"></i>
+                    <span class="ab-monogram" aria-hidden="true">A<span>B</span></span>
                 </div>
                 <div>
                     <span class="font-serif text-2xl font-bold tracking-tight text-charcoal block leading-none" data-biz="name"></span>
@@ -121,7 +121,7 @@
 
                 <!-- Editorial visual and studio details -->
                 <div class="ab-editorial lg:col-span-5">
-                    <div class="ab-photo" aria-hidden="true"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1000&amp;q=78&amp;fit=crop" alt="" width="1000" height="720" fetchpriority="high"><span class="ab-photo-mark">ALTIN <span>BEAUTY</span></span></div>
+                    <div class="ab-photo" aria-hidden="true"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1000&amp;q=78&amp;fit=crop" alt="" width="1000" height="720" fetchpriority="high"><span class="ab-photo-mark">ALTIN <span>BEAUTY</span></span><span class="ab-image-frame"></span></div>
                     <div class="ab-info bg-white rounded-3xl p-6 sm:p-8 relative">
                         <div class="flex items-center gap-4 pb-6 border-b border-sand">
                             <div class="w-16 h-16 rounded-2xl bg-sand flex items-center justify-center text-roseDark text-2xl font-serif font-bold border border-roseGold/30">
@@ -160,7 +160,7 @@
 
         <!-- ONLINE BOOKING -->
         <section id="randevu-bolumu" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-12">
+            <div class="ab-section-heading text-center max-w-2xl mx-auto mb-12">
                 <span class="text-xs font-bold uppercase tracking-widest text-roseGold" data-i18n="booking.eyebrow"></span>
                 <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-2" data-i18n="booking.title"></h2>
                 <p class="text-sm text-muted mt-2" data-i18n="booking.subtitle"></p>
@@ -280,6 +280,8 @@
                 <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
             </div>
         </section>
+
+        <section class="ab-contact-banner"><div class="ab-contact-inner"><div><span class="ab-contact-kicker">ALTIN BEAUTY</span><h2 data-i18n="hero.titleAccent"></h2><p data-biz="about"></p></div><a href="#randevu-bolumu"><i class="fa-regular fa-calendar-check"></i><span data-i18n="hero.ctaBook"></span></a></div></section>
 
         <!-- ABOUT / FOOTER -->
         <footer id="hakkimizda-bolumu" class="bg-charcoal text-cream/80 py-12">
