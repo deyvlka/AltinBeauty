@@ -248,3 +248,16 @@ html[lang="he"] .ab-hero h1 { font-size:clamp(36px,4.8vw,66px); line-height:1.18
 .ab-review-empty { max-width:640px; margin:auto; padding:28px 24px; border:1px solid #e5d9ca; border-radius:16px; background:#fffdf9; text-align:center; color:#6e6562; font-size:14px; }
 .ab-review-empty i { display:block; color:#a17b50; font-size:26px; margin-bottom:12px; }
 @media(max-width:639px) { .ab-reviews { padding:40px 16px; } }
+
+.ab-review-disclaimer { text-align:center;color:#6e6562;font-size:12px;margin:-10px 0 24px; }
+.ab-review-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px; }
+.ab-review-card { background:#fffdf9;border:1px solid #e5d9ca;border-radius:18px;padding:26px;box-shadow:0 12px 30px -24px #503e2c66;display:flex;flex-direction:column;gap:18px;transition:transform .22s,box-shadow .22s; }
+.ab-review-top { display:flex;align-items:center;justify-content:space-between; }
+.ab-review-stars { color:#a17b50;letter-spacing:3px;font-size:19px; }
+.ab-review-top i { color:#d9c6aa;font-size:25px; }
+.ab-review-card p { font-size:15px;line-height:1.8;color:#514032;flex:1; }
+.ab-review-person { display:flex;align-items:center;gap:8px;border-top:1px solid #eee5d9;padding-top:16px;font-size:12px;color:#805b3b; }
+.ab-review-avatar { display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#f1e5d5;color:#805b3b; }
+@media(hover:hover){.ab-review-card:hover{transform:translateY(-4px);box-shadow:0 16px 32px -18px #503e2c55;}}
+@media(max-width:767px){.ab-review-grid{grid-template-columns:1fr;gap:12px;}.ab-review-card{padding:20px;}}
+@media(prefers-reduced-motion:reduce){.ab-review-card{transition:none;transform:none!important;}}
