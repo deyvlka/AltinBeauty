@@ -106,3 +106,34 @@ html[lang="he"] body select,
 html[lang="he"] body textarea {
     letter-spacing: normal;
 }
+
+/* Premium storefront refresh — warm ivory, champagne and espresso. */
+:root { --ab-ink:#302722; --ab-gold:#a17b50; --ab-line:#e5d9ca; --ab-paper:#fffdf9; }
+body { background:#faf8f4; color:var(--ab-ink); }
+.glass-nav { background:rgba(255,253,249,.96); border-bottom:1px solid var(--ab-line); box-shadow:0 4px 24px rgba(48,39,34,.035); }
+#customer-nav-links a { position:relative; padding-block:10px; }
+#customer-nav-links a:hover { color:#87613d; }
+#lang-switcher { border-color:var(--ab-line); }
+.lang-btn.active { background:#302722; }
+.ab-hero { background:radial-gradient(ellipse at 80% 20%,#f0e4d4 0,transparent 52%),linear-gradient(120deg,#fffdf9,#f5eee4); border-bottom:1px solid var(--ab-line); }
+.ab-hero h1 { letter-spacing:-.035em; max-width:15ch; }
+html[lang="he"] .ab-hero h1 { letter-spacing:normal; }
+.ab-hero .ab-info { background:rgba(255,253,249,.96); border:1px solid #e4d5c1; box-shadow:0 22px 60px -30px #765b3e55; }
+.ab-hero .ab-info::before { content:""; position:absolute; inset-inline:28px; top:0; height:2px; background:linear-gradient(90deg,transparent,#b99a70,transparent); }
+#customer-view section[id] { scroll-margin-top:100px; }
+#customer-view section[id] h2 { letter-spacing:-.025em; }
+html[lang="he"] #customer-view section[id] h2 { letter-spacing:normal; }
+#randevu-bolumu .bg-white.rounded-3xl, #booking-form, .product-card { border-color:var(--ab-line); background:var(--ab-paper); box-shadow:0 8px 30px -20px #5b473b40; }
+#service-selection-grid > div { min-height:82px; border-radius:14px; }
+#service-selection-grid > div:hover { box-shadow:0 4px 14px #a17b5014; }
+#booking-form input:not([type=checkbox]), #booking-form select { background:#faf8f4; border-color:#e1d6c8; min-height:44px; }
+#booking-form input:focus-visible, #customer-view button:focus-visible, #customer-view a:focus-visible { outline:2px solid #a17b50; outline-offset:3px; }
+#customer-view .bg-charcoal:not(:disabled) { box-shadow:0 5px 15px #30272218; }
+#customer-view .product-card { overflow:hidden; }
+#customer-view .product-card img { transition:transform .3s ease; }
+@media (hover:hover) { #customer-view .product-card:hover img { transform:scale(1.035); } }
+#customer-view footer { border-top:1px solid #b99a70; }
+.whatsapp-float { width:54px; height:54px; font-size:25px; box-shadow:0 5px 18px #16874440; }
+@media (min-width:1024px) { .ab-hero { padding-block:clamp(80px,8vw,124px); } }
+@media (max-width:639px) { .ab-hero { padding-block:44px; } .ab-hero h1 { max-width:none; } #booking-form { position:static; } .whatsapp-float { bottom:16px; left:16px; } html[dir="ltr"] .whatsapp-float { left:auto; right:16px; } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .fade-in { animation:none; } .product-card, .product-card img { transition:none !important; } }
