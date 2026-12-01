@@ -35,7 +35,7 @@
             }
         }
     </script>
-    <link rel="stylesheet" href="assets/css/styles.css?v=20261201-premium1">
+    <link rel="stylesheet" href="assets/css/styles.css?v=20261201-editorial2">
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-roseGold/20 selection:text-charcoal">
 
@@ -98,7 +98,7 @@
         <!-- HERO -->
         <section class="ab-hero relative overflow-hidden py-14 sm:py-20">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
-                <div class="lg:col-span-7 space-y-6">
+                <div class="ab-intro lg:col-span-7 space-y-6">
                     <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 border border-roseGold/30 text-xs font-semibold text-roseDark shadow-sm">
                         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                         <span data-i18n="hero.badge"></span>
@@ -119,8 +119,9 @@
                     </div>
                 </div>
 
-                <!-- Info card -->
-                <div class="lg:col-span-5">
+                <!-- Editorial visual and studio details -->
+                <div class="ab-editorial lg:col-span-5">
+                    <div class="ab-photo" aria-hidden="true"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1000&amp;q=78&amp;fit=crop" alt="" width="1000" height="720" fetchpriority="high"><span class="ab-photo-mark">ALTIN <span>BEAUTY</span></span></div>
                     <div class="ab-info bg-white rounded-3xl p-6 sm:p-8 relative">
                         <div class="flex items-center gap-4 pb-6 border-b border-sand">
                             <div class="w-16 h-16 rounded-2xl bg-sand flex items-center justify-center text-roseDark text-2xl font-serif font-bold border border-roseGold/30">
@@ -154,6 +155,8 @@
                 </div>
             </div>
         </section>
+
+        <nav class="ab-quicklinks" aria-label="Altin Beauty"><a href="#randevu-bolumu"><i class="fa-regular fa-calendar-check"></i><span data-i18n="nav.booking"></span><i class="fa-solid fa-chevron-down"></i></a><a href="#urunler-bolumu"><i class="fa-solid fa-bag-shopping"></i><span data-i18n="nav.products"></span><i class="fa-solid fa-chevron-down"></i></a><a href="#hakkimizda-bolumu"><i class="fa-solid fa-spa"></i><span data-i18n="nav.about"></span><i class="fa-solid fa-chevron-down"></i></a></nav>
 
         <!-- ONLINE BOOKING -->
         <section id="randevu-bolumu" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
