@@ -165,6 +165,19 @@
 }
 
 </style>
+<style id="mobile-instagram-v25">
+.ab-instagram-mobile{display:none}
+@media(max-width:767px){
+.glass-nav .ab-instagram-mobile{display:inline-flex;align-items:center;justify-content:center;flex:0 0 34px;width:34px;height:34px;border:1px solid #d9c4a6;border-radius:50%;color:#a17b50;background:#fffdf9;font-size:19px;transition:transform .2s,background .2s}
+.glass-nav .ab-instagram-mobile:active{transform:scale(.94);background:#f1e5d5}
+.glass-nav .ab-brand{min-width:0;flex-shrink:1}
+.glass-nav .ab-brand>div:first-child{flex-shrink:0}
+.glass-nav .ab-brand [data-biz="name"]{white-space:nowrap;font-size:clamp(15px,4.6vw,21px)}
+.glass-nav .ab-brand+nav+div{flex-shrink:0}
+}
+@media(max-width:359px){.glass-nav .ab-instagram-mobile{flex-basis:28px;width:28px;height:28px;font-size:16px}.glass-nav>div:first-child{padding-inline:8px;gap:4px}.glass-nav .ab-brand+nav+div{gap:4px}.glass-nav #lang-switcher .lang-btn{padding-inline:5px}}
+@media(prefers-reduced-motion:reduce){.ab-instagram-mobile{transition:none}}
+</style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-roseGold/20 selection:text-charcoal">
 
@@ -192,6 +205,7 @@
 
             <!-- Right actions -->
             <div class="flex items-center gap-2 sm:gap-3">
+                <a class="ab-instagram-mobile" data-biz="instagram" href="https://www.instagram.com/z.altinbeauty/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @z.altinbeauty"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
                 <!-- Language switcher -->
                 <div id="lang-switcher" class="bg-white p-1 rounded-full border border-roseGold/25 flex items-center text-[11px] sm:text-xs font-bold" role="group" data-i18n-aria="lang.label">
                     <button type="button" data-lang="he" onclick="setLang('he')" class="lang-btn px-2 sm:px-2.5 py-1 rounded-full transition">עב</button>
