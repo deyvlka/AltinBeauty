@@ -212,3 +212,31 @@ html[lang="he"] .ab-hero h1 { font-size:clamp(36px,4.8vw,66px); line-height:1.18
 @media(hover:hover) { .ab-contact-inner a:hover { background:white; transform:translateY(-2px); } .ab-photo img { transition:transform .7s cubic-bezier(.2,.7,.3,1); } .ab-photo:hover img { transform:scale(1.045); } }
 @media(max-width:639px) { .ab-brand > div:first-child { width:36px;height:36px; } .ab-brand [data-biz="name"] { font-size:21px; } .ab-brand { gap:7px; } .ab-photo { border-radius:100px 100px 8px 8px; } .ab-contact-inner { flex-direction:column; align-items:stretch; } .ab-contact-banner { padding:32px 16px; } }
 @media(prefers-reduced-motion:reduce) { .ab-photo img,.ab-contact-inner a { transition:none!important; transform:none!important; } }
+
+/* Compact first fold: keep the editorial look without excessive vertical space. */
+@media(min-width:1024px) {
+    .ab-hero { padding-block:30px 36px; }
+    .ab-hero > div { gap:32px; }
+    .ab-intro { padding-block:8px; }
+    .ab-intro::before { margin-bottom:10px; }
+    .ab-intro > * + * { margin-top:16px !important; }
+    .ab-hero h1 { font-size:clamp(42px,3.6vw,60px); line-height:1.08; max-width:21ch; }
+    html[lang="he"] .ab-hero h1 { font-size:clamp(36px,3.3vw,54px); line-height:1.2; }
+    .ab-intro > p { max-width:60ch; font-size:15px; line-height:1.7; }
+    .ab-editorial { width:100%; max-width:440px; justify-self:center; }
+    .ab-photo { aspect-ratio:  16/9; }
+    .ab-photo-mark { bottom:23px; font-size:29px; }
+    .ab-hero .ab-info { padding:12px 18px; margin-inline:12px; }
+    .ab-info > div:first-child { padding-bottom:8px; }
+    .ab-info > div:nth-child(2) { padding-block:8px; }
+    .ab-info > div:nth-child(2) > * + * { margin-top:6px; }
+    .ab-info > div:last-child { padding:8px 10px; }
+    .ab-quicklinks { padding-block:8px; }
+    #randevu-bolumu { padding-top:48px; }
+}
+@media(max-width:639px) {
+    .ab-intro > * + * { margin-top:14px !important; }
+    .ab-hero h1 { font-size:clamp(32px,8vw,42px); }
+    html[lang="he"] .ab-hero h1 { font-size:clamp(30px,7.5vw,40px); }
+    .ab-intro > p { line-height:1.65; }
+}
