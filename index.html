@@ -184,11 +184,26 @@
 html body .glass-nav .ab-brand [data-biz="name"]{font-family:"Cormorant Garamond",Georgia,serif!important;font-weight:700;font-size:28px;letter-spacing:.015em;line-height:1.05;color:#79532f;direction:ltr;unicode-bidi:isolate;white-space:nowrap;text-shadow:0 1px 0 #fff8ed;-webkit-text-stroke:.25px currentColor}
 @media(max-width:767px){html body .glass-nav .ab-brand [data-biz="name"]{font-size:clamp(15px,4.6vw,21px);letter-spacing:0;line-height:1}}
 </style>
+<style id="ab-december-campaign">
+.ab-campaign{background:#302722;color:#f6e7d1;text-align:center;padding:6px 12px;font-size:12px;line-height:1.35;font-weight:600;letter-spacing:.025em}
+.ab-campaign span{display:none}html[lang="he"] .ab-campaign [lang="he"],html[lang="tr"] .ab-campaign [lang="tr"],html[lang="en"] .ab-campaign [lang="en"]{display:inline}
+.ab-campaign b{color:#f5d59e;font-weight:700}
+@media(max-width:639px){.ab-campaign{font-size:11px;padding:5px 6px;letter-spacing:0}}
+#admin-view:not(.hidden) ~ .ab-campaign{display:none}
+.ab-before-after{position:relative;overflow:hidden;aspect-ratio:4/3;border-radius:16px;background:#eee3d5;direction:ltr;--split:50%}
+.ab-before-after img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ab-before-after .ab-after{clip-path:inset(0 0 0 var(--split))}
+.ab-before-after .ab-split{position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:white;pointer-events:none}
+.ab-before-after .ab-split:after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:white;color:#79532f;border-radius:50%;width:36px;height:36px;display:grid;place-items:center;box-shadow:0 2px 8px #0003}
+.ab-before-after input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ab-before-after:focus-within{outline:2px solid #a17b50;outline-offset:3px}
+</style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-roseGold/20 selection:text-charcoal">
 
     <!-- TOP NAVIGATION -->
     <header class="glass-nav sticky top-0 z-40">
+        <div class="ab-campaign" id="ab-december-banner"><span lang="tr">✦ Aralık ayına özel: <b>%10 indirim</b> ✦</span><span lang="en">✦ December special: <b>10% off</b> ✦</span><span lang="he">✦ מבצע דצמבר: <b>10% הנחה</b> ✦</span></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2">
             <!-- Brand -->
             <a href="#" onclick="switchMainTab('customer'); return false;" class="ab-brand flex items-center gap-3 group">
@@ -432,6 +447,11 @@ html body .glass-nav .ab-brand [data-biz="name"]{font-family:"Cormorant Garamond
             </div>
         </section>
 
+        <!-- Before/after gallery stays hidden until approved real image pairs are supplied. -->
+        <section id="ab-results-gallery" hidden style="padding:32px 16px;max-width:1000px;margin:auto;width:100%">
+            <h2 class="font-serif text-3xl font-bold text-center text-charcoal" id="ab-results-title"></h2>
+            <div id="ab-results-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px"></div>
+        </section>
         <section id="customer-reviews" class="ab-reviews">
             <div class="ab-reviews-inner">
                 <div class="ab-section-heading text-center">
@@ -916,5 +936,14 @@ html body .glass-nav .ab-brand [data-biz="name"]{font-family:"Cormorant Garamond
         <a id="ab-floating-whatsapp" href="https://wa.me/972586476162" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp" style="position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;width:56px;height:56px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#25D366;color:#fff;font-size:32px;box-shadow:0 4px 16px rgba(0,0,0,.22);text-decoration:none" onclick="const link=document.querySelector('a[data-biz=whatsapp]');if(link &amp;&amp; link.getAttribute('href'))this.href=link.href;">
             <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
         </a>
+<script>
+(function(){
+const pairs=[]; // Add only approved real before/after image pairs: {before,after}.
+const section=document.getElementById('ab-results-gallery'),grid=document.getElementById('ab-results-grid'),title=document.getElementById('ab-results-title'),banner=document.getElementById('ab-december-banner');
+const labels={tr:['Öncesi ve sonrası','Öncesi','Sonrası','Fotoğrafları karşılaştır'],en:['Before & after','Before','After','Compare photos'],he:['לפני ואחרי','לפני','אחרי','השוואת תמונות']};
+function update(){const l=labels[document.documentElement.lang]||labels.en;title.textContent=l[0];grid.querySelectorAll('input').forEach(e=>e.setAttribute('aria-label',l[3]));grid.querySelectorAll('[data-side]').forEach(e=>{const v=l[Number(e.dataset.side)];if(e.tagName==='IMG')e.alt=v;else e.textContent=v});const admin=document.getElementById('admin-view');const now=new Date();banner.hidden=!(now.getFullYear()===2026&&now.getMonth()===11)||!admin.classList.contains('hidden');}
+for(const pair of pairs){const card=document.createElement('div');card.className='ab-before-after';for(const [i,url] of [pair.before,pair.after].entries()){const img=document.createElement('img');img.src=url;img.loading='lazy';img.dataset.side=String(i+1);if(i)img.className='ab-after';card.append(img);const label=document.createElement('span');label.dataset.side=String(i+1);label.style.cssText='position:absolute;top:12px;'+(i?'right':'left')+':12px;background:#302722;color:white;padding:4px 9px;border-radius:20px;font-size:12px;z-index:1';card.append(label)}const line=document.createElement('div');line.className='ab-split';card.append(line);const slider=document.createElement('input');slider.type='range';slider.min='0';slider.max='100';slider.value='50';slider.style.zIndex='2';slider.addEventListener('input',()=>card.style.setProperty('--split',slider.value+'%'));card.append(slider);grid.append(card)}section.hidden=!pairs.length;update();new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});new MutationObserver(update).observe(document.getElementById('admin-view'),{attributes:true,attributeFilter:['class']});
+})();
+</script>
 </body>
 </html>
