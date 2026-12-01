@@ -35,7 +35,7 @@
             }
         }
     </script>
-    <link rel="stylesheet" href="assets/css/styles.css?v=20261201-reviews6">
+    <link rel="stylesheet" href="assets/css/styles.css?v=20261201-motion7">
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-roseGold/20 selection:text-charcoal">
 
@@ -85,6 +85,7 @@
                 </div>
             </div>
         </div>
+        <div class="ab-scroll-progress" aria-hidden="true"></div>
     </header>
 
     <!-- TOASTS -->
@@ -678,5 +679,53 @@
     <script src="assets/js/data.js?v=20261201-1"></script>
     <script src="assets/js/notify.js?v=20261201-1"></script>
     <script src="assets/js/app.js?v=20261201-fast1"></script>
+
+    <script>
+    (() => {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const root = document.getElementById('customer-view');
+        const bar = document.querySelector('.ab-scroll-progress');
+        if (!root || !bar) return;
+        let queued = false;
+        function paintProgress() {
+            queued = false;
+            const max = document.documentElement.scrollHeight - innerHeight;
+            const ratio = max > 0 && !root.classList.contains('hidden') ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+            bar.style.transform = 'scaleX(' + ratio + ')';
+        }
+        function scheduleProgress() {
+            if (!queued) { queued = true; requestAnimationFrame(paintProgress); }
+        }
+        addEventListener('scroll', scheduleProgress, {passive:true});
+        addEventListener('resize', scheduleProgress, {passive:true});
+        scheduleProgress();
+        if (!('IntersectionObserver' in window)) return;
+        const selector = '.ab-quicklinks a, .ab-section-heading, #randevu-bolumu .bg-white.rounded-3xl, #urunler-bolumu .product-card, .ab-review-card, .ab-contact-inner';
+        const seen = new WeakSet();
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                observer.unobserve(entry.target);
+                entry.target.classList.add('ab-scroll-arrived');
+            });
+        }, {threshold:0.08});
+        function register() {
+            root.querySelectorAll(selector).forEach(el => {
+                if (seen.has(el)) return;
+                seen.add(el);
+                // Never animate already visible content or interfere with initial rendering.
+                if (el.getBoundingClientRect().top < innerHeight) return;
+                const index = Array.prototype.indexOf.call(el.parentElement.children, el);
+                el.style.setProperty('--ab-delay', Math.min(index, 3) * 65 + 'ms');
+                observer.observe(el);
+            });
+            scheduleProgress();
+        }
+        register();
+        const products = document.getElementById('products-grid');
+        if (products) new MutationObserver(register).observe(products,{childList:true});
+    })();
+    </script>
+
 </body>
 </html>
