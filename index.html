@@ -706,10 +706,10 @@
 
     <!-- App -->
     <script src="assets/js/config.js?v=20261201-address11"></script>
-    <script src="assets/js/i18n.js?v=20261201-reviews6"></script>
+    <script src="assets/js/i18n.js?v=20261201-audit16"></script>
     <script src="assets/js/data.js?v=20261201-1"></script>
     <script src="assets/js/notify.js?v=20261201-1"></script>
-    <script src="assets/js/app.js?v=20261201-calendar12"></script>
+    <script src="assets/js/app.js?v=20261201-audit16"></script>
 
     <script>
     (() => {
@@ -731,7 +731,7 @@
         addEventListener('resize', scheduleProgress, {passive:true});
         scheduleProgress();
         if (!('IntersectionObserver' in window)) return;
-        const selector = '.ab-quicklinks a, .ab-section-heading, #randevu-bolumu .bg-white.rounded-3xl, #urunler-bolumu .product-card, .ab-review-card, .ab-contact-inner';
+        const selector = '.ab-quicklinks a, .ab-section-heading, #randevu-bolumu .bg-white.rounded-3xl, #products-grid > div, .ab-review-card, .ab-contact-inner';
         const seen = new WeakSet();
         const observer = new IntersectionObserver(entries => {
             entries.forEach(entry => {
