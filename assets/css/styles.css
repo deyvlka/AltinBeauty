@@ -273,3 +273,21 @@ html[lang="he"] .ab-hero h1 { font-size:clamp(36px,4.8vw,66px); line-height:1.18
 .ab-scroll-progress { position:absolute; bottom:0; left:0; width:100%; height:2px; background:linear-gradient(90deg,#9b7449,#e5cba3); transform:scaleX(0); transform-origin:left; pointer-events:none; }
 html[dir="rtl"] .ab-scroll-progress { transform-origin:right; }
 @media(prefers-reduced-motion:reduce) { .ab-scroll-arrived,.ab-scroll-arrived.ab-section-heading::before,.ab-intro,.ab-editorial { animation:none!important; } .ab-scroll-progress { display:none; } }
+
+/* Compact treatment list; emphasize appointment availability. */
+#randevu-bolumu .ab-book-services { padding:18px 20px; }
+#randevu-bolumu .ab-book-services h3 { margin-bottom:12px; }
+#service-selection-grid { gap:8px; }
+#service-selection-grid > div { min-height:66px; padding:10px 12px; gap:6px; }
+#service-selection-grid > div > div:first-child { gap:9px; min-width:0; }
+#service-selection-grid > div > div:first-child > div:first-child { width:34px; height:34px; }
+#randevu-bolumu .ab-book-calendar { padding:26px; border:1px solid #c6aa85; background:linear-gradient(145deg,#fffdf9,#faf5ed); box-shadow:0 12px 32px -22px #805b3b70; min-width:0; }
+.ab-book-calendar h3 { font-size:18px; }
+.ab-book-calendar h3 > span:first-child { width:30px;height:30px; }
+#date-pills-container { gap:10px; padding:5px 2px 14px; margin-bottom:20px; scrollbar-color:#b89a73 #eee5d9; }
+#date-pills-container > button { width:88px; min-height:70px; padding:12px 8px; }
+#time-slots-grid { gap:10px; }
+#time-slots-grid > button { min-height:54px; font-size:14px; }
+#time-slots-grid > button:focus-visible,#date-pills-container > button:focus-visible { outline:2px solid #805b3b; outline-offset:2px; }
+@media(min-width:1024px){ #randevu-bolumu .ab-book-main { grid-column:span 8 / span 8; min-width:0; } #randevu-bolumu .ab-book-details { grid-column:span 4 / span 4; min-width:0; } }
+@media(max-width:639px){ #randevu-bolumu .ab-book-services { padding:14px; } #randevu-bolumu .ab-book-calendar { padding:18px 14px; } #date-pills-container > button { width:78px; min-height:66px; } #time-slots-grid { gap:8px; } }
