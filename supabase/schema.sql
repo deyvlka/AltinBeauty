@@ -123,7 +123,8 @@ declare
   v_hour int := split_part(p->>'time', ':', 1)::int;
 begin
   select * into v_s from public.settings where id = 1;
-  if v_date < current_date or v_date > current_date + 90 then
+  if v_date < (now() at time zone 'Asia/Jerusalem')::date or v_date > (now() at time zone 'Asia/Jerusalem')::date + 90
+     or (v_date + (p->>'time')::time) <= (now() at time zone 'Asia/Jerusalem') then
     raise exception 'INVALID_DATE';
   end if;
   if not (extract(dow from v_date)::int = any (v_s.open_days)) or v_hour < v_s.start_hour or v_hour >= v_s.end_hour then
@@ -196,5 +197,6 @@ with (security_invoker = true) as
   select id, customer_name, phone, email, service_name, date, time, lang
   from public.appointments
   where status = 'confirmed' and reminder_sent = false
-    and date = (now() at time zone 'Asia/Jerusalem')::date;
+    and ((date + time::time) at time zone 'Asia/Jerusalem') > now()
+    and ((date + time::time) at time zone 'Asia/Jerusalem') <= now() + interval '24 hours';
 revoke all on public.reminders_due from anon;
