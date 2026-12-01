@@ -144,10 +144,11 @@
     async init() {
       this.sb = window.supabase.createClient(C.integrations.supabase.url, C.integrations.supabase.anonKey);
     },
-    async isAdmin() { const { data } = await this.sb.auth.getSession(); return !!(data && data.session); },
+    async isAdmin() { const { data, error } = await this.sb.auth.getUser(); return !error && data?.user?.app_metadata?.role === 'admin'; },
     async login(email, password) {
       const { error } = await this.sb.auth.signInWithPassword({ email, password });
       if (error) throw error;
+      if (!(await this.isAdmin())) { await this.sb.auth.signOut(); throw new Error('ADMIN_REQUIRED'); }
       return true;
     },
     async logout() { await this.sb.auth.signOut(); },
@@ -218,7 +219,7 @@
   };
 
   const sbCfg = C.integrations.supabase || {};
-  const useRemote = !!(sbCfg.url && sbCfg.anonKey && window.supabase && window.supabase.createClient);
+  const useRemote = !!(sbCfg.url && sbCfg.anonKey);
   window.DB = useRemote ? Remote : Local;
   window.DBUtils = { toISODate, daysFromNow };
 })();
