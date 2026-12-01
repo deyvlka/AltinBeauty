@@ -29,7 +29,7 @@ window.SITE_CONFIG = {
       tr: 'Dizengoff Cad. No:100, Tel Aviv'
     },
     phone: '03-555-0199',
-    whatsapp: '050-555-0199',        // business WhatsApp number (shown + used for wa.me links)
+    whatsapp: '058-647-6162',        // business WhatsApp number (shown + used for wa.me links)
     email: 'hello@aura-beauty.example',
     instagram: '',                   // e.g. 'https://instagram.com/aura.beauty'
     mapsUrl: '',                     // Google Maps link to the studio
