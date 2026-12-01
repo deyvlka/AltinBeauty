@@ -14,8 +14,8 @@ window.SITE_CONFIG = {
     name: { he: 'Altin Beauty', en: 'Altin Beauty', tr: 'Altin Beauty' },
     tagline: { he: 'טיפוח עור וקוסמטיקה', en: 'Skin Care & Cosmetics', tr: 'Cilt Bakımı & Kozmetik' },
     specialist: {
-      name: 'Selin Yılmaz',
-      firstName: 'Selin',
+      name: 'Altin Alkan',
+      firstName: 'Altin',
       experience: {
         he: '12+ שנות ניסיון באסתטיקה וטיפוח עור',
         en: '12+ years of aesthetics & skin-care experience',
