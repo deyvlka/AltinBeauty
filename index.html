@@ -122,6 +122,46 @@
 @media(max-width:1023px){#urunler-bolumu #products-grid>div{flex-basis:44%}}
 @media(max-width:639px){#urunler-bolumu #products-grid>div{flex-basis:78%}#urunler-bolumu #products-grid{gap:12px}}
 </style>
+<style id="responsive-layout-v23">
+*,*::before,*::after{box-sizing:border-box}
+#customer-view{min-width:0;width:100%;max-width:100%}
+#randevu-bolumu .ab-book-layout{min-width:0;width:100%}
+#randevu-bolumu .ab-book-main,#randevu-bolumu .ab-book-details,#randevu-bolumu .ab-book-services,#randevu-bolumu .ab-book-calendar,#booking-form{min-width:0;width:100%;max-width:100%}
+#randevu-bolumu .ab-date-nav{min-width:0;width:100%;max-width:100%}
+#randevu-bolumu .ab-date-nav #date-pills-container{flex:1 1 0%;width:0;min-width:0;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+#randevu-bolumu .ab-date-nav>button{flex-shrink:0}
+#service-selection-grid>div>div:first-child>div:last-child{min-width:0;overflow-wrap:anywhere}
+#booking-form input:not([type=checkbox]),#booking-form textarea{min-width:0;max-width:100%;width:100%}
+#booking-form label>span,#booking-form [id^=summary-]{min-width:0;overflow-wrap:anywhere}
+#booking-form input[type=checkbox]{flex-shrink:0}
+#booking-form button{white-space:normal;min-width:0}
+#urunler-bolumu>div,#products-grid,.ab-review-grid,.ab-contact-inner,.ab-hero>div{min-width:0;max-width:100%}
+@media(max-width:1023px){
+#randevu-bolumu .ab-book-layout{grid-template-columns:minmax(0,1fr);gap:20px}
+#randevu-bolumu .ab-book-main,#randevu-bolumu .ab-book-details{grid-column:auto}
+#booking-form{position:static}
+}
+@media(max-width:639px){
+#randevu-bolumu{padding-inline:12px}
+#randevu-bolumu .ab-section-heading{margin-bottom:24px}
+#randevu-bolumu .ab-book-services,#randevu-bolumu .ab-book-calendar,#booking-form{padding:14px;border-radius:18px}
+#service-selection-grid{grid-template-columns:minmax(0,1fr)}
+#service-selection-grid>div{gap:8px;padding:10px}
+#service-selection-grid>div>div:last-child{flex-shrink:0;font-size:12px}
+#randevu-bolumu #time-slots-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#randevu-bolumu #time-slots-grid>button{min-width:0;min-height:54px;font-size:14px;padding-inline:3px}
+#randevu-bolumu .ab-date-nav{gap:5px}
+#randevu-bolumu .ab-date-nav>button{flex:0 0 25px;height:40px}
+#booking-form input:not([type=checkbox]),#booking-form textarea{font-size:16px}
+#booking-form [id^=summary-]{text-align:end}
+#booking-submit{min-height:48px}
+#customer-view .ab-hero>div{grid-template-columns:minmax(0,1fr)}
+#customer-view .ab-intro{min-width:0}
+#customer-view .ab-intro a{max-width:100%;white-space:normal}
+#customer-view .ab-quicklinks{width:100%;padding-inline:12px}
+#customer-view footer a{overflow-wrap:anywhere}
+}
+</style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-roseGold/20 selection:text-charcoal">
 
@@ -254,7 +294,7 @@
                 <p class="text-sm text-muted mt-2" data-i18n="booking.subtitle"></p>
             </div>
 
-            <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <div class="ab-book-layout grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 <div class="ab-book-main lg:col-span-7 space-y-6">
 
                     <!-- Step 1: service -->
