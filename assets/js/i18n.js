@@ -66,6 +66,9 @@ window.I18N = {
     'form.submit': 'אישור התור וקבלת הודעה בוואטסאפ',
     'form.sending': 'שולחת...',
 
+    'reviews.eyebrow': "חוויות הלקוחות",
+    'reviews.title': "לקוחות מספרות",
+    'reviews.empty': "בקרוב יופיעו כאן חוות דעת של לקוחות.",
     'products.eyebrow': 'שגרת טיפוח בבית',
     'products.title': 'מוצרים שבחרה המומחית',
     'products.subtitle': 'מוצרי הדרמו-קוסמטיקה והמוצרים הטבעיים שבהם אנחנו משתמשות בסטודיו, זמינים להזמנה עכשיו.',
@@ -279,6 +282,9 @@ window.I18N = {
     'form.submit': 'Confirm Booking & Get WhatsApp Message',
     'form.sending': 'Sending...',
 
+    'reviews.eyebrow': "Customer experiences",
+    'reviews.title': "What our customers say",
+    'reviews.empty': "Customer reviews will appear here soon.",
     'products.eyebrow': 'Home Care Routine',
     'products.title': "Our Specialist's Picks",
     'products.subtitle': 'The dermo-cosmetic and natural products we use in the studio, available to order now.',
@@ -492,6 +498,9 @@ window.I18N = {
     'form.submit': 'Randevuyu Onayla & WhatsApp Mesajı Al',
     'form.sending': 'Gönderiliyor...',
 
+    'reviews.eyebrow': "Müşteri Deneyimleri",
+    'reviews.title': "Müşterilerimiz Ne Diyor?",
+    'reviews.empty': "Müşterilerimizin yorumları yakında burada yer alacak.",
     'products.eyebrow': 'Evde Bakım Rutini',
     'products.title': 'Uzmanımızın Seçtiği Ürünler',
     'products.subtitle': 'Stüdyomuzda kullandığımız dermokozmetik ve doğal içerikli ürünleri hemen sipariş verebilirsiniz.',
