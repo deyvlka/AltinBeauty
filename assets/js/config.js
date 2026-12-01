@@ -31,7 +31,7 @@ window.SITE_CONFIG = {
     phone: '0544476162',
     whatsapp: '058-647-6162',        // business WhatsApp number (shown + used for wa.me links)
     email: 'altinalkan68@gmail.com',
-    instagram: '',                   // e.g. 'https://instagram.com/aura.beauty'
+    instagram: 'https://www.instagram.com/z.altinbeauty/',                   // e.g. 'https://instagram.com/aura.beauty'
     mapsUrl: '',                     // Google Maps link to the studio
     about: {
       he: 'פרוטוקולים מודרניים לטיפוח העור ומוצרי המשך אישיים לבית — לעור בריא וזוהר.',
