@@ -11,6 +11,9 @@ let lang = detectLang();
 let settings = { ...CFG.schedule };
 let products = [];
 let bookedSlots = [];
+let availabilityDate = null;
+let availabilityRequest = 0;
+let availabilityLoading = false;
 let initialCalendarReady = false;
 let selectedServiceId = CFG.services[0].id;
 let selectedDate = toISODate(new Date());
@@ -204,8 +207,24 @@ async function adminLogout() { await DB.logout(); switchMainTab('customer'); }
 
 /* ----------------------------- BOOKING ------------------------------- */
 async function refreshBookedSlots() {
-    try { bookedSlots = await DB.getBookedSlots(selectedDate); }
-    catch (e) { console.error(e); bookedSlots = []; }
+    const date = selectedDate;
+    const request = ++availabilityRequest;
+    availabilityDate = null;
+    availabilityLoading = true;
+    renderTimeSlots();
+    try {
+        const slots = await DB.getBookedSlots(date);
+        if (request !== availabilityRequest || date !== selectedDate) return;
+        bookedSlots = slots;
+        availabilityDate = date;
+    } catch (e) {
+        if (request !== availabilityRequest) return;
+        console.error(e);
+        bookedSlots = [];
+        selectedTime = null;
+    } finally {
+        if (request === availabilityRequest) availabilityLoading = false;
+    }
 }
 
 function renderBookingSection() {
@@ -247,7 +266,10 @@ function renderBookingSection() {
                 <div class="text-[10px] ${isSelected ? 'text-roseGold' : (isOpen ? 'text-emerald-600' : 'text-rose-400')}">${esc(isOpen ? t('date.open') : t('date.closed'))}</div>
             </button>`;
     }
-    document.getElementById('date-pills-container').innerHTML = dateHtml;
+    const dateStrip = document.getElementById('date-pills-container');
+    const previousScroll = dateStrip.scrollLeft;
+    dateStrip.innerHTML = dateHtml;
+    dateStrip.scrollLeft = previousScroll;
 
     renderTimeSlots();
     updateBookingSummary();
@@ -267,6 +289,10 @@ function renderTimeSlots() {
     }
     closedBanner.classList.add('hidden');
 
+    if (availabilityDate !== selectedDate) {
+        slotsGrid.innerHTML = availabilityLoading ? '<p class="col-span-full text-sm text-muted" role="status">' + esc(t('calendar.loading')) + '</p>' : '<button type="button" class="col-span-full p-3 rounded-xl border border-roseGold/30" onclick="selectDate(selectedDate)">' + esc(t('calendar.retry')) + '</button>';
+        return;
+    }
     const now = new Date();
     const isToday = selectedDate === toISODate(now);
     const nowMins = now.getHours() * 60 + now.getMinutes();
@@ -301,10 +327,11 @@ async function selectDate(dateStr) {
     if (!initialCalendarReady) return;
     selectedDate = dateStr;
     selectedTime = null;
+    renderBookingSection();
     await refreshBookedSlots();
     renderBookingSection();
 }
-function selectTime(timeStr) { selectedTime = timeStr; renderTimeSlots(); updateBookingSummary(); }
+function selectTime(timeStr) { if (availabilityDate !== selectedDate || availabilityLoading || bookedSlots.includes(timeStr)) return; selectedTime = timeStr; renderTimeSlots(); updateBookingSummary(); }
 
 function updateBookingSummary() {
     const srv = serviceById(selectedServiceId);
@@ -318,7 +345,7 @@ function updateBookingSummary() {
 
 async function handleBookingSubmit(e) {
     e.preventDefault();
-    if (!selectedTime) { showToast(t('toast.pickTime'), 'error'); return; }
+    if (availabilityDate !== selectedDate || availabilityLoading || !selectedTime) { showToast(t('toast.pickTime'), 'error'); return; }
 
     const srv = serviceById(selectedServiceId);
     const btn = document.getElementById('booking-submit');
