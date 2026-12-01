@@ -86,7 +86,7 @@ window.SITE_CONFIG = {
      Only PUBLIC keys go here (Supabase anon key, EmailJS public key).
      ------------------------------------------------------------------- */
   integrations: {
-    supabase: { url: '', anonKey: '' },
+    supabase: { url: 'https://bxvdsmzgqshfpwzysfxr.supabase.co', anonKey: 'sb_publishable_NSIqjxQJzjjJRxJzmfUtqw_TzcUVxGN' },
     whatsappWebhookUrl: '',          // Make.com / n8n / Zapier webhook that sends WhatsApp (and optionally email)
     emailjs: { publicKey: '', serviceId: '', bookingTemplateId: '', orderTemplateId: '' }
   }
