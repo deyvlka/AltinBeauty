@@ -753,7 +753,7 @@ function closeWhatsAppModal() { document.getElementById('whatsapp-preview-modal'
 
 /* ------------------------------ START -------------------------------- */
 window.addEventListener('DOMContentLoaded', async () => {
-    products = CFG.products;
+    products = [];
     applyStaticTranslations();
     renderAll();
     // Do not offer booking times until the shared calendar has loaded.
@@ -763,7 +763,7 @@ window.addEventListener('DOMContentLoaded', async () => {
         await DB.init();
         const [remoteSettings, remoteProducts] = await Promise.all([
             DB.getSettings().catch(e => { console.error(e); return settings; }),
-            DB.getProducts().catch(e => { console.error(e); return CFG.products; })
+            DB.getProducts().catch(e => { console.error(e); return []; })
         ]);
         settings = remoteSettings;
         products = remoteProducts;
