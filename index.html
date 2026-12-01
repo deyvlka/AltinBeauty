@@ -96,6 +96,15 @@
 @media(hover:hover){.ab-instagram-nav:hover{transform:translateY(-2px);background:#926d47;color:white}.ab-instagram-follow:hover{transform:translateY(-4px);box-shadow:0 14px 28px #805b3b25}}
 @media(prefers-reduced-motion:reduce){.ab-instagram-nav,.ab-instagram-follow{transition:none;transform:none!important}}
 </style>
+<style id="compact-spacing-v19">
+#customer-view .ab-hero{padding-bottom:24px}
+#customer-view .ab-quicklinks{padding-block:5px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#customer-view .ab-quicklinks a{padding-block:15px}
+#customer-view #randevu-bolumu{padding-top:28px}
+#customer-view #randevu-bolumu .ab-section-heading::before{margin-bottom:12px}
+@media(min-width:1024px){#customer-view .ab-hero{padding-bottom:22px}}
+@media(max-width:639px){#customer-view .ab-hero{padding-bottom:18px}#customer-view .ab-quicklinks{grid-template-columns:repeat(2,minmax(0,1fr));padding-block:4px}#customer-view .ab-quicklinks a{padding:10px 4px}#customer-view .ab-quicklinks a:nth-child(3){border-inline-start:0}#customer-view .ab-quicklinks a:nth-child(n+3){border-top:1px solid #e5d9ca}#customer-view #randevu-bolumu{padding-top:24px}}
+</style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-roseGold/20 selection:text-charcoal">
 
@@ -218,7 +227,7 @@
             </div>
         </section>
 
-        <nav class="ab-quicklinks" aria-label="Altin Beauty"><a href="#randevu-bolumu"><i class="fa-regular fa-calendar-check"></i><span data-i18n="nav.booking"></span><i class="fa-solid fa-chevron-down"></i></a><a href="#urunler-bolumu"><i class="fa-solid fa-bag-shopping"></i><span data-i18n="nav.products"></span><i class="fa-solid fa-chevron-down"></i></a><a href="#hakkimizda-bolumu"><i class="fa-solid fa-spa"></i><span data-i18n="nav.about"></span><i class="fa-solid fa-chevron-down"></i></a></nav>
+        <nav class="ab-quicklinks" aria-label="Altin Beauty"><a href="#randevu-bolumu"><i class="fa-regular fa-calendar-check"></i><span data-i18n="nav.booking"></span><i class="fa-solid fa-chevron-down"></i></a><a href="#urunler-bolumu"><i class="fa-solid fa-bag-shopping"></i><span data-i18n="nav.products"></span><i class="fa-solid fa-chevron-down"></i></a><a href="#hakkimizda-bolumu"><i class="fa-solid fa-spa"></i><span data-i18n="nav.about"></span><i class="fa-solid fa-chevron-down"></i></a><a data-biz="instagram" href="https://www.instagram.com/z.altinbeauty/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i><span>Instagram</span><i class="fa-solid fa-arrow-up-right-from-square"></i></a></nav>
 
         <!-- ONLINE BOOKING -->
         <section id="randevu-bolumu" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
