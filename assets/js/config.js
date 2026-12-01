@@ -17,9 +17,9 @@ window.SITE_CONFIG = {
       name: 'Altin Alkan',
       firstName: 'Altin',
       experience: {
-        he: '12+ שנות ניסיון באסתטיקה וטיפוח עור',
-        en: '12+ years of aesthetics & skin-care experience',
-        tr: '12+ Yıl Estetik & Cilt Bakımı Deneyimi'
+        he: '38+ שנות ניסיון באסתטיקה וטיפוח עור',
+        en: '38+ years of aesthetics & skin-care experience',
+        tr: '38+ Yıl Estetik & Cilt Bakımı Deneyimi'
       }
     },
     area: { he: 'תל אביב', en: 'Tel Aviv', tr: 'Tel Aviv' },
