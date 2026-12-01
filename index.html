@@ -473,9 +473,6 @@
                 © <span id="footer-year"></span> <span data-biz="name"></span>. <span data-i18n="footer.rights"></span>
             </div>
         </footer>
-        <a id="ab-floating-whatsapp" href="https://wa.me/972586476162" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp" style="position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;width:56px;height:56px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#25D366;color:#fff;font-size:32px;box-shadow:0 4px 16px rgba(0,0,0,.22);text-decoration:none" onclick="const link=document.querySelector('a[data-biz=whatsapp]');if(link &amp;&amp; link.getAttribute('href'))this.href=link.href;">
-            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-        </a>
     </main>
 
     <!-- ===================================================================== -->
@@ -908,5 +905,12 @@
  requestAnimationFrame(frame);
 })();
 </script>
+<style>
+#customer-view.hidden ~ #ab-floating-whatsapp { display:none !important; }
+@media(max-width:639px){#ab-floating-whatsapp{width:44px!important;height:44px!important;font-size:25px!important;right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;}}
+</style>
+        <a id="ab-floating-whatsapp" href="https://wa.me/972586476162" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp" style="position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;width:56px;height:56px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#25D366;color:#fff;font-size:32px;box-shadow:0 4px 16px rgba(0,0,0,.22);text-decoration:none" onclick="const link=document.querySelector('a[data-biz=whatsapp]');if(link &amp;&amp; link.getAttribute('href'))this.href=link.href;">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+        </a>
 </body>
 </html>
