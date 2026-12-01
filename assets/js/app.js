@@ -229,9 +229,9 @@ function renderBookingSection() {
             </div>`;
     }).join('');
 
-    // Next 10 days
+    // Next 30 days (including today)
     let dateHtml = '';
-    for (let i = 0; i < 10; i++) {
+    for (let i = 0; i < 30; i++) {
         const d = new Date();
         d.setDate(d.getDate() + i);
         const dateStr = toISODate(d);
@@ -741,7 +741,7 @@ window.addEventListener('DOMContentLoaded', async () => {
         settings = remoteSettings;
         products = remoteProducts;
         if (!settings.openDays.includes(parseISODate(selectedDate).getDay())) {
-            for (let i = 0; i < 10; i++) {
+            for (let i = 0; i < 30; i++) {
                 const d = new Date(); d.setDate(d.getDate() + i);
                 if (settings.openDays.includes(d.getDay())) { selectedDate = toISODate(d); break; }
             }
