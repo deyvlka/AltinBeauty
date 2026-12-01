@@ -67,6 +67,27 @@
 
 [dir="rtl"] .ab-date-arrow { transform:rotate(180deg); }
 </style>
+
+<style id="product-motion-v17">
+#products-grid > div { position:relative; min-width:0; border:1px solid #e2d4c1; background:#fffdf9; transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s; }
+#products-grid > div > div:first-child > div:first-child { isolation:isolate; }
+#products-grid > div img { transition:transform .65s cubic-bezier(.2,.7,.2,1); }
+#products-grid > div > div:first-child > div:first-child > span { z-index:2; }
+#products-grid > div > div:first-child > div:first-child::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(115deg,transparent 30%,#ffffff55 49%,transparent 68%); transform:translateX(-130%); transition:transform .85s ease; z-index:1; }
+#products-grid > div button { transition:transform .2s,background .2s,box-shadow .2s; }
+#products-grid > div button:active { transform:scale(.95); }
+@media(hover:hover) and (pointer:fine) {
+#products-grid > div:hover { transform:translateY(-7px); box-shadow:0 18px 36px -15px #805b3b50; border-color:#b89a73; }
+#products-grid > div:hover img { transform:scale(1.075); }
+#products-grid > div:hover > div:first-child > div:first-child::after { transform:translateX(130%); }
+#products-grid > div:hover button { box-shadow:0 5px 12px #805b3b30; }
+}
+#products-grid > div:focus-within { border-color:#a17b50; }
+@keyframes ab-product-enter { from { opacity:.4; translate:0 24px; } to { opacity:1; translate:0 0; } }
+#products-grid > div.ab-scroll-arrived { animation:ab-product-enter .7s cubic-bezier(.2,.7,.2,1) backwards; animation-delay:var(--ab-delay,0ms); }
+@media(prefers-reduced-motion:reduce) { #products-grid > div,#products-grid > div img,#products-grid > div button,#products-grid > div > div:first-child > div:first-child::after { animation:none!important;transition:none!important;transform:none!important;translate:none!important; } }
+</style>
+
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-roseGold/20 selection:text-charcoal">
 
