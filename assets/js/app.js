@@ -11,6 +11,7 @@ let lang = detectLang();
 let settings = { ...CFG.schedule };
 let products = [];
 let bookedSlots = [];
+let initialCalendarReady = false;
 let selectedServiceId = CFG.services[0].id;
 let selectedDate = toISODate(new Date());
 let selectedTime = null;
@@ -254,6 +255,7 @@ function renderBookingSection() {
 
 function renderTimeSlots() {
     const slotsGrid = document.getElementById('time-slots-grid');
+    if (!initialCalendarReady) { slotsGrid.innerHTML = ''; return; }
     const closedBanner = document.getElementById('closed-day-banner');
     const dayOfWeek = parseISODate(selectedDate).getDay();
 
@@ -296,6 +298,7 @@ function renderTimeSlots() {
 
 function selectService(id) { selectedServiceId = id; renderBookingSection(); }
 async function selectDate(dateStr) {
+    if (!initialCalendarReady) return;
     selectedDate = dateStr;
     selectedTime = null;
     await refreshBookedSlots();
@@ -723,16 +726,30 @@ function closeWhatsAppModal() { document.getElementById('whatsapp-preview-modal'
 
 /* ------------------------------ START -------------------------------- */
 window.addEventListener('DOMContentLoaded', async () => {
-    await DB.init();
-    try { settings = await DB.getSettings(); } catch (e) { console.error(e); }
-    try { products = await DB.getProducts(); } catch (e) { console.error(e); products = CFG.products; }
-    // If today is closed, preselect the next open day
-    for (let i = 0; i < 10; i++) {
-        const d = new Date(); d.setDate(d.getDate() + i);
-        if (settings.openDays.includes(d.getDay())) { selectedDate = toISODate(d); break; }
-    }
-    await refreshBookedSlots();
+    products = CFG.products;
     applyStaticTranslations();
     renderAll();
-    if (location.hash === '#admin') switchMainTab('admin');
+    // Do not offer booking times until the shared calendar has loaded.
+    document.getElementById('time-slots-grid').innerHTML = '';
+    document.getElementById('booking-submit').disabled = true;
+    try {
+        await DB.init();
+        const [remoteSettings, remoteProducts] = await Promise.all([
+            DB.getSettings().catch(e => { console.error(e); return settings; }),
+            DB.getProducts().catch(e => { console.error(e); return CFG.products; })
+        ]);
+        settings = remoteSettings;
+        products = remoteProducts;
+        if (!settings.openDays.includes(parseISODate(selectedDate).getDay())) {
+            for (let i = 0; i < 10; i++) {
+                const d = new Date(); d.setDate(d.getDate() + i);
+                if (settings.openDays.includes(d.getDay())) { selectedDate = toISODate(d); break; }
+            }
+        }
+        await refreshBookedSlots();
+        initialCalendarReady = true;
+        renderAll();
+        document.getElementById('booking-submit').disabled = false;
+        if (location.hash === '#admin') switchMainTab('admin');
+    } catch (e) { console.error(e); }
 });
