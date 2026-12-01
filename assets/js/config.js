@@ -22,11 +22,11 @@ window.SITE_CONFIG = {
         tr: '38+ Yıl Estetik & Cilt Bakımı Deneyimi'
       }
     },
-    area: { he: 'תל אביב', en: 'Tel Aviv', tr: 'Tel Aviv' },
+    area: { he: 'פתח תקווה', en: 'Petach Tikva', tr: 'Petach Tikva' },
     address: {
-      he: 'רחוב דיזנגוף 100, תל אביב',
-      en: '100 Dizengoff St, Tel Aviv',
-      tr: 'Dizengoff Cad. No:100, Tel Aviv'
+      he: 'משה סנה, פתח תקווה, אם המושבות',
+      en: 'Moshe Sneh, Petach Tikva, Em Hamoshavot',
+      tr: 'Moshe Sneh, Petach Tikva, Em Hamoshavot'
     },
     phone: '0544476162',
     whatsapp: '058-647-6162',        // business WhatsApp number (shown + used for wa.me links)
