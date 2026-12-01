@@ -177,3 +177,38 @@ html[lang="he"] .ab-hero h1 { font-size:clamp(36px,4.8vw,66px); line-height:1.18
 @media(min-width:1024px) { .ab-hero { padding-block:56px 64px; } .ab-hero > div { grid-template-columns:repeat(12,minmax(0,1fr)); } }
 @media(max-width:639px) { .ab-hero { padding-block:22px 30px; } .ab-intro { padding-block:8px; } .ab-intro::before { margin-bottom:12px; } .ab-photo { aspect-ratio: 16/10; border-radius:100px 100px 14px 14px; } .ab-quicklinks { gap:6px; } .ab-quicklinks a { flex-direction:column; gap:6px; font-size:11px; text-align:center; padding:12px 4px; } .ab-quicklinks a i:last-child { display:none; } #randevu-bolumu,#urunler-bolumu { padding-block:48px; } }
 @media(prefers-reduced-motion:reduce) { .ab-quicklinks a,#service-selection-grid > div,.ab-intro a { transition:none!important; transform:none!important; } }
+
+/* Signature collection — restrained luxury, no additional JS or font downloads. */
+.ab-brand > div:first-child { background:#302722; border:1px solid #bba17d; color:#f4e5ce; width:46px; height:46px; border-radius:50%; }
+.ab-monogram { position:relative; display:inline-block; font:600 27px/1 "Cormorant Garamond",Georgia,serif; letter-spacing:-.12em; direction:ltr; padding-inline-end:5px; }
+.ab-monogram span { font-size:19px; position:relative; top:5px; left:-2px; }
+.ab-brand [data-biz="name"] { font-family:"Cormorant Garamond",Georgia,serif!important; font-size:29px; letter-spacing:.025em!important; }
+.glass-nav { border-top:2px solid #a17b50; }
+.ab-hero { background:radial-gradient(ellipse at 12% 10%,#fffdf8 0,transparent 55%),linear-gradient(115deg,#f6f1e8,#e9dac7); }
+.ab-intro::before { display:flex; align-items:center; gap:14px; }
+.ab-intro > div:first-child { box-shadow:none; background:transparent; border-color:#c9b18f; }
+.ab-intro > div:last-child a:first-child,#booking-submit { background:linear-gradient(110deg,#302722,#514032); border:1px solid #6f5840; box-shadow:0 8px 20px -9px #30272277; }
+.ab-photo { border-radius:46% 46% 8px 8px / 32% 32% 8px 8px; }
+.ab-image-frame { position:absolute; inset:12px; border:1px solid #fff8e8a0; border-radius:inherit; z-index:1; pointer-events:none; }
+.ab-photo-mark { bottom:34px; font-size:34px; }
+.ab-hero .ab-info { border-radius:0 0 12px 12px; margin-inline:22px; }
+.ab-quicklinks { margin-top:0; max-width:1280px; padding-block:18px; gap:0; border-bottom:1px solid #e5d9ca; }
+.ab-quicklinks a { background:transparent; border:0; border-radius:0; }
+.ab-quicklinks a + a { border-inline-start:1px solid #e5d9ca; }
+.ab-section-heading::before { content:""; display:block; width:44px; height:1px; background:#a17b50; margin:0 auto 20px; }
+#service-selection-grid > div { background:#fffdf9; }
+#service-selection-grid > div[class*="bg-roseGold/10"] { background:#f1e5d5; border-color:#a17b50; box-shadow:inset 0 0 0 1px #a17b50; }
+#service-selection-grid > div > div:first-child > div:first-child { border-color:#d8c5a8; }
+#booking-form { background:#fffdf9; }
+#urunler-bolumu { background:linear-gradient(160deg,#eee4d5,#faf7f1); }
+#products-grid .product-card { border-radius:12px; }
+.ab-contact-banner { background:#fffdf9; padding:60px 24px; }
+.ab-contact-inner { max-width:1120px; margin:auto; padding:clamp(24px,5vw,64px); background:#302722; color:#fffaf1; border:1px solid #b69a72; outline:1px solid #b69a72; outline-offset:-9px; display:flex; align-items:center; justify-content:space-between; gap:28px; }
+.ab-contact-kicker { color:#dbc39f; font:600 11px/1.5 "Plus Jakarta Sans",sans-serif; letter-spacing:.25em; }
+.ab-contact-inner h2 { font-size:clamp(28px,4vw,48px); line-height:1.2; margin:12px 0; font-family:"Cormorant Garamond",Georgia,serif; }
+.ab-contact-inner p { max-width:58ch; color:#e5d8c7; font-size:14px; line-height:1.8; }
+.ab-contact-inner a { display:flex; align-items:center; justify-content:center; gap:10px; background:#f3e5cf; color:#302722; border-radius:999px; padding:16px 24px; font-size:14px; font-weight:600; flex-shrink:0; transition:background .2s,transform .2s; }
+#customer-view footer { background:#241e1b; }
+@media(hover:hover) { .ab-contact-inner a:hover { background:white; transform:translateY(-2px); } .ab-photo img { transition:transform .7s cubic-bezier(.2,.7,.3,1); } .ab-photo:hover img { transform:scale(1.045); } }
+@media(max-width:639px) { .ab-brand > div:first-child { width:36px;height:36px; } .ab-brand [data-biz="name"] { font-size:21px; } .ab-brand { gap:7px; } .ab-photo { border-radius:100px 100px 8px 8px; } .ab-contact-inner { flex-direction:column; align-items:stretch; } .ab-contact-banner { padding:32px 16px; } }
+@media(prefers-reduced-motion:reduce) { .ab-photo img,.ab-contact-inner a { transition:none!important; transform:none!important; } }
