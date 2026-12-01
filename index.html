@@ -35,7 +35,7 @@
             }
         }
     </script>
-    <link rel="stylesheet" href="assets/css/styles.css?v=20261201-booking13">
+    <link rel="stylesheet" href="assets/css/styles.css?v=20261201-calendar14">
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-roseGold/20 selection:text-charcoal">
 
@@ -192,7 +192,7 @@
                             </div>
                         </div>
 
-                        <div id="date-pills-container" class="flex gap-2.5 overflow-x-auto pb-3 mb-5"></div>
+                        <div class="ab-date-nav"><button type="button" aria-label="‹" onclick="const e=document.getElementById('date-pills-container');e.scrollBy({left:-1*(getComputedStyle(e).direction==='rtl'?-1:1)*Math.max(160,e.clientWidth*.75),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><div id="date-pills-container" class="flex gap-2.5 overflow-x-auto pb-3 mb-5"></div><button type="button" aria-label="›" onclick="const e=document.getElementById('date-pills-container');e.scrollBy({left:1*(getComputedStyle(e).direction==='rtl'?-1:1)*Math.max(160,e.clientWidth*.75),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div>
 
                         <div id="closed-day-banner" class="hidden bg-amber-50 border border-amber-200 text-amber-800 rounded-2xl p-4 text-sm text-center">
                             <i class="fa-solid fa-calendar-xmark me-1.5"></i> <span data-i18n="booking.closedDay"></span>
