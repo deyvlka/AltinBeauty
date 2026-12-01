@@ -128,7 +128,7 @@
     serviceName: r.service_name, price: Number(r.price), date: r.date, time: r.time, note: r.note,
     lang: r.lang, status: r.status
   });
-  const mapProduct = r => ({ id: r.id, name: r.name, desc: r.description, tag: r.tag, price: Number(r.price) });
+  const mapProduct = r => ({ id: r.id, name: r.name, desc: r.description, tag: r.tag, price: Number(r.price), image: r.image });
   const mapOrder = r => ({
     id: r.id, orderNo: r.order_no, customerName: r.customer_name, phone: r.phone, email: r.email,
     address: r.address, items: r.items || [], total: Number(r.total), lang: r.lang, date: (r.created_at || '').slice(0, 10)
