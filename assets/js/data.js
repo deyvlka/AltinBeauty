@@ -166,8 +166,8 @@
 
     async getProducts() {
       const { data, error } = await this.sb.from('products').select('*').eq('active', true).order('created_at', { ascending: false });
-      if (error) { console.warn(error); return C.products; }
-      return [...(data || []).map(mapProduct), ...C.products];
+      if (error) throw error;
+      return (data || []).map(mapProduct);
     },
     async addProduct(p) {
       const row = check(await this.sb.from('products')
