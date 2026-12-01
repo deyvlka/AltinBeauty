@@ -35,7 +35,38 @@
             }
         }
     </script>
-    <link rel="stylesheet" href="assets/css/styles.css?v=20261201-calendar14">
+    <link rel="stylesheet" href="assets/css/styles.css?v=20261201-calendar15">
+<style id="calendar-layout-v15">
+/* Refined calendar navigation */
+#randevu-bolumu .ab-book-calendar { padding:30px; background:#fffdf9; }
+.ab-date-nav { display:flex; align-items:center; gap:10px; margin:18px 0 24px; min-width:0; }
+.ab-date-nav > button { flex:0 0 34px; height:38px; border:1px solid #ddcbb4; border-radius:12px; background:#f6efe5; color:#805b3b; transition:background .2s; }
+.ab-date-nav > button:hover { background:#eadbc7; }
+[dir="rtl"] .ab-date-nav > button i { transform:rotate(180deg); }
+.ab-date-nav #date-pills-container { flex:1; min-width:0; margin:0; padding:4px 2px 6px; scrollbar-width:none; }
+.ab-date-nav #date-pills-container::-webkit-scrollbar { display:none; }
+#date-pills-container > button { width:86px; min-height:84px; border-radius:16px; }
+#date-pills-container > button.bg-charcoal { background:linear-gradient(145deg,#967044,#62472f); border-color:#967044; box-shadow:0 5px 12px #805b3b25; }
+#date-pills-container > button.bg-charcoal > div { color:#fff; }
+#time-slots-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+#time-slots-grid > button { min-height:64px; border-radius:14px; font-size:16px; }
+#time-slots-grid > button[class*="bg-emerald-50"] { background:#f2f8f3; border-color:#b4d4c1; color:#24583e; }
+#time-slots-grid > button[class*="bg-emerald-50"]:hover { background:#e2f0e6; border-color:#76a98b; }
+@media(min-width:640px){#time-slots-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
+@media(max-width:639px){#randevu-bolumu .ab-book-calendar{padding:18px 14px;} .ab-date-nav{gap:6px;} .ab-date-nav > button{flex-basis:28px;} #date-pills-container > button{width:74px;min-height:74px;} #time-slots-grid{gap:8px;} #time-slots-grid > button{min-height:58px;font-size:14px;}}
+
+
+/* Calendar revision 15: explicit layout independent of utility stylesheet order */
+#randevu-bolumu .ab-date-nav { display:flex; align-items:center; gap:12px; }
+#randevu-bolumu .ab-date-nav #date-pills-container { display:flex; overflow-x:auto; scrollbar-width:none; }
+#randevu-bolumu .ab-date-nav #date-pills-container::-webkit-scrollbar { display:none; }
+#randevu-bolumu .ab-date-nav > button { font-size:23px; line-height:1; flex:0 0 36px; height:46px; }
+#randevu-bolumu #time-slots-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+#randevu-bolumu #time-slots-grid > button { min-height:68px; font-size:16px; }
+@media(max-width:639px){#randevu-bolumu #time-slots-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;} #randevu-bolumu .ab-date-nav{gap:6px;} #randevu-bolumu .ab-date-nav > button{flex-basis:28px;} }
+
+[dir="rtl"] .ab-date-arrow { transform:rotate(180deg); }
+</style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-roseGold/20 selection:text-charcoal">
 
@@ -192,7 +223,7 @@
                             </div>
                         </div>
 
-                        <div class="ab-date-nav"><button type="button" aria-label="‹" onclick="const e=document.getElementById('date-pills-container');e.scrollBy({left:-1*(getComputedStyle(e).direction==='rtl'?-1:1)*Math.max(160,e.clientWidth*.75),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><div id="date-pills-container" class="flex gap-2.5 overflow-x-auto pb-3 mb-5"></div><button type="button" aria-label="›" onclick="const e=document.getElementById('date-pills-container');e.scrollBy({left:1*(getComputedStyle(e).direction==='rtl'?-1:1)*Math.max(160,e.clientWidth*.75),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div>
+                        <div class="ab-date-nav"><button type="button" aria-label="‹" onclick="const e=document.getElementById('date-pills-container');e.scrollBy({left:-1*(getComputedStyle(e).direction==='rtl'?-1:1)*Math.max(160,e.clientWidth*.75),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})"><span aria-hidden="true" style="display:inline-block" class="ab-date-arrow">‹</span></button><div id="date-pills-container" class="flex gap-2.5 overflow-x-auto pb-3 mb-5"></div><button type="button" aria-label="›" onclick="const e=document.getElementById('date-pills-container');e.scrollBy({left:1*(getComputedStyle(e).direction==='rtl'?-1:1)*Math.max(160,e.clientWidth*.75),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})"><span aria-hidden="true" style="display:inline-block" class="ab-date-arrow">›</span></button></div>
 
                         <div id="closed-day-banner" class="hidden bg-amber-50 border border-amber-200 text-amber-800 rounded-2xl p-4 text-sm text-center">
                             <i class="fa-solid fa-calendar-xmark me-1.5"></i> <span data-i18n="booking.closedDay"></span>
