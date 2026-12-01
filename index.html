@@ -88,6 +88,14 @@
 @media(prefers-reduced-motion:reduce) { #products-grid > div,#products-grid > div img,#products-grid > div button,#products-grid > div > div:first-child > div:first-child::after { animation:none!important;transition:none!important;transform:none!important;translate:none!important; } }
 </style>
 
+<style id="instagram-v18">
+.ab-instagram-nav{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid #d9c4a6;border-radius:50%;color:#926d47;font-size:19px;transition:transform .25s,background .25s,color .25s}
+.ab-instagram-section{padding:24px 16px 32px;display:flex;justify-content:center;background:#faf7f1}
+.ab-instagram-follow{display:flex;align-items:center;gap:16px;padding:16px 24px;border:1px solid #d9c4a6;border-radius:20px;background:#fffdf9;color:#805b3b;box-shadow:0 8px 24px #805b3b12;transition:transform .25s,box-shadow .25s;max-width:100%}
+.ab-instagram-follow>.fa-instagram{font-size:32px}.ab-instagram-follow strong,.ab-instagram-follow small{display:block}.ab-instagram-follow small{font-size:12px;margin-top:4px}.ab-instagram-follow>.fa-arrow-up-right-from-square{font-size:12px;margin-inline-start:8px}
+@media(hover:hover){.ab-instagram-nav:hover{transform:translateY(-2px);background:#926d47;color:white}.ab-instagram-follow:hover{transform:translateY(-4px);box-shadow:0 14px 28px #805b3b25}}
+@media(prefers-reduced-motion:reduce){.ab-instagram-nav,.ab-instagram-follow{transition:none;transform:none!important}}
+</style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-roseGold/20 selection:text-charcoal">
 
@@ -110,6 +118,7 @@
                 <a href="#randevu-bolumu" class="hover:text-roseDark transition" data-i18n="nav.booking"></a>
                 <a href="#urunler-bolumu" class="hover:text-roseDark transition" data-i18n="nav.products"></a>
                 <a href="#hakkimizda-bolumu" class="hover:text-roseDark transition" data-i18n="nav.about"></a>
+                <a class="ab-instagram-nav" data-biz="instagram" href="https://www.instagram.com/z.altinbeauty/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @z.altinbeauty"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
             </nav>
 
             <!-- Right actions -->
@@ -349,6 +358,7 @@
         <section class="ab-contact-banner"><div class="ab-contact-inner"><div><span class="ab-contact-kicker">ALTIN BEAUTY</span><h2 data-i18n="hero.titleAccent"></h2><p data-biz="about"></p></div><a href="#randevu-bolumu"><i class="fa-regular fa-calendar-check"></i><span data-i18n="hero.ctaBook"></span></a></div></section>
 
         <!-- ABOUT / FOOTER -->
+        <section class="ab-instagram-section"><a data-biz="instagram" href="https://www.instagram.com/z.altinbeauty/" target="_blank" rel="noopener noreferrer" class="ab-instagram-follow"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span><strong data-i18n="social.instagram"></strong><small dir="ltr">@z.altinbeauty</small></span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></section>
         <footer id="hakkimizda-bolumu" class="bg-charcoal text-cream/80 py-12">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8 text-sm">
                 <div>
@@ -365,7 +375,7 @@
                         <li><i class="fa-brands fa-whatsapp text-whatsapp me-2"></i><a data-biz="whatsapp" dir="ltr" target="_blank" rel="noopener" class="hover:text-white"></a> <span data-i18n="footer.autoLine"></span></li>
                         <li><i class="fa-regular fa-envelope text-roseGold me-2"></i><a data-biz="email" class="hover:text-white"></a></li>
                         <li><i class="fa-solid fa-location-dot text-roseGold me-2"></i><span data-biz="address"></span></li>
-                        <li id="instagram-row" class="hidden"><i class="fa-brands fa-instagram text-roseGold me-2"></i><a data-biz="instagram" target="_blank" rel="noopener" class="hover:text-white">Instagram</a></li>
+                        <li id="instagram-row" class="hidden"><i class="fa-brands fa-instagram text-roseGold me-2"></i><a data-biz="instagram" target="_blank" rel="noopener" class="hover:text-white" dir="ltr">@z.altinbeauty</a></li>
                     </ul>
                 </div>
                 <div>
@@ -726,8 +736,8 @@
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
     <!-- App -->
-    <script src="assets/js/config.js?v=20261201-address11"></script>
-    <script src="assets/js/i18n.js?v=20261201-audit16"></script>
+    <script src="assets/js/config.js?v=20261201-instagram18"></script>
+    <script src="assets/js/i18n.js?v=20261201-instagram18"></script>
     <script src="assets/js/data.js?v=20261201-1"></script>
     <script src="assets/js/notify.js?v=20261201-1"></script>
     <script src="assets/js/app.js?v=20261201-audit16"></script>
