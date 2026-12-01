@@ -203,6 +203,51 @@ html body .glass-nav .ab-brand [data-biz="name"]{font-family:"Cormorant Garamond
 .ab-before-after input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .ab-before-after:focus-within{outline:2px solid #a17b50;outline-offset:3px}
 </style>
+<style id="ab-premium-refinement">
+/* Customer-only visual refinement; no booking or store behavior changes. */
+#customer-view{--premium-ink:#302722;--premium-gold:#a17b50;--premium-line:#e3d4bf;--premium-paper:#fffdf9}
+#customer-view .ab-hero{background:radial-gradient(ellipse at 10% 5%,#fffdf9 0,transparent 60%),linear-gradient(125deg,#f8f3eb,#e9d9c3)}
+#customer-view .ab-intro h1{color:#302722;letter-spacing:-.035em}
+html[lang="he"] #customer-view .ab-intro h1{letter-spacing:normal}
+#customer-view .ab-intro h1 [data-i18n="hero.titleAccent"]{color:#8b623d}
+#customer-view .ab-intro>p{color:#62554b;line-height:1.75}
+#customer-view .ab-intro a:first-child,#customer-view .ab-contact-inner a{box-shadow:0 8px 20px #30272220;transition:box-shadow .25s,transform .25s,background .25s}
+#customer-view .ab-intro a:first-child{background:linear-gradient(115deg,#302722,#59402d);border:1px solid #9c7952}
+#customer-view .ab-intro a:nth-child(2){border-color:#c6ac89;background:#fffdf9}
+#customer-view .ab-photo{box-shadow:0 18px 36px -24px #30272270}
+#customer-view .ab-photo .ab-image-frame{border-color:#f6e4c9aa}
+#customer-view .ab-info{background:linear-gradient(145deg,#fffdf9,#faf5ed);border-color:#d8c3a6;box-shadow:0 14px 35px -25px #30272266}
+#customer-view .ab-quicklinks a{color:#594332;transition:background .25s,color .25s,transform .25s}
+#customer-view .ab-quicklinks a i:first-child{color:#9a7048}
+#customer-view .ab-section-heading::before{width:66px;height:2px;background:linear-gradient(90deg,transparent,#a17b50,transparent)}
+#customer-view .ab-section-heading h2,#customer-view .ab-reviews h2{color:#302722;line-height:1.2}
+#customer-view .ab-section-heading p{color:#6b5b4c;line-height:1.65}
+#customer-view .ab-book-services,#customer-view .ab-book-calendar,#customer-view #booking-form{background:linear-gradient(155deg,#fffdf9,#fffaf4);border-color:#dfcfb9;box-shadow:0 12px 30px -25px #30272266}
+#customer-view #service-selection-grid>div{min-width:0;box-shadow:0 4px 12px -10px #30272255;transition:box-shadow .2s,transform .2s,border-color .2s}
+#customer-view #service-selection-grid>div>div:first-child{min-width:0}
+#customer-view #service-selection-grid>div>div:first-child>div:last-child{min-width:0;overflow-wrap:anywhere}
+#customer-view #service-selection-grid>div>div:last-child{color:#805b3b;font-variant-numeric:tabular-nums}
+#customer-view #urunler-bolumu{background:linear-gradient(180deg,#f7f0e5,#fcf9f4);border-color:#e2d3bd}
+#customer-view #products-grid>div{background:#fffdf9;border-color:#dfcfb9;box-shadow:0 9px 25px -21px #30272277}
+#customer-view #products-grid>div>div:first-child>div:first-child{background:linear-gradient(145deg,#f8f1e7,#e9dac5);border-color:#e3d4bf}
+#customer-view #products-grid>div h3{color:#302722;line-height:1.4}
+#customer-view #products-grid>div>div:last-child>span{color:#79532f;font-variant-numeric:tabular-nums}
+#customer-view #products-grid>div button{background:linear-gradient(115deg,#302722,#59402d);border:1px solid #9c7952}
+#customer-view .ab-reviews{background:linear-gradient(180deg,#fffdf9,#f7f0e6)}
+#customer-view .ab-review-card{border-color:#dfcfb9;background:linear-gradient(145deg,#fffdf9,#faf5ed)}
+#customer-view .ab-review-stars{color:#946c3e}
+#customer-view .ab-contact-inner{background:radial-gradient(ellipse at 90% 0,#63472f 0,transparent 65%),#302722;box-shadow:0 16px 40px -26px #30272288}
+#customer-view .ab-instagram-section{background:linear-gradient(180deg,#fffdf9,#f4eadc)}
+#customer-view .ab-instagram-follow{border-color:#c6ac89;background:linear-gradient(145deg,#fffdf9,#f8efe3)}
+#customer-view footer{background:radial-gradient(ellipse at 0 0,#59402d 0,transparent 65%),#302722;border-top:2px solid #b99a70}
+#customer-view footer h4{color:#f5e5cc;letter-spacing:.02em}
+#customer-view footer a:hover{color:#fff1d8}
+#customer-view footer [data-biz="name"]{color:#f5e5cc}
+#customer-view a:focus-visible,#customer-view button:focus-visible{outline:2px solid #a17b50;outline-offset:3px}
+@media(hover:hover){#customer-view .ab-intro a:hover{transform:translateY(-2px);box-shadow:0 12px 24px #30272225}#customer-view #service-selection-grid>div:hover{box-shadow:0 8px 20px -12px #30272255}#customer-view .ab-quicklinks a:hover{background:#f4eadc;color:#79532f}}
+@media(max-width:639px){#customer-view .ab-intro>p{line-height:1.65}#customer-view .ab-book-services,#customer-view .ab-book-calendar,#customer-view #booking-form{box-shadow:0 8px 20px -18px #30272266}}
+@media(prefers-reduced-motion:reduce){#customer-view .ab-intro a,#customer-view .ab-quicklinks a,#customer-view #service-selection-grid>div,#customer-view .ab-contact-inner a{transition:none!important;transform:none!important}}
+</style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-roseGold/20 selection:text-charcoal">
 
