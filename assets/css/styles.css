@@ -291,3 +291,21 @@ html[dir="rtl"] .ab-scroll-progress { transform-origin:right; }
 #time-slots-grid > button:focus-visible,#date-pills-container > button:focus-visible { outline:2px solid #805b3b; outline-offset:2px; }
 @media(min-width:1024px){ #randevu-bolumu .ab-book-main { grid-column:span 8 / span 8; min-width:0; } #randevu-bolumu .ab-book-details { grid-column:span 4 / span 4; min-width:0; } }
 @media(max-width:639px){ #randevu-bolumu .ab-book-services { padding:14px; } #randevu-bolumu .ab-book-calendar { padding:18px 14px; } #date-pills-container > button { width:78px; min-height:66px; } #time-slots-grid { gap:8px; } }
+
+/* Refined calendar navigation */
+#randevu-bolumu .ab-book-calendar { padding:30px; background:#fffdf9; }
+.ab-date-nav { display:flex; align-items:center; gap:10px; margin:18px 0 24px; min-width:0; }
+.ab-date-nav > button { flex:0 0 34px; height:38px; border:1px solid #ddcbb4; border-radius:12px; background:#f6efe5; color:#805b3b; transition:background .2s; }
+.ab-date-nav > button:hover { background:#eadbc7; }
+[dir="rtl"] .ab-date-nav > button i { transform:rotate(180deg); }
+.ab-date-nav #date-pills-container { flex:1; min-width:0; margin:0; padding:4px 2px 6px; scrollbar-width:none; }
+.ab-date-nav #date-pills-container::-webkit-scrollbar { display:none; }
+#date-pills-container > button { width:86px; min-height:84px; border-radius:16px; }
+#date-pills-container > button.bg-charcoal { background:linear-gradient(145deg,#967044,#62472f); border-color:#967044; box-shadow:0 5px 12px #805b3b25; }
+#date-pills-container > button.bg-charcoal > div { color:#fff; }
+#time-slots-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+#time-slots-grid > button { min-height:64px; border-radius:14px; font-size:16px; }
+#time-slots-grid > button[class*="bg-emerald-50"] { background:#f2f8f3; border-color:#b4d4c1; color:#24583e; }
+#time-slots-grid > button[class*="bg-emerald-50"]:hover { background:#e2f0e6; border-color:#76a98b; }
+@media(min-width:640px){#time-slots-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
+@media(max-width:639px){#randevu-bolumu .ab-book-calendar{padding:18px 14px;} .ab-date-nav{gap:6px;} .ab-date-nav > button{flex-basis:28px;} #date-pills-container > button{width:74px;min-height:74px;} #time-slots-grid{gap:8px;} #time-slots-grid > button{min-height:58px;font-size:14px;}}
