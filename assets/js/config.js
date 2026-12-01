@@ -28,9 +28,9 @@ window.SITE_CONFIG = {
       en: '100 Dizengoff St, Tel Aviv',
       tr: 'Dizengoff Cad. No:100, Tel Aviv'
     },
-    phone: '03-555-0199',
+    phone: '0544476162',
     whatsapp: '058-647-6162',        // business WhatsApp number (shown + used for wa.me links)
-    email: 'hello@aura-beauty.example',
+    email: 'altinalkan68@gmail.com',
     instagram: '',                   // e.g. 'https://instagram.com/aura.beauty'
     mapsUrl: '',                     // Google Maps link to the studio
     about: {
