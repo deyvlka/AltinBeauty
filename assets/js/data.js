@@ -138,44 +138,6 @@
   });
   function check({ data, error }) { if (error) throw error; return data; }
 
-  async function secureSubmit(action, payload) {
-    const form = document.getElementById(action === 'book_appointment' ? 'booking-form' : 'checkout-form');
-    if (!window.turnstile || !form) throw new Error('VERIFICATION_UNAVAILABLE');
-    const container = document.createElement('div');
-    const button = form.querySelector('button[type="submit"]');
-    if (button) button.before(container); else form.append(container);
-    let widget, timer;
-    try {
-      const token = await new Promise((resolve, reject) => {
-        timer = setTimeout(() => reject(new Error('VERIFICATION_TIMEOUT')), 120000);
-        widget = window.turnstile.render(container, {
-          sitekey: '0x4AAAAAAGbF2K5-9aue3GVE', action,
-          callback: resolve,
-          'error-callback': () => reject(new Error('VERIFICATION_FAILED')),
-          'expired-callback': () => reject(new Error('VERIFICATION_EXPIRED')),
-          'timeout-callback': () => reject(new Error('VERIFICATION_TIMEOUT'))
-        });
-      });
-      const cfg = C.integrations.supabase;
-      const response = await fetch(cfg.url.replace(/\/$/, '') + '/functions/v1/secure-submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', apikey: cfg.anonKey, Authorization: 'Bearer ' + cfg.anonKey },
-        body: JSON.stringify({ action, token, payload })
-      });
-      const result = await response.json();
-      if (!response.ok || result.success !== true) {
-        const error = new Error(result.error || 'SUBMISSION_FAILED');
-        error.code = result.error;
-        throw error;
-      }
-      return { data: result.data, error: null };
-    } finally {
-      clearTimeout(timer);
-      if (widget !== undefined) window.turnstile.remove(widget);
-      container.remove();
-    }
-  }
-
   const Remote = {
     mode: 'supabase',
     sb: null,
@@ -218,11 +180,11 @@
       return (rows || []).map(r => r.time);
     },
     async bookAppointment(a) {
-      const { data, error } = await secureSubmit('book_appointment', {
+      const { data, error } = await this.sb.rpc('book_appointment', { p: {
         customer_name: a.customerName, phone: a.phone, email: a.email, service_id: a.serviceId,
         service_name: a.serviceName, price: a.price, date: a.date, time: a.time, note: a.note,
         consent_marketing: !!a.consentMarketing, lang: a.lang
-      });
+      } });
       if (error) {
         if (error.code === '23505' || /SLOT_TAKEN|duplicate/i.test(error.message || '')) throw slotTakenError();
         throw error;
@@ -239,10 +201,10 @@
     },
 
     async placeOrder(o) {
-      const { data, error } = await secureSubmit('place_order', {
+      const { data, error } = await this.sb.rpc('place_order', { p: {
         customer_name: o.customerName, phone: o.phone, email: o.email, address: o.address,
         items: o.items, total: o.total, lang: o.lang, consent_marketing: !!o.consentMarketing
-      });
+      } });
       if (error) throw error;
       return { ...o, orderNo: data, date: toISODate(new Date()) };
     },
