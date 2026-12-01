@@ -70,3 +70,39 @@ html[dir="ltr"] .whatsapp-float {
     background-size: cover;
     background-position: center;
 }
+
+
+/* Hebrew typography: use Heebo consistently for clear, modern, readable RTL text. */
+html[lang="he"] body,
+html[lang="he"] body button,
+html[lang="he"] body input,
+html[lang="he"] body select,
+html[lang="he"] body textarea,
+html[lang="he"] body .font-sans,
+html[lang="he"] body .font-serif {
+    font-family: "Heebo", Arial, sans-serif !important;
+    letter-spacing: normal;
+}
+
+html[lang="he"] body {
+    line-height: 1.7;
+    font-weight: 400;
+}
+
+html[lang="he"] body h1,
+html[lang="he"] body h2,
+html[lang="he"] body h3,
+html[lang="he"] body h4,
+html[lang="he"] body .font-bold,
+html[lang="he"] body .font-semibold {
+    line-height: 1.35;
+}
+
+html[lang="he"] body p,
+html[lang="he"] body label,
+html[lang="he"] body button,
+html[lang="he"] body input,
+html[lang="he"] body select,
+html[lang="he"] body textarea {
+    letter-spacing: normal;
+}
