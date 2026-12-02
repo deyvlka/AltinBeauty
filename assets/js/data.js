@@ -183,7 +183,7 @@
       const { data, error } = await this.sb.rpc('book_appointment', { p: {
         customer_name: a.customerName, phone: a.phone, email: a.email, service_id: a.serviceId,
         service_name: a.serviceName, price: a.price, date: a.date, time: a.time, note: a.note,
-        consent_marketing: !!a.consentMarketing, lang: a.lang
+        consent_marketing: !!a.consentMarketing, whatsapp_consent: a.whatsappConsent === true, lang: a.lang
       } });
       if (error) {
         if (error.code === '23505' || /SLOT_TAKEN|duplicate/i.test(error.message || '')) throw slotTakenError();
