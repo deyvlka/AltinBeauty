@@ -29,7 +29,7 @@ window.I18N = {
     'card.autoNotify': 'עדכונים אוטומטיים:',
     'card.active': 'פעיל',
     'card.studio': 'סטודיו:',
-    'card.info': 'לאחר קביעת התור תישלח אלייך <strong>הודעת אישור בוואטסאפ ובמייל</strong>, ותזכורת בבוקר יום הטיפול.',
+    'card.info': 'לאחר קביעת התור ניתן לקבל <strong>אישור ותזכורת בוואטסאפ</strong>, בהתאם לזמינות השירות.',
 
     'booking.eyebrow': 'יומן זמינות חי',
     'booking.title': 'קביעת תור אונליין',
@@ -255,7 +255,7 @@ window.I18N = {
     'card.autoNotify': 'Automatic Updates:',
     'card.active': 'Active',
     'card.studio': 'Studio:',
-    'card.info': "Once you book, you'll receive a <strong>WhatsApp and email confirmation</strong>, plus a reminder on the morning of your appointment.",
+    'card.info': "After booking, you can receive <strong>WhatsApp confirmation and reminders</strong>, subject to service availability.",
 
     'booking.eyebrow': 'Live Availability Calendar',
     'booking.title': 'Book an Appointment Online',
@@ -481,7 +481,7 @@ window.I18N = {
     'card.autoNotify': 'Otomatik Bilgilendirme:',
     'card.active': 'Aktif',
     'card.studio': 'Stüdyo:',
-    'card.info': 'Randevu oluşturduğunuzda telefonunuza <strong>WhatsApp ve e-posta onayı</strong> gönderilir, randevu sabahı da hatırlatma yapılır.',
+    'card.info': 'Randevu oluşturduğunuzda hizmetin uygunluğuna göre <strong>WhatsApp onayı ve hatırlatma mesajları</strong> alabilirsiniz.',
 
     'booking.eyebrow': 'Canlı Müsaitlik Takvimi',
     'booking.title': 'Online Randevu Oluşturun',
