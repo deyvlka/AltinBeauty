@@ -357,6 +357,7 @@ async function handleBookingSubmit(e) {
         email: document.getElementById('cust-email').value.trim(),
         note: document.getElementById('cust-note').value.trim(),
         consentMarketing: document.getElementById('cust-marketing').checked,
+        whatsappConsent: document.getElementById('cust-wa-optout')?.checked === false,
         serviceId: srv.id,
         serviceName: L(srv.name),
         price: srv.price,
@@ -403,7 +404,7 @@ async function handleBookingSubmit(e) {
         linkPhone: CFG.business.whatsapp,
         linkText: t('msg.toBusiness', vars),
         linkLabel: t('wa.openCustomer'),
-        footer: (sent.whatsapp || sent.email) ? t('wa.footerSent') : t('wa.footerDemo')
+        footer: apt.whatsappConsent ? t('wa.bookingQueued') : t('wa.bookingNoWhatsApp')
     });
 
     selectedTime = null;
