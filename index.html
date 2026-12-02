@@ -472,10 +472,13 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
 
                         <div class="space-y-2 text-xs text-muted leading-relaxed">
                             <p data-i18n="form.consentService"></p>
-                            <label class="flex items-start gap-2 cursor-pointer">
-                                <input type="checkbox" id="cust-wa-optout" class="mt-1 rounded text-roseGold focus:ring-roseGold">
-                                <span data-i18n="form.waOptout"></span>
-                            </label>
+                            <details class="text-xs text-muted">
+                                <summary class="cursor-pointer underline" data-i18n="form.waOptout"></summary>
+                                <label class="flex items-start gap-2 mt-2 cursor-pointer">
+                                    <input type="checkbox" id="cust-wa-optout" class="mt-1 rounded text-roseGold focus:ring-roseGold">
+                                    <span data-i18n="form.waOptout"></span>
+                                </label>
+                            </details>
                         </div>
                         <button type="submit" id="booking-submit" class="w-full py-3.5 rounded-full bg-charcoal text-white font-semibold text-sm hover:bg-roseDark transition shadow-md flex items-center justify-center gap-2 disabled:opacity-60">
                             <i class="fa-brands fa-whatsapp text-whatsapp text-lg"></i>
