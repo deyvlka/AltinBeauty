@@ -6,6 +6,16 @@
    ===================================================================== */
 window.I18N = {
   he: {
+    "terms.title": "תקנון האתר",
+    "terms.use": "שימוש באתר",
+    "terms.useText": "האתר של Altin Beauty מאפשר קביעת תורים והזמנת מוצרים. יש למסור פרטים נכונים ולהשתמש באתר באופן חוקי.",
+    "terms.booking": "תורים וטיפולים",
+    "terms.bookingText": "התורים כפופים לזמינות ולשעות הפעילות. יש לעדכן אותנו בהקדם אם נדרש שינוי או ביטול. התאמת הטיפול נבחנת מול המטפלת; אין הבטחה לתוצאה מסוימת.",
+    "terms.orders": "הזמנות ותשלום",
+    "terms.ordersText": "מחירים מוצגים בשקלים. פרטי ההזמנה, התשלום והאספקה ייקבעו בהתאם לפרטים המוצגים בעת ההזמנה ובכפוף לדין. לבירור ביטול או החזרה יש לפנות אלינו. אין באמור כדי לגרוע מזכויות הצרכן לפי דין.",
+    "terms.contact": "פרטיות ויצירת קשר",
+    "terms.contactText": "הטיפול במידע מתואר במדיניות הפרטיות. לשאלות, שינויים וביטולים ניתן לפנות אלינו:",
+    "terms.privacy": "מדיניות פרטיות",
     "privacy.title": "מדיניות פרטיות",
     "privacy.delete": "הוראות למחיקת מידע",
     "privacy.home": "דף הבית",
@@ -250,6 +260,16 @@ window.I18N = {
   },
 
   en: {
+    "terms.title": "Website terms",
+    "terms.use": "Website use",
+    "terms.useText": "Altin Beauty provides online appointment booking and product ordering. Please provide accurate details and use the website lawfully.",
+    "terms.booking": "Appointments and treatments",
+    "terms.bookingText": "Appointments are subject to availability and opening hours. Contact us promptly if you need to change or cancel. Treatment suitability is assessed with the specialist; specific results are not guaranteed.",
+    "terms.orders": "Orders and payment",
+    "terms.ordersText": "Prices are displayed in Israeli shekels. Order, payment and delivery details are subject to the information presented when ordering and applicable law. Contact us about cancellations or returns. Nothing here limits statutory consumer rights.",
+    "terms.contact": "Privacy and contact",
+    "terms.contactText": "Our privacy policy describes how information is handled. For questions, changes or cancellations, contact us:",
+    "terms.privacy": "Privacy policy",
     "privacy.title": "Privacy policy",
     "privacy.delete": "Data deletion instructions",
     "privacy.home": "Home",
@@ -494,6 +514,16 @@ window.I18N = {
   },
 
   tr: {
+    "terms.title": "Site kullanım koşulları",
+    "terms.use": "Site kullanımı",
+    "terms.useText": "Altin Beauty internet üzerinden randevu ve ürün siparişi sunar. Lütfen doğru bilgi verin ve siteyi hukuka uygun kullanın.",
+    "terms.booking": "Randevular ve bakımlar",
+    "terms.bookingText": "Randevular müsaitlik ve çalışma saatlerine bağlıdır. Değişiklik veya iptal gerektiğinde en kısa sürede iletişime geçin. Bakımın uygunluğu uzmanla değerlendirilir; belirli bir sonuç garanti edilmez.",
+    "terms.orders": "Sipariş ve ödeme",
+    "terms.ordersText": "Fiyatlar İsrail şekeli cinsindendir. Sipariş, ödeme ve teslimat bilgileri sipariş sırasında gösterilen bilgilere ve yürürlükteki hukuka tabidir. İptal veya iade için bizimle iletişime geçin. Yasal tüketici hakları saklıdır.",
+    "terms.contact": "Gizlilik ve iletişim",
+    "terms.contactText": "Bilgilerin işlenmesi gizlilik politikasında açıklanır. Sorular, değişiklikler ve iptaller için bize ulaşın:",
+    "terms.privacy": "Gizlilik politikası",
     "privacy.title": "Gizlilik politikası",
     "privacy.delete": "Veri silme talimatları",
     "privacy.home": "Ana sayfa",
