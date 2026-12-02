@@ -354,7 +354,7 @@ async function handleBookingSubmit(e) {
     const apt = {
         customerName: document.getElementById('cust-name').value.trim(),
         phone: document.getElementById('cust-phone').value.trim(),
-        email: document.getElementById('cust-email').value.trim(),
+        email: '',
         note: document.getElementById('cust-note').value.trim(),
         consentMarketing: document.getElementById('cust-marketing').checked,
         whatsappConsent: document.getElementById('cust-wa-optout')?.checked === false,
