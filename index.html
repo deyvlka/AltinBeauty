@@ -631,9 +631,14 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
             <button onclick="switchAdminSubTab('products')" id="subtab-btn-products" class="admin-subtab-btn px-5 py-2.5 rounded-t-xl font-semibold text-sm bg-white text-muted hover:text-charcoal transition whitespace-nowrap">
                 <i class="fa-solid fa-box-open me-1.5"></i><span data-i18n="tab.products"></span>
             </button>
+            <button onclick="switchAdminSubTab('health')" id="subtab-btn-health" class="admin-subtab-btn px-5 py-2.5 rounded-t-xl font-semibold text-sm bg-white text-muted hover:text-charcoal transition whitespace-nowrap"><i class="fa-solid fa-heart-pulse me-1"></i><span data-i18n="health.title"></span></button>
         </div>
 
         <!-- SUB TAB 1: APPOINTMENTS -->
+        <div id="admin-subtab-health" class="admin-subtab-content hidden space-y-4">
+<div class="bg-white rounded-3xl p-5 border border-roseGold/20">
+<div class="flex items-center justify-between gap-3 mb-4"><h2 class="font-serif text-xl font-bold" data-i18n="health.title"></h2><button onclick="refreshSystemHealth()" class="px-4 py-2 rounded-xl bg-sand text-charcoal text-sm font-semibold" data-i18n="health.refresh"></button></div>
+<div id="system-health-data" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" aria-live="polite"></div></div></div>
         <div id="admin-subtab-appointments" class="admin-subtab-content space-y-4">
             <div class="bg-white rounded-3xl p-6 border border-roseGold/20 shadow-sm">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
