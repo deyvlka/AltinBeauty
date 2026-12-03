@@ -176,7 +176,21 @@ async function switchMainTab(tab) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+async function refreshSystemHealth() {
+ const out=document.getElementById('system-health-data'); if(!out)return;
+ out.replaceChildren();
+ try {
+ if(!DB.sb || !(await DB.isAdmin()))throw Error();
+ const {data,error}=await DB.sb.rpc('admin_system_summary'); if(error||!data)throw Error();
+ if(!(await DB.isAdmin()))return;
+ const fields=['accepted','failed','delivered','read','delivery_failed','email','checked_at'];
+ const add=(label,value)=>{const row=document.createElement('div');row.className='rounded-xl bg-cream p-4';const a=document.createElement('div');a.className='text-xs text-muted';a.textContent=label;const b=document.createElement('div');b.className='font-semibold text-charcoal mt-1';b.textContent=String(value);row.append(a,b);out.append(row);};
+ add(t('health.title'),t(data.healthy?'health.ok':'health.bad'));
+ for(const k of fields)add(t('health.'+k),k==='checked_at'?new Date(data[k]).toLocaleString():data[k]);
+ }catch{out.textContent=t('health.error');}
+}
 function switchAdminSubTab(subtab) {
+    if(subtab==='health') refreshSystemHealth();
     document.querySelectorAll('.admin-subtab-content').forEach(el => el.classList.add('hidden'));
     document.getElementById(`admin-subtab-${subtab}`).classList.remove('hidden');
     document.querySelectorAll('.admin-subtab-btn').forEach(btn => {
