@@ -6,6 +6,17 @@
    ===================================================================== */
 window.I18N = {
   he: {
+    "health.history": "היסטוריית תקלות (30 רשומות אחרונות)",
+    "health.empty": "אין תקלות מתועדות",
+    "health.send_failed": "שליחת WhatsApp נכשלה",
+    "health.delivery_failed_reason": "מסירת WhatsApp נכשלה",
+    "health.email_unconfirmed": "קבלת הדוא״ל לא אומתה",
+    "health.admin_notification": "הודעה למנהלת",
+    "health.customer_confirmation": "אישור תור",
+    "health.customer_reminder": "תזכורת לתור",
+    "health.email_kind": "התראת דוא״ל",
+    "health.code": "קוד שגיאה",
+    "health.history_error": "טעינת היסטוריית התקלות נכשלה",
     "health.database": "חיבור למסד הנתונים",
     "health.whatsapp": "אוטומציית WhatsApp",
     "health.email_health": "משימת ניטור דוא״ל",
@@ -275,6 +286,17 @@ window.I18N = {
   },
 
   en: {
+    "health.history": "Technical error history (last 30 records)",
+    "health.empty": "No recorded technical errors",
+    "health.send_failed": "WhatsApp send failed",
+    "health.delivery_failed_reason": "WhatsApp delivery failed",
+    "health.email_unconfirmed": "Email acceptance unconfirmed",
+    "health.admin_notification": "Admin notification",
+    "health.customer_confirmation": "Appointment confirmation",
+    "health.customer_reminder": "Appointment reminder",
+    "health.email_kind": "Email alert",
+    "health.code": "Error code",
+    "health.history_error": "Unable to load error history",
     "health.database": "Database connection",
     "health.whatsapp": "WhatsApp automation",
     "health.email_health": "Email monitoring job",
@@ -544,6 +566,17 @@ window.I18N = {
   },
 
   tr: {
+    "health.history": "Teknik hata geçmişi (son 30 kayıt)",
+    "health.empty": "Kayıtlı teknik hata yok",
+    "health.send_failed": "WhatsApp gönderimi başarısız",
+    "health.delivery_failed_reason": "WhatsApp teslimat hatası",
+    "health.email_unconfirmed": "E-posta kabulü doğrulanmadı",
+    "health.admin_notification": "Yönetici bildirimi",
+    "health.customer_confirmation": "Randevu onayı",
+    "health.customer_reminder": "Randevu hatırlatması",
+    "health.email_kind": "E-posta uyarısı",
+    "health.code": "Hata kodu",
+    "health.history_error": "Hata geçmişi yüklenemedi",
     "health.database": "Veritabanı bağlantısı",
     "health.whatsapp": "WhatsApp otomasyonu",
     "health.email_health": "E-posta kontrol görevi",
