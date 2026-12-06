@@ -152,7 +152,10 @@
     async logout() { await this.sb.auth.signOut(); },
 
     async getSettings() {
-      const { data, error } = await this.sb.from('settings').select('*').eq('id', 1).maybeSingle();
+      const early = window.earlyScheduleRequest;
+      window.earlyScheduleRequest = null;
+      const prefetched = early ? await early : null;
+      const { data, error } = prefetched ? {data:prefetched,error:null} : await this.sb.from('settings').select('start_hour,end_hour,open_days,daily_hours').eq('id', 1).maybeSingle();
       if (error || !data) throw error || new Error('SETTINGS_NOT_FOUND');
       return { ...C.schedule, startHour: data.start_hour, endHour: data.end_hour, openDays: data.open_days, dailyHours: data.daily_hours || {} };
     },
