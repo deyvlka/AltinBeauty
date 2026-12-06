@@ -18,8 +18,11 @@ let initialCalendarReady = false;
 let settingsReady = false;
 let selectedServiceId = CFG.services[0].id;
 let selectedWaxIds = [];
+let electrolysisRegions=1;
+function setElectrolysisRegions(n){electrolysisRegions=Number(n);selectedTime=null;renderBookingSection();}
+async function setNeedlePaid(el){try{const {error}=await DB.sb.rpc('admin_set_needle_paid',{p_phone:el.dataset.phone,p_paid:el.checked});if(error)throw error;await renderAdminDashboard();}catch(e){el.checked=!el.checked;showToast(t('toast.error'),'error');}}
 const waxIds = ['wax-legs','wax-arms','wax-bikini','wax-back','wax-chest'];
-function selectedBookingService(){ const base=serviceById(selectedServiceId); if(!selectedWaxIds.length)return base; const items=selectedWaxIds.map(serviceById); return {...base, name:Object.fromEntries(['tr','he','en'].map(l=>[l,items.map(x=>x.name[l]).join(' + ')])),price:items.reduce((n,x)=>n+x.price,0),duration:items.length===5?60:items.reduce((n,x)=>n+x.duration,0)}; }
+function selectedBookingService(){ const base=serviceById(selectedServiceId); if(base.id==='electrolysis')return {...base,price:base.price*electrolysisRegions,duration:base.duration*electrolysisRegions,name:Object.fromEntries(['tr','he','en'].map(l=>[l,base.name[l]+' × '+electrolysisRegions]))}; if(!selectedWaxIds.length)return base; const items=selectedWaxIds.map(serviceById); return {...base, name:Object.fromEntries(['tr','he','en'].map(l=>[l,items.map(x=>x.name[l]).join(' + ')])),price:items.reduce((n,x)=>n+x.price,0),duration:items.length===5?60:items.reduce((n,x)=>n+x.duration,0)}; }
 let selectedDate = toISODate(new Date());
 let selectedTime = null;
 let showAllBookingTimes = false;
@@ -277,6 +280,9 @@ function renderBookingSection() {
             </div>`;
     }).join('');
 
+    const regionBox=document.getElementById('electrolysis-options');
+    regionBox.hidden=selectedServiceId!=='electrolysis';
+    regionBox.innerHTML=regionBox.hidden?'':`<label class="text-sm font-semibold">${esc(t('needle.regions'))} <select class="p-2 rounded-xl border" onchange="setElectrolysisRegions(this.value)">${Array.from({length:10},(_,i)=>`<option value="${i+1}" ${electrolysisRegions===i+1?'selected':''}>${i+1}</option>`).join('')}</select></label><p class="text-xs text-muted mt-2">${esc(t('needle.fee'))}</p>`;
     // Next 30 days (including today)
     let dateHtml = '';
     for (let i = 0; i < 30; i++) {
@@ -386,7 +392,7 @@ function selectTime(timeStr) { if (availabilityDate !== selectedDate || availabi
 function updateBookingSummary() {
     const srv = selectedBookingService();
     document.getElementById('summary-service').textContent = srv ? L(srv.name) : '-';
-    document.getElementById('summary-price').textContent = srv ? money(srv.price) + ' · ' + t('service.minutes',{n:srv.duration}) : '-';
+    document.getElementById('summary-price').textContent = srv ? money(srv.price) + (srv.id==='electrolysis'?' + '+t('needle.extra'):'') + ' · ' + t('service.minutes',{n:srv.duration}) : '-';
     const formattedDate = fmtDate(selectedDate, { day: 'numeric', month: 'long', year: 'numeric' });
     document.getElementById('summary-datetime').textContent = selectedTime
         ? t('summary.dateTime', { date: formattedDate, time: selectedTime })
@@ -409,6 +415,7 @@ async function handleBookingSubmit(e) {
         consentMarketing: document.getElementById('cust-marketing').checked,
         whatsappConsent: document.getElementById('cust-wa-optout')?.checked === false,
         serviceId: srv.id,
+        electrolysisRegions: srv.id==='electrolysis'?electrolysisRegions:1,
         serviceIds: selectedWaxIds.length ? [...selectedWaxIds] : [srv.id],
         serviceName: L(srv.name),
         price: srv.price,
@@ -615,7 +622,7 @@ async function renderAdminDashboard() {
                         <span class="inline-block mt-1 px-2 py-1 rounded-lg text-xs font-semibold ${apt.attendanceResponse==='attending'?'bg-emerald-50 text-emerald-700':apt.attendanceResponse==='declined'?'bg-rose-50 text-rose-700':apt.whatsappConsent===false?'bg-sand text-muted':'bg-amber-50 text-amber-800'}">${esc(t('attendance.'+(apt.attendanceResponse==='attending'||apt.attendanceResponse==='declined'?apt.attendanceResponse:apt.whatsappConsent===false?'disabled':'pending')))}</span>
                     </td>
                     <td class="py-3.5 px-3">
-                        <span class="font-medium text-roseDark">${esc(apt.serviceIds?.length > 1 ? apt.serviceName : (srv ? L(srv.name) : apt.serviceName))}</span>
+                        <span class="font-medium text-roseDark">${esc((apt.serviceIds?.length > 1 || apt.serviceId==='electrolysis') ? apt.serviceName : (srv ? L(srv.name) : apt.serviceName))}</span>
                         <span class="block text-xs text-muted">${money(apt.price)}</span>
                     </td>
                     <td class="py-3.5 px-3 text-xs text-muted">${esc(apt.note || '-')}</td>
@@ -647,7 +654,7 @@ async function renderAdminDashboard() {
     refreshCampaignHistory();
     document.getElementById('admin-customers-tbody').innerHTML = customers.map(c => `
         <tr class="hover:bg-cream/60">
-            <td class="py-3 px-2 font-bold text-charcoal">${esc(c.name)}</td>
+            <td class="py-3 px-2 font-bold text-charcoal">${esc(c.name)}<label class="block text-xs font-normal mt-1"><input type="checkbox" data-phone="${esc(c.phone)}" ${c.needlePaid?'checked':''} onchange="setNeedlePaid(this)"> ${esc(t('needle.paid'))}</label></td>
             <td class="py-3 px-2 text-xs font-medium" dir="ltr">${esc(c.phone)}</td>
             <td class="py-3 px-2 text-xs text-muted">${esc(c.email || '-')}</td>
             <td class="py-3 px-2 text-xs"><span class="px-2 py-0.5 rounded-full bg-sand font-semibold">${esc(t('crm.visits', { n: c.visits || 1 }))}</span></td>
