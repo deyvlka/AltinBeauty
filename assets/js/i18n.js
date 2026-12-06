@@ -6,6 +6,15 @@
    ===================================================================== */
 window.I18N = {
   he: {
+    "order.new": "חדש",
+    "order.preparing": "בהכנה",
+    "order.delivered": "נמסר",
+    "order.cancelled": "בוטל",
+    "order.action.preparing": "התחלת הכנה",
+    "order.action.delivered": "סימון כנמסר",
+    "order.action.cancelled": "ביטול",
+    "order.action.delete": "מחיקה לצמיתות",
+    "order.confirm": "לאשר פעולה? לא יבוצע החזר כספי.",
     "campaign.save": "אישור ושמירת טיוטה",
     "campaign.saved": "הטיוטה נשמרה; לא נשלחו הודעות.",
     "campaign.history": "היסטוריית קמפיינים",
@@ -310,6 +319,15 @@ window.I18N = {
   },
 
   en: {
+    "order.new": "New",
+    "order.preparing": "Preparing",
+    "order.delivered": "Delivered",
+    "order.cancelled": "Cancelled",
+    "order.action.preparing": "Start preparing",
+    "order.action.delivered": "Mark delivered",
+    "order.action.cancelled": "Cancel",
+    "order.action.delete": "Delete permanently",
+    "order.confirm": "Confirm action? No payment refund is issued.",
     "campaign.save": "Approve and save draft",
     "campaign.saved": "Draft saved; no messages sent.",
     "campaign.history": "Campaign history",
@@ -614,6 +632,15 @@ window.I18N = {
   },
 
   tr: {
+    "order.new": "Yeni",
+    "order.preparing": "Hazırlanıyor",
+    "order.delivered": "Teslim edildi",
+    "order.cancelled": "İptal edildi",
+    "order.action.preparing": "Hazırlamaya başla",
+    "order.action.delivered": "Teslim edildi olarak işaretle",
+    "order.action.cancelled": "İptal et",
+    "order.action.delete": "Kalıcı sil",
+    "order.confirm": "İşlemi onaylıyor musunuz? Ödeme iadesi yapılmaz.",
     "campaign.save": "Taslağı onayla ve kaydet",
     "campaign.saved": "Taslak kaydedildi; mesaj gönderilmedi.",
     "campaign.history": "Kampanya geçmişi",
