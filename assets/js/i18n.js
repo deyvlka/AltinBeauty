@@ -6,6 +6,9 @@
    ===================================================================== */
 window.I18N = {
   he: {
+    "campaign.cost": "עלות Meta משוערת (לפני מס)",
+    "campaign.foreign": "יש מספרים מחו״ל; יש לבדוק את העלות הכוללת.",
+    "campaign.costUnavailable": "לא ניתן לחשב עלות.",
     "campaign.service": "טיפול במבצע",
     "campaign.offer": "הטבה",
     "campaign.expiry": "תאריך סיום",
@@ -293,6 +296,9 @@ window.I18N = {
   },
 
   en: {
+    "campaign.cost": "Estimated Meta cost (before tax)",
+    "campaign.foreign": "Foreign numbers present; total cost needs verification.",
+    "campaign.costUnavailable": "Cost unavailable.",
     "campaign.service": "Promoted treatment",
     "campaign.offer": "Campaign offer",
     "campaign.expiry": "Expiry date",
@@ -580,6 +586,9 @@ window.I18N = {
   },
 
   tr: {
+    "campaign.cost": "Tahmini Meta ücreti (vergi hariç)",
+    "campaign.foreign": "Yabancı numara var; toplam ücret doğrulanmalı.",
+    "campaign.costUnavailable": "Ücret hesaplanamadı.",
     "campaign.service": "Kampanyalı hizmet",
     "campaign.offer": "Kampanya avantajı",
     "campaign.expiry": "Bitiş tarihi",
