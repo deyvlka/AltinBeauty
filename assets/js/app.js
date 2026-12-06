@@ -566,8 +566,8 @@ async function renderAdminDashboard() {
     document.getElementById('stat-appointments').textContent = appointments.length;
     document.getElementById('stat-customers').textContent = customers.length;
     document.getElementById('stat-customers-sub').textContent = t('stat.customersSub', { n: optedIn });
-    document.getElementById('stat-orders').textContent = orders.length;
-    const revenue = appointments.reduce((s, a) => s + (a.price || 0), 0) + orders.reduce((s, o) => s + (o.total || 0), 0);
+    document.getElementById('stat-orders').textContent = orders.filter(o=>o.status!=='cancelled').length;
+    const revenue = appointments.reduce((s, a) => s + (a.price || 0), 0) + orders.filter(o=>o.status!=='cancelled').reduce((s, o) => s + (o.total || 0), 0);
     document.getElementById('stat-revenue').textContent = money(revenue);
 
     // Appointments table
@@ -653,8 +653,20 @@ async function renderAdminDashboard() {
                     <div class="text-xs text-muted mt-1">${esc(t('prod.items'))} <strong>${esc(o.items.map(i => `${i.qty}x ${i.name}`).join(', '))}</strong></div>
                     <div class="text-[11px] text-roseDark mt-0.5">${esc(t('prod.delivery'))} ${esc(o.address)}</div>
                 </div>
-                <div class="font-bold text-base text-charcoal whitespace-nowrap">${money(o.total)}</div>
+                <div class="space-y-2 text-sm"><div class="font-bold text-base text-charcoal whitespace-nowrap">${money(o.total)}</div><div>${esc(t('order.'+(o.status||'new')))}</div>
+                ${DB.mode==='supabase'&&/^[0-9a-f-]{36}$/i.test(o.id)?(o.status==='cancelled'?['delete']:o.status==='preparing'?['delivered','cancelled']:o.status==='new'?['preparing','cancelled']:[]).map(action=>`<button class="px-3 py-2 border rounded-lg" onclick="manageOrder('${o.id}','${action}',this)">${esc(t('order.action.'+action))}</button>`).join(' '):''}</div>
             </div>`).join('');
+}
+
+async function manageOrder(id,action,button){
+    if(button.disabled||!confirm(t('order.confirm')+' '+t('order.action.'+action)))return;
+    button.disabled=true;
+    try{
+        if(!(await DB.isAdmin()))throw Error();
+        const {error}=await DB.sb.rpc('admin_manage_order',{p_id:id,p_action:action});
+        if(error)throw error;
+        await renderAdminDashboard();
+    }catch{showToast(t('toast.error'),'error');button.disabled=false;}
 }
 
 async function triggerReminderWhatsApp(aptId) {
