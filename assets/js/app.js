@@ -618,6 +618,7 @@ async function renderAdminDashboard() {
     // CRM
     document.getElementById('campaign-send-label').textContent = t('campaign.preview');
     refreshCampaignCount();
+    refreshCampaignHistory();
     document.getElementById('admin-customers-tbody').innerHTML = customers.map(c => `
         <tr class="hover:bg-cream/60">
             <td class="py-3 px-2 font-bold text-charcoal">${esc(c.name)}</td>
@@ -705,6 +706,7 @@ async function saveScheduleSettings() {
     } catch (e) { console.error(e); showToast(t('toast.error'), 'error'); }
 }
 
+let campaignDraftPreview=null;
 async function refreshCampaignCount() {
     const label=document.getElementById('campaign-send-label');
     const cost=document.getElementById('campaign-cost');
@@ -716,6 +718,7 @@ async function refreshCampaignCount() {
         if(error||!Number.isInteger(data?.eligible))throw Error();
         label.textContent=t('campaign.preview')+' ('+data.eligible+')';
         cost.textContent=data.other>0?t('campaign.foreign'):t('campaign.cost')+': '+new Intl.NumberFormat(document.documentElement.lang||'en',{style:'currency',currency:'USD'}).format(data.estimated_usd);
+        return data;
     } catch { label.textContent=t('campaign.preview')+' (—)';cost.textContent=t('campaign.costUnavailable'); }
 }
 
@@ -729,7 +732,41 @@ async function sendBulkCampaign() {
     const preview=document.getElementById('campaign-preview');
     preview.textContent=['מבצע מיוחד - Altin Beauty','שלום דנה, 🌸','יש לנו מבצע מיוחד עבורך ב-Altin Beauty!','✨ הטיפול: '+service,'🎁 ההטבה: '+offer,'📅 בתוקף עד: '+date.split('-').reverse().join('/'),'לקביעת תור ופרטים נוספים, נשמח לשמוע ממך.','מחכים לראותך, Altin Beauty 🤍','להסרה מרשימת התפוצה, יש להשיב "הסרה".','פרסומת | Altin Beauty','לקביעת תור','הסרה מרשימת התפוצה'].join('\n\n');
     preview.classList.remove('hidden');
-    await refreshCampaignCount();
+    const count=await refreshCampaignCount();
+    campaignDraftPreview=count?.eligible>0?{id:crypto.randomUUID(),service,offer,date,count:count.eligible}:null;
+    document.getElementById('campaign-save').disabled=!campaignDraftPreview;
+}
+
+async function saveCampaignDraft() {
+    const b=document.getElementById('campaign-save'),p=campaignDraftPreview;
+    if(!p||b.disabled)return;
+    if(document.getElementById('campaign-title').value.trim()!==p.service||document.getElementById('campaign-message').value.trim()!==p.offer||document.getElementById('campaign-expiry').value!==p.date){showToast(t('campaign.saveError'),'error');return;}
+    if(!confirm(t('campaign.save')+' ('+p.count+')'))return;
+    b.disabled=true;
+    try {
+        if(!(await DB.isAdmin()))throw Error();
+        const {error}=await DB.sb.rpc('admin_campaign_save_draft',{p_id:p.id,p_service:p.service,p_offer:p.offer,p_expiry:p.date,p_expected_count:p.count});
+        if(error)throw Error();
+        campaignDraftPreview=null;
+        showToast(t('campaign.saved'));
+        await refreshCampaignHistory();
+    } catch {showToast(t('campaign.saveError'),'error');b.disabled=false;}
+}
+async function refreshCampaignHistory(){
+    const out=document.getElementById('campaign-history');
+    out.textContent='…';
+    try{
+        if(DB.mode!=='supabase'||!(await DB.isAdmin()))throw Error();
+        const {data,error}=await DB.sb.rpc('admin_campaign_history');
+        if(error||!Array.isArray(data))throw Error();
+        out.replaceChildren();
+        if(!data.length)out.textContent=t('campaign.empty');
+        for(const c of data){
+            const item=document.createElement('div');item.className='rounded-xl bg-cream p-3 text-sm whitespace-pre-wrap';
+            item.textContent=c.service_label+' — '+c.offer+'\n'+c.expires_on+' · '+t('campaign.'+c.status)+'\n'+['recipients','accepted','delivered','read','failed'].map(k=>t('campaign.'+k)+': '+c[k]).join(' · ');
+            out.append(item);
+        }
+    }catch{out.textContent=t('toast.error');}
 }
 
 async function handleAddProduct(e) {
