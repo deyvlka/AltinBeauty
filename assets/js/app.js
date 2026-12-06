@@ -253,7 +253,7 @@ async function refreshBookedSlots() {
 }
 
 function renderBookingSection() {
-    document.getElementById('hero-working-hours').textContent = `${hhmm(dailyHours(parseISODate(selectedDate).getDay()).start)} - ${hhmm(dailyHours(parseISODate(selectedDate).getDay()).end)}`;
+    document.getElementById('hero-working-hours').textContent = !initialCalendarReady ? '' : `${hhmm(dailyHours(parseISODate(selectedDate).getDay()).start)} - ${hhmm(dailyHours(parseISODate(selectedDate).getDay()).end)}`;
 
     // Services
     document.getElementById('service-selection-grid').innerHTML = CFG.services.map(srv => {
@@ -856,7 +856,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     try {
         await DB.init();
         const [remoteSettings, remoteProducts] = await Promise.all([
-            DB.getSettings().catch(e => { console.error(e); return settings; }),
+            DB.getSettings(),
             DB.getProducts().catch(e => { console.error(e); return []; })
         ]);
         settings = remoteSettings;
