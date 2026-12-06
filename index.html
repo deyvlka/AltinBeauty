@@ -723,15 +723,18 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-charcoal mb-1" data-i18n="crm.titleLabel"></label>
-                        <input type="text" id="campaign-title" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-roseGold/25 text-sm">
+                        <label class="block text-xs font-bold text-charcoal mb-1" data-i18n="campaign.service"></label>
+                        <input type="text" id="campaign-title" maxlength="120" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-roseGold/25 text-sm">
                     </div>
 
                     <div>
                         <label class="block text-xs font-bold text-charcoal mb-1" id="campaign-message-label"></label>
-                        <textarea id="campaign-message" rows="4" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-roseGold/25 text-sm"></textarea>
+                        <textarea id="campaign-message" maxlength="200" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-roseGold/25 text-sm"></textarea>
                     </div>
 
+                    <div><label for="campaign-expiry" class="block text-xs font-bold text-charcoal mb-1" data-i18n="campaign.expiry"></label><input id="campaign-expiry" type="date" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-roseGold/25 text-sm"></div>
+                    <p class="text-xs text-muted" data-i18n="campaign.disabled"></p>
+                    <div id="campaign-preview" dir="rtl" class="hidden whitespace-pre-wrap rounded-xl bg-emerald-50 p-4 text-sm"></div>
                     <button onclick="sendBulkCampaign()" class="w-full py-3 rounded-full bg-charcoal text-white text-sm font-semibold hover:bg-roseDark transition flex items-center justify-center gap-2">
                         <i class="fa-solid fa-paper-plane"></i>
                         <span id="campaign-send-label"></span>
