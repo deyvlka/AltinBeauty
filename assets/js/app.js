@@ -617,6 +617,7 @@ async function renderAdminDashboard() {
 
     // CRM
     document.getElementById('campaign-send-label').textContent = t('campaign.preview');
+    refreshCampaignCount();
     document.getElementById('admin-customers-tbody').innerHTML = customers.map(c => `
         <tr class="hover:bg-cream/60">
             <td class="py-3 px-2 font-bold text-charcoal">${esc(c.name)}</td>
@@ -704,6 +705,17 @@ async function saveScheduleSettings() {
     } catch (e) { console.error(e); showToast(t('toast.error'), 'error'); }
 }
 
+async function refreshCampaignCount() {
+    const label=document.getElementById('campaign-send-label');
+    label.textContent=t('campaign.preview')+' (…)';
+    try {
+        if(DB.mode!=='supabase'||!(await DB.isAdmin()))throw Error();
+        const {data,error}=await DB.sb.rpc('admin_campaign_count');
+        if(error||!Number.isInteger(data))throw Error();
+        label.textContent=t('campaign.preview')+' ('+data+')';
+    } catch { label.textContent=t('campaign.preview')+' (—)'; }
+}
+
 async function sendBulkCampaign() {
     if (!(await DB.isAdmin())) return;
     if(document.querySelector('input[name="campaign-channel"]:checked').value !== 'whatsapp'){showToast(t('campaign.email'),'error');return;}
@@ -714,6 +726,7 @@ async function sendBulkCampaign() {
     const preview=document.getElementById('campaign-preview');
     preview.textContent=['מבצע מיוחד - Altin Beauty','שלום דנה, 🌸','יש לנו מבצע מיוחד עבורך ב-Altin Beauty!','✨ הטיפול: '+service,'🎁 ההטבה: '+offer,'📅 בתוקף עד: '+date.split('-').reverse().join('/'),'לקביעת תור ופרטים נוספים, נשמח לשמוע ממך.','מחכים לראותך, Altin Beauty 🤍','להסרה מרשימת התפוצה, יש להשיב "הסרה".','פרסומת | Altin Beauty','לקביעת תור','הסרה מרשימת התפוצה'].join('\n\n');
     preview.classList.remove('hidden');
+    await refreshCampaignCount();
 }
 
 async function handleAddProduct(e) {
