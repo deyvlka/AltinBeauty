@@ -122,7 +122,7 @@
 
   /* ----------------------------- SUPABASE ---------------------------- */
   const mapApt = r => ({
-    id: r.id, customerName: r.customer_name, phone: r.phone, email: r.email, serviceId: r.service_id,
+    id: r.id, customerName: r.customer_name, phone: r.phone, email: r.email, serviceId: r.service_id, serviceIds: r.service_ids,
     durationMinutes: r.duration_minutes, serviceName: r.service_name, price: Number(r.price), date: r.date, time: r.time, note: r.note,
     lang: r.lang, status: r.status, attendanceResponse: r.attendance_response, whatsappConsent: r.whatsapp_consent
   });
@@ -182,7 +182,7 @@
     },
     async bookAppointment(a) {
       const { data, error } = await this.sb.rpc('book_appointment', { p: {
-        customer_name: a.customerName, phone: a.phone, email: a.email, service_id: a.serviceId,
+        customer_name: a.customerName, phone: a.phone, email: a.email, service_id: a.serviceId, service_ids: a.serviceIds || [a.serviceId],
         service_name: a.serviceName, price: a.price, date: a.date, time: a.time, note: a.note,
         consent_marketing: !!a.consentMarketing, whatsapp_consent: a.whatsappConsent === true, lang: a.lang
       } });
