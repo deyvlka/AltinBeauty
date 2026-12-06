@@ -585,6 +585,7 @@ async function renderAdminDashboard() {
                     <td class="py-3.5 px-3">
                         <div class="font-bold text-charcoal">${esc(apt.customerName)}</div>
                         <div class="text-xs text-muted" dir="ltr">${esc(apt.phone)}</div>
+                        <span class="inline-block mt-1 px-2 py-1 rounded-lg text-xs font-semibold ${apt.attendanceResponse==='attending'?'bg-emerald-50 text-emerald-700':apt.attendanceResponse==='declined'?'bg-rose-50 text-rose-700':apt.whatsappConsent===false?'bg-sand text-muted':'bg-amber-50 text-amber-800'}">${esc(t('attendance.'+(apt.attendanceResponse==='attending'||apt.attendanceResponse==='declined'?apt.attendanceResponse:apt.whatsappConsent===false?'disabled':'pending')))}</span>
                     </td>
                     <td class="py-3.5 px-3">
                         <span class="font-medium text-roseDark">${esc(srv ? L(srv.name) : apt.serviceName)}</span>
