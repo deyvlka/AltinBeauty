@@ -154,11 +154,11 @@
     async getSettings() {
       const { data, error } = await this.sb.from('settings').select('*').eq('id', 1).maybeSingle();
       if (error || !data) return { ...C.schedule };
-      return { ...C.schedule, startHour: data.start_hour, endHour: data.end_hour, openDays: data.open_days };
+      return { ...C.schedule, startHour: data.start_hour, endHour: data.end_hour, openDays: data.open_days, dailyHours: data.daily_hours || {} };
     },
     async saveSettings(s) {
       check(await this.sb.from('settings').upsert({
-        id: 1, start_hour: s.startHour, end_hour: s.endHour, open_days: s.openDays, updated_at: new Date().toISOString()
+        id: 1, start_hour: s.startHour, end_hour: s.endHour, open_days: s.openDays, daily_hours: s.dailyHours || {}, updated_at: new Date().toISOString()
       }));
     },
 
