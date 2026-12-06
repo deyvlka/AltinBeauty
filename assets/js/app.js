@@ -133,10 +133,10 @@ function applyStaticTranslations() {
     // Admin strings with variables
     document.getElementById('admin-welcome').textContent = t('admin.welcome', { name: B.specialist.firstName || B.specialist.name });
     document.getElementById('auto-reminder-label').textContent = t('apt.autoReminder', { time: CFG.reminderTime });
-    document.getElementById('campaign-message-label').textContent = t('crm.messageLabel', { name: '{name}' });
+    document.getElementById('campaign-message-label').textContent = t('campaign.offer');
     document.getElementById('new-prod-price-label').textContent = t('prod.price', { cur: CFG.currency });
-    document.getElementById('campaign-title').value = t('crm.defaultTitle');
-    document.getElementById('campaign-message').value = t('crm.defaultMessage');
+    
+    
 }
 
 function renderAll() {
@@ -616,7 +616,7 @@ async function renderAdminDashboard() {
         </label>`).join('');
 
     // CRM
-    document.getElementById('campaign-send-label').textContent = t('crm.send', { n: optedIn });
+    document.getElementById('campaign-send-label').textContent = t('campaign.preview');
     document.getElementById('admin-customers-tbody').innerHTML = customers.map(c => `
         <tr class="hover:bg-cream/60">
             <td class="py-3 px-2 font-bold text-charcoal">${esc(c.name)}</td>
@@ -705,27 +705,15 @@ async function saveScheduleSettings() {
 }
 
 async function sendBulkCampaign() {
-    const channel = document.querySelector('input[name="campaign-channel"]:checked').value;
-    const title = document.getElementById('campaign-title').value.trim();
-    const rawMsg = document.getElementById('campaign-message').value.trim();
-    const targets = adminData.customers.filter(c => c.consentMarketing);
-    if (targets.length === 0) { showToast(t('toast.noTargets'), 'error'); return; }
-
-    const recipients = targets.map(c => ({ name: c.name, phone: c.phone, email: c.email, lang: c.lang, message: rawMsg.split('{name}').join(c.name) }));
-    const ok = await Notify.campaign({ channel, title, recipients, brand: brand() });
-    if (ok) showToast(t('toast.campaignSent', { title, n: targets.length }));
-    else showToast(t('toast.campaignDemo', { n: targets.length }), 'error');
-
-    if (channel === 'whatsapp') {
-        openWhatsAppModal({
-            title: t('wa.campaignTitle', { n: targets.length }),
-            message: `*${title}*\n\n${recipients[0].message}`,
-            linkPhone: recipients[0].phone,
-            linkText: `*${title}*\n\n${recipients[0].message}`,
-            linkLabel: t('wa.openAdmin'),
-            footer: ok ? t('wa.footerAdminSent') : t('wa.footerAdmin')
-        });
-    }
+    if (!(await DB.isAdmin())) return;
+    if(document.querySelector('input[name="campaign-channel"]:checked').value !== 'whatsapp'){showToast(t('campaign.email'),'error');return;}
+    const service=document.getElementById('campaign-title').value.trim();
+    const offer=document.getElementById('campaign-message').value.trim();
+    const date=document.getElementById('campaign-expiry').value;
+    if(!service||!offer||!date){showToast(t('campaign.required'),'error');return;}
+    const preview=document.getElementById('campaign-preview');
+    preview.textContent=['מבצע מיוחד - Altin Beauty','שלום דנה, 🌸','יש לנו מבצע מיוחד עבורך ב-Altin Beauty!','✨ הטיפול: '+service,'🎁 ההטבה: '+offer,'📅 בתוקף עד: '+date.split('-').reverse().join('/'),'לקביעת תור ופרטים נוספים, נשמח לשמוע ממך.','מחכים לראותך, Altin Beauty 🤍','להסרה מרשימת התפוצה, יש להשיב "הסרה".','פרסומת | Altin Beauty','לקביעת תור','הסרה מרשימת התפוצה'].join('\n\n');
+    preview.classList.remove('hidden');
 }
 
 async function handleAddProduct(e) {
