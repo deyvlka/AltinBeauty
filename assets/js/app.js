@@ -17,6 +17,9 @@ let availabilityLoading = false;
 let initialCalendarReady = false;
 let settingsReady = false;
 let selectedServiceId = CFG.services[0].id;
+let selectedWaxIds = [];
+const waxIds = ['wax-legs','wax-arms','wax-bikini','wax-back','wax-chest'];
+function selectedBookingService(){ const base=serviceById(selectedServiceId); if(!selectedWaxIds.length)return base; const items=selectedWaxIds.map(serviceById); return {...base, name:Object.fromEntries(['tr','he','en'].map(l=>[l,items.map(x=>x.name[l]).join(' + ')])),price:items.reduce((n,x)=>n+x.price,0),duration:items.length===5?60:items.reduce((n,x)=>n+x.duration,0)}; }
 let selectedDate = toISODate(new Date());
 let selectedTime = null;
 let showAllBookingTimes = false;
@@ -258,7 +261,7 @@ function renderBookingSection() {
 
     // Services
     document.getElementById('service-selection-grid').innerHTML = CFG.services.map(srv => {
-        const isSelected = srv.id === selectedServiceId;
+        const isSelected = waxIds.includes(srv.id) ? selectedWaxIds.includes(srv.id) : srv.id === selectedServiceId;
         return `
             <div onclick="selectService('${srv.id}')" class="cursor-pointer p-4 rounded-2xl border transition flex items-center justify-between ${isSelected ? 'bg-roseGold/10 border-roseGold shadow-xs' : 'bg-cream/60 border-roseGold/15 hover:border-roseGold/50'}">
                 <div class="flex items-center gap-3">
@@ -266,7 +269,7 @@ function renderBookingSection() {
                         <i class="fa-solid ${esc(srv.icon)}"></i>
                     </div>
                     <div>
-                        <div class="font-bold text-xs sm:text-sm text-charcoal">${esc(L(srv.name))}</div>
+                        <div class="font-bold text-xs sm:text-sm text-charcoal">${waxIds.includes(srv.id) ? (isSelected ? '☑ ' : '☐ ') : ''}${esc(L(srv.name))}</div>
                         <div class="text-[11px] text-muted">${esc(t('service.minutes', { n: srv.duration }))}</div>
                     </div>
                 </div>
@@ -330,7 +333,7 @@ function renderTimeSlots() {
     let previousAvailable = false, hiddenCount = 0;
     for (let m = hours.start; m < hours.end; m += step) {
         const timeStr = hhmm(m);
-        const duration = serviceById(selectedServiceId)?.duration || 60;
+        const duration = selectedBookingService()?.duration || 60;
         const isBooked = m + duration > hours.end || bookedSlots.some(t => { const [h,min] = t.split(':').map(Number); const b = h*60+min; return b >= m && b < m+duration+5; });
         const isPast = isToday && m <= nowMins;
         const isSelected = selectedTime === timeStr;
@@ -360,7 +363,15 @@ function renderTimeSlots() {
 }
 
 function toggleBookingTimes() { showAllBookingTimes = !showAllBookingTimes; renderTimeSlots(); }
-function selectService(id) { showAllBookingTimes = false; selectedServiceId = id; selectedTime = null; renderBookingSection(); }
+function selectService(id) {
+    showAllBookingTimes = false;
+    if(waxIds.includes(id)){
+      if(selectedWaxIds.includes(id)){ if(selectedWaxIds.length>1)selectedWaxIds=selectedWaxIds.filter(x=>x!==id); }
+      else selectedWaxIds.push(id);
+      selectedServiceId=selectedWaxIds[0];
+    }else{selectedWaxIds=[];selectedServiceId=id;}
+    selectedTime=null;renderBookingSection();
+}
 async function selectDate(dateStr) {
     if (!initialCalendarReady) return;
     showAllBookingTimes = false;
@@ -373,9 +384,9 @@ async function selectDate(dateStr) {
 function selectTime(timeStr) { if (availabilityDate !== selectedDate || availabilityLoading || bookedSlots.includes(timeStr)) return; selectedTime = timeStr; renderTimeSlots(); updateBookingSummary(); }
 
 function updateBookingSummary() {
-    const srv = serviceById(selectedServiceId);
+    const srv = selectedBookingService();
     document.getElementById('summary-service').textContent = srv ? L(srv.name) : '-';
-    document.getElementById('summary-price').textContent = srv ? money(srv.price) : '-';
+    document.getElementById('summary-price').textContent = srv ? money(srv.price) + ' · ' + t('service.minutes',{n:srv.duration}) : '-';
     const formattedDate = fmtDate(selectedDate, { day: 'numeric', month: 'long', year: 'numeric' });
     document.getElementById('summary-datetime').textContent = selectedTime
         ? t('summary.dateTime', { date: formattedDate, time: selectedTime })
@@ -386,7 +397,7 @@ async function handleBookingSubmit(e) {
     e.preventDefault();
     if (availabilityDate !== selectedDate || availabilityLoading || !selectedTime) { showToast(t('toast.pickTime'), 'error'); return; }
 
-    const srv = serviceById(selectedServiceId);
+    const srv = selectedBookingService();
     const btn = document.getElementById('booking-submit');
     btn.disabled = true;
 
@@ -398,6 +409,7 @@ async function handleBookingSubmit(e) {
         consentMarketing: document.getElementById('cust-marketing').checked,
         whatsappConsent: document.getElementById('cust-wa-optout')?.checked === false,
         serviceId: srv.id,
+        serviceIds: selectedWaxIds.length ? [...selectedWaxIds] : [srv.id],
         serviceName: L(srv.name),
         price: srv.price,
         date: selectedDate,
@@ -603,7 +615,7 @@ async function renderAdminDashboard() {
                         <span class="inline-block mt-1 px-2 py-1 rounded-lg text-xs font-semibold ${apt.attendanceResponse==='attending'?'bg-emerald-50 text-emerald-700':apt.attendanceResponse==='declined'?'bg-rose-50 text-rose-700':apt.whatsappConsent===false?'bg-sand text-muted':'bg-amber-50 text-amber-800'}">${esc(t('attendance.'+(apt.attendanceResponse==='attending'||apt.attendanceResponse==='declined'?apt.attendanceResponse:apt.whatsappConsent===false?'disabled':'pending')))}</span>
                     </td>
                     <td class="py-3.5 px-3">
-                        <span class="font-medium text-roseDark">${esc(srv ? L(srv.name) : apt.serviceName)}</span>
+                        <span class="font-medium text-roseDark">${esc(apt.serviceIds?.length > 1 ? apt.serviceName : (srv ? L(srv.name) : apt.serviceName))}</span>
                         <span class="block text-xs text-muted">${money(apt.price)}</span>
                     </td>
                     <td class="py-3.5 px-3 text-xs text-muted">${esc(apt.note || '-')}</td>
@@ -688,7 +700,7 @@ async function triggerReminderWhatsApp(aptId) {
     if (!apt) return;
     const lng = CFG.languages.includes(apt.lang) ? apt.lang : CFG.defaultLang; // remind in the client's language
     const srv = serviceById(apt.serviceId);
-    const msg = tl(lng, 'msg.reminder', { name: apt.customerName, service: srv ? L(srv.name, lng) : apt.serviceName, time: apt.time, brand: brand(lng) });
+    const msg = tl(lng, 'msg.reminder', { name: apt.customerName, service: apt.serviceIds?.length > 1 ? apt.serviceName : (srv ? L(srv.name, lng) : apt.serviceName), time: apt.time, brand: brand(lng) });
 
     let sent = { whatsapp: false };
     if (Notify.whatsappEnabled()) {
