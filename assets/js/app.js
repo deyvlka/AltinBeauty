@@ -189,6 +189,14 @@ async function refreshSystemHealth() {
  out.lastElementChild.lastElementChild.style.color=data.healthy?'#15803d':'#b91c1c';
  for(const k of ['database','whatsapp','email_health']){add(t('health.'+k),t(data[k]?'health.ok':'health.bad'));out.lastElementChild.lastElementChild.style.color=data[k]?'#15803d':'#b91c1c';}
  for(const k of fields){add(t('health.'+k),k==='checked_at'?new Date(data[k]).toLocaleString(document.documentElement.lang==='tr'?'tr-TR':document.documentElement.lang==='he'?'he-IL':'en-GB',{timeZone:'Asia/Jerusalem',hour12:false}):data[k]); if(['failed','delivery_failed'].includes(k))out.lastElementChild.lastElementChild.style.color=Number(data[k])>0?'#b91c1c':'#15803d';}
+ const history=document.createElement('section');history.className='col-span-full rounded-xl border border-sand p-4 mt-2';out.append(history);
+ const heading=document.createElement('h3');heading.className='font-semibold mb-3';heading.textContent=t('health.history');history.append(heading);
+ try {
+ const {data:events,error:historyError}=await DB.sb.rpc('admin_recent_technical_errors');if(historyError||!Array.isArray(events))throw Error();
+ if(!(await DB.isAdmin()))return;
+ if(!events.length){const p=document.createElement('p');p.className='text-sm text-muted';p.textContent=t('health.empty');history.append(p);}
+ for(const event of events){const row=document.createElement('div');row.className='border-t border-sand py-3 text-sm';const reason=document.createElement('div');reason.className='font-semibold text-red-700';reason.textContent=t('health.'+(event.reason==='delivery_failed'?'delivery_failed_reason':event.reason));const detail=document.createElement('div');detail.className='text-muted';detail.textContent=[t('health.'+(event.kind==='email'?'email_kind':event.kind)),new Date(event.event_at).toLocaleString(document.documentElement.lang==='tr'?'tr-TR':document.documentElement.lang==='he'?'he-IL':'en-GB',{timeZone:'Asia/Jerusalem',hour12:false}),event.error_code==null?'':t('health.code')+': '+event.error_code].filter(Boolean).join(' · ');row.append(reason,detail);history.append(row);}
+ }catch{const p=document.createElement('p');p.textContent=t('health.history_error');history.append(p);}
  }catch{out.textContent=t('health.error');}
 }
 function switchAdminSubTab(subtab) {
