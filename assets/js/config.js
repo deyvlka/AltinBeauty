@@ -42,23 +42,198 @@ window.SITE_CONFIG = {
 
   // Default opening hours. In Supabase mode the admin panel overrides these.
   // openDays: 0=Sunday ... 6=Saturday
-  schedule: { startHour: 9, endHour: 18, openDays: [0, 1, 2, 3, 4], slotMinutes: 60 },
+  schedule: { startHour: 9, endHour: 18, openDays: [0, 1, 2, 3, 4], slotMinutes: 5 },
   reminderTime: '09:00',             // shown in admin; the actual sending runs in Make.com (docs/INTEGRATIONS.md)
 
   services: [
-    { id: 'srv1', icon: 'fa-droplet', duration: 60, price: 450,
-      name: { he: 'טיפול פנים עמוק Hydrafacial', en: 'Hydrafacial Deep Cleansing Facial', tr: 'Hydrafacial Derin Cilt Bakımı' } },
-    { id: 'srv2', icon: 'fa-gem', duration: 60, price: 520,
-      name: { he: "טיפול קולגן אנטי-אייג'ינג", en: 'Anti-Aging Collagen Treatment', tr: 'Anti-Aging Kolajen Bakımı' } },
-    { id: 'srv3', icon: 'fa-hand-sparkles', duration: 45, price: 180,
-      name: { he: "לק ג'ל ומניקור רפואי", en: 'Gel Polish & Medical Manicure', tr: 'Kalıcı Oje & Medikal Manikür' } },
-    { id: 'srv4', icon: 'fa-eye', duration: 90, price: 280,
-      name: { he: 'הרמת ריסים ועיצוב', en: 'Silk Lash Lift & Styling', tr: 'İpek Kirpik Lifting & Tasarım' } },
-    { id: 'srv5', icon: 'fa-bolt', duration: 30, price: 250,
-      name: { he: 'הסרת שיער בלייזר (אזור)', en: 'Area Laser Hair Removal', tr: 'Bölgesel Lazer Epilasyon' } },
-    { id: 'srv6', icon: 'fa-wand-magic-sparkles', duration: 60, price: 400,
-      name: { he: 'פרוטוקול פיגמנטציה ואקנה', en: 'Pigmentation & Acne Protocol', tr: 'Leke & Akne Protokolü' } }
-  ],
+  {
+    "id": "classic",
+    "name": {
+      "en": "Classic Facial",
+      "he": "טיפול פנים קלאסי",
+      "tr": "Klasik Cilt Bakımı"
+    },
+    "duration": 90,
+    "price": 500,
+    "icon": "fa-droplet"
+  },
+  {
+    "id": "plasma",
+    "name": {
+      "en": "Plasma Anti-Aging Treatment",
+      "he": "טיפול אנטי-אייג׳ינג בפלזמה",
+      "tr": "Plazma ile Anti-Aging"
+    },
+    "duration": 120,
+    "price": 600,
+    "icon": "fa-wand-magic-sparkles"
+  },
+  {
+    "id": "acupuncture",
+    "name": {
+      "en": "Cosmetic Acupuncture",
+      "he": "דיקור קוסמטי",
+      "tr": "Kozmetik Akupunktur"
+    },
+    "duration": 90,
+    "price": 500,
+    "icon": "fa-spa"
+  },
+  {
+    "id": "mesotherapy",
+    "name": {
+      "en": "Mesotherapy",
+      "he": "מזותרפיה",
+      "tr": "Mezoterapi"
+    },
+    "duration": 90,
+    "price": 500,
+    "icon": "fa-spa"
+  },
+  {
+    "id": "skin-tags",
+    "name": {
+      "en": "Skin Tag Treatment",
+      "he": "טיפול בסרחי עור במחט",
+      "tr": "İğne ile Et Beni Uygulaması"
+    },
+    "duration": 45,
+    "price": 300,
+    "icon": "fa-spa"
+  },
+  {
+    "id": "massage",
+    "name": {
+      "en": "Hot Stone and Infrared Massage",
+      "he": "עיסוי באבנים חמות ואינפרה אדום",
+      "tr": "Sıcak Taş ve Kızılötesi Masaj"
+    },
+    "duration": 60,
+    "price": 400,
+    "icon": "fa-spa"
+  },
+  {
+    "id": "brows",
+    "name": {
+      "en": "Eyebrow Shaping",
+      "he": "עיצוב גבות",
+      "tr": "Kaş Tasarımı"
+    },
+    "duration": 20,
+    "price": 90,
+    "icon": "fa-eye"
+  },
+  {
+    "id": "brows-lip",
+    "name": {
+      "en": "Eyebrow and Upper Lip",
+      "he": "עיצוב גבות ושפם",
+      "tr": "Kaş ve Üst Dudak"
+    },
+    "duration": 25,
+    "price": 120,
+    "icon": "fa-eye"
+  },
+  {
+    "id": "nose-ears",
+    "name": {
+      "en": "Nose and Ear Waxing",
+      "he": "שעווה באף ובאוזניים",
+      "tr": "Burun ve Kulak Ağdası"
+    },
+    "duration": 20,
+    "price": 100,
+    "icon": "fa-spa"
+  },
+  {
+    "id": "threading",
+    "name": {
+      "en": "Full Face Threading",
+      "he": "הסרת שיער מכל הפנים בחוט",
+      "tr": "İple Tüm Yüz Epilasyonu"
+    },
+    "duration": 25,
+    "price": 100,
+    "icon": "fa-spa"
+  },
+  {
+    "id": "electrolysis",
+    "name": {
+      "en": "Electrolysis (Per Area)",
+      "he": "אפילציה במחט (לאזור)",
+      "tr": "İğneli Epilasyon (Bölge Başına)"
+    },
+    "duration": 15,
+    "price": 50,
+    "icon": "fa-bolt"
+  },
+  {
+    "id": "wax-legs",
+    "name": {
+      "en": "Leg Waxing",
+      "he": "שעווה ברגליים",
+      "tr": "Bacak Ağdası"
+    },
+    "duration": 20,
+    "price": 150,
+    "icon": "fa-spa"
+  },
+  {
+    "id": "wax-arms",
+    "name": {
+      "en": "Arm Waxing",
+      "he": "שעווה בידיים",
+      "tr": "Kol Ağdası"
+    },
+    "duration": 15,
+    "price": 100,
+    "icon": "fa-spa"
+  },
+  {
+    "id": "wax-bikini",
+    "name": {
+      "en": "Bikini Waxing",
+      "he": "שעווה במפשעות",
+      "tr": "Bikini Bölgesi Ağdası"
+    },
+    "duration": 20,
+    "price": 150,
+    "icon": "fa-spa"
+  },
+  {
+    "id": "wax-back",
+    "name": {
+      "en": "Back Waxing",
+      "he": "שעווה בגב",
+      "tr": "Sırt Ağdası"
+    },
+    "duration": 15,
+    "price": 150,
+    "icon": "fa-spa"
+  },
+  {
+    "id": "wax-chest",
+    "name": {
+      "en": "Abdomen and Chest Waxing",
+      "he": "שעווה בבטן ובחזה",
+      "tr": "Karın ve Göğüs Ağdası"
+    },
+    "duration": 20,
+    "price": 150,
+    "icon": "fa-spa"
+  },
+  {
+    "id": "cellulite",
+    "name": {
+      "en": "Electrode Cellulite Treatment",
+      "he": "טיפול בצלוליט באמצעות אלקטרודות",
+      "tr": "Elektrotlarla Selülit Bakımı"
+    },
+    "duration": 60,
+    "price": 150,
+    "icon": "fa-spa"
+  }
+],
 
   // Base product catalogue. Products the admin adds in the panel are shown in addition to these.
   products: [
