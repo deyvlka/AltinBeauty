@@ -273,10 +273,10 @@ function renderBookingSection() {
                     </div>
                     <div>
                         <div class="font-bold text-xs sm:text-sm text-charcoal">${waxIds.includes(srv.id) ? (isSelected ? '☑ ' : '☐ ') : ''}${esc(L(srv.name))}</div>
-                        <div class="text-[11px] text-muted">${esc(t('service.minutes', { n: srv.duration }))}</div>
+                        <div class="text-[11px] text-muted">${esc(t('service.minutes', { n: srv.duration }))}</div>${srv.sessions ? `<div class="text-[11px] text-muted mt-1">${esc(t('service.series',{n:srv.sessions}))}</div>` : ''}
                     </div>
                 </div>
-                <div class="font-bold text-sm text-roseDark whitespace-nowrap ms-2">${money(srv.price)}</div>
+                <div class="font-bold text-sm text-roseDark whitespace-nowrap ms-2">${money(srv.price)}${srv.sessions ? `<div class="text-[10px] font-normal text-muted">${esc(t('service.perSession'))}</div>` : ''}</div>
             </div>`;
     }).join('');
 
@@ -392,7 +392,7 @@ function selectTime(timeStr) { if (availabilityDate !== selectedDate || availabi
 function updateBookingSummary() {
     const srv = selectedBookingService();
     document.getElementById('summary-service').textContent = srv ? L(srv.name) : '-';
-    document.getElementById('summary-price').textContent = srv ? money(srv.price) + (srv.id==='electrolysis'?' + '+t('needle.extra'):'') + ' · ' + t('service.minutes',{n:srv.duration}) : '-';
+    document.getElementById('summary-price').textContent = srv ? money(srv.price) + (srv.sessions?' / '+t('service.perSession'):'') + (srv.id==='electrolysis'?' + '+t('needle.extra'):'') + ' · ' + t('service.minutes',{n:srv.duration}) : '-';
     const formattedDate = fmtDate(selectedDate, { day: 'numeric', month: 'long', year: 'numeric' });
     document.getElementById('summary-datetime').textContent = selectedTime
         ? t('summary.dateTime', { date: formattedDate, time: selectedTime })
