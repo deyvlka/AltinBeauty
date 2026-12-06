@@ -18,6 +18,7 @@ let initialCalendarReady = false;
 let selectedServiceId = CFG.services[0].id;
 let selectedDate = toISODate(new Date());
 let selectedTime = null;
+let showAllBookingTimes = false;
 let cart = [];
 let currentView = 'customer';
 let adminData = { appointments: [], customers: [], orders: [] };
@@ -323,6 +324,7 @@ function renderTimeSlots() {
     const step = settings.slotMinutes || 60;
 
     let html = '';
+    let previousAvailable = false, hiddenCount = 0;
     for (let m = settings.startHour * 60; m < settings.endHour * 60; m += step) {
         const timeStr = hhmm(m);
         const duration = serviceById(selectedServiceId)?.duration || 60;
@@ -330,6 +332,11 @@ function renderTimeSlots() {
         const isPast = isToday && m <= nowMins;
         const isSelected = selectedTime === timeStr;
 
+        const available = !isBooked && !isPast;
+        const firstAvailable = available && !previousAvailable;
+        previousAvailable = available;
+        if (!available) continue;
+        if (!showAllBookingTimes && m % 30 !== 0 && !firstAvailable && !isSelected) { hiddenCount++; continue; }
         if (isBooked || isPast) {
             html += `
                 <button type="button" disabled class="py-2.5 px-2 rounded-xl ${isBooked ? 'bg-rose-50 border-rose-200 text-rose-400' : 'bg-gray-50 border-gray-200 text-gray-400'} border text-xs font-semibold cursor-not-allowed flex flex-col items-center">
@@ -344,12 +351,16 @@ function renderTimeSlots() {
                 </button>`;
         }
     }
+    if (!html) html = '<p class="col-span-full text-sm text-muted">' + esc(t('slot.none')) + '</p>';
+    if (hiddenCount || showAllBookingTimes) html += '<button type="button" class="col-span-full py-3 rounded-xl border border-roseGold/30 text-sm font-semibold text-roseDark" onclick="toggleBookingTimes()">' + esc(t(showAllBookingTimes ? 'slot.less' : 'slot.more')) + '</button>';
     slotsGrid.innerHTML = html;
 }
 
-function selectService(id) { selectedServiceId = id; selectedTime = null; renderBookingSection(); }
+function toggleBookingTimes() { showAllBookingTimes = !showAllBookingTimes; renderTimeSlots(); }
+function selectService(id) { showAllBookingTimes = false; selectedServiceId = id; selectedTime = null; renderBookingSection(); }
 async function selectDate(dateStr) {
     if (!initialCalendarReady) return;
+    showAllBookingTimes = false;
     selectedDate = dateStr;
     selectedTime = null;
     renderBookingSection();
