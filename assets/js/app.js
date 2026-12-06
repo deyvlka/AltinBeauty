@@ -707,13 +707,16 @@ async function saveScheduleSettings() {
 
 async function refreshCampaignCount() {
     const label=document.getElementById('campaign-send-label');
+    const cost=document.getElementById('campaign-cost');
     label.textContent=t('campaign.preview')+' (…)';
+    cost.textContent='…';
     try {
         if(DB.mode!=='supabase'||!(await DB.isAdmin()))throw Error();
-        const {data,error}=await DB.sb.rpc('admin_campaign_count');
-        if(error||!Number.isInteger(data))throw Error();
-        label.textContent=t('campaign.preview')+' ('+data+')';
-    } catch { label.textContent=t('campaign.preview')+' (—)'; }
+        const {data,error}=await DB.sb.rpc('admin_campaign_cost_preview');
+        if(error||!Number.isInteger(data?.eligible))throw Error();
+        label.textContent=t('campaign.preview')+' ('+data.eligible+')';
+        cost.textContent=data.other>0?t('campaign.foreign'):t('campaign.cost')+': '+new Intl.NumberFormat(document.documentElement.lang||'en',{style:'currency',currency:'USD'}).format(data.estimated_usd);
+    } catch { label.textContent=t('campaign.preview')+' (—)';cost.textContent=t('campaign.costUnavailable'); }
 }
 
 async function sendBulkCampaign() {
