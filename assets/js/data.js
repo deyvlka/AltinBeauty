@@ -132,7 +132,7 @@
     address: r.address, items: r.items || [], total: Number(r.total), status: r.status, lang: r.lang, date: (r.created_at || '').slice(0, 10)
   });
   const mapCustomer = r => ({
-    name: r.name, phone: r.phone, email: r.email, visits: r.visits, consentMarketing: r.consent_marketing, lang: r.lang
+    name: r.name, phone: r.phone, email: r.email, visits: r.visits, needlePaid: r.needle_paid, consentMarketing: r.consent_marketing, lang: r.lang
   });
   function check({ data, error }) { if (error) throw error; return data; }
 
@@ -182,7 +182,7 @@
     },
     async bookAppointment(a) {
       const { data, error } = await this.sb.rpc('book_appointment', { p: {
-        customer_name: a.customerName, phone: a.phone, email: a.email, service_id: a.serviceId, service_ids: a.serviceIds || [a.serviceId],
+        customer_name: a.customerName, phone: a.phone, email: a.email, service_id: a.serviceId, service_ids: a.serviceIds || [a.serviceId], electrolysis_regions: a.electrolysisRegions || 1,
         service_name: a.serviceName, price: a.price, date: a.date, time: a.time, note: a.note,
         consent_marketing: !!a.consentMarketing, whatsapp_consent: a.whatsappConsent === true, lang: a.lang
       } });
