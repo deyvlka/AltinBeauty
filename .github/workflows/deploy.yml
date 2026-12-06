@@ -32,10 +32,18 @@ jobs:
           sed -i -E "s#((href|src)=\"assets/[^\"?]+\.(css|js))(\?v=[^\"]*)?\"#\1?v=$V\"#g" index.html
           grep -nE 'assets/(css|js)' index.html
 
+      - name: Prepare public site only
+        run: |
+          mkdir -p _site
+          cp -r assets _site/
+          cp *.html _site/
+          for f in robots.txt sitemap.xml favicon.ico CNAME .nojekyll; do
+            if [ -f "$f" ]; then cp "$f" _site/; fi
+          done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
       - id: deployment
         uses: actions/deploy-pages@v4
