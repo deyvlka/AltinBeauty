@@ -266,8 +266,15 @@ html body #customer-view > section.ab-hero .ab-intro::before{margin-block:0 6px!
 html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:10px!important}
 }
 </style>
-</head>
+<style>
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #805b3b!important;outline-offset:4px!important;box-shadow:0 0 0 2px white!important}
+#ab-skip{position:fixed;inset-inline-start:12px;top:8px;z-index:100;background:#302722;color:white;padding:12px;transform:translateY(-150%)}
+#ab-skip:focus{transform:none}
+#ab-access{position:fixed;inset-inline-start:12px;bottom:18px;z-index:41;background:#302722;color:white;padding:10px 14px;border-radius:24px;font-size:14px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style></head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-roseGold/20 selection:text-charcoal">
+<a id="ab-skip" href="#customer-view"></a><a id="ab-access" href="accessibility.html">נגישות</a>
 
     <!-- TOP NAVIGATION -->
     <header class="glass-nav sticky top-0 z-40">
@@ -322,12 +329,12 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
     </header>
 
     <!-- TOASTS -->
-    <div id="toast-container" class="fixed bottom-5 end-5 z-[60] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+    <div id="toast-container" role="status" aria-live="polite" class="fixed bottom-5 end-5 z-[60] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
     <!-- ===================================================================== -->
     <!-- 1. CUSTOMER STOREFRONT                                                 -->
     <!-- ===================================================================== -->
-    <main id="customer-view" class="flex-1 fade-in">
+    <main id="customer-view" tabindex="-1" class="flex-1 fade-in">
 
         <!-- HERO -->
         <section class="ab-hero relative overflow-hidden md:py-14 lg:py-20">
@@ -546,7 +553,7 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
                         <span data-biz="name"></span>
                     </div>
                     <p class="text-cream/60 leading-relaxed" data-biz="about"></p>
-                    <nav class="flex flex-wrap gap-4 mt-5 text-sm font-semibold text-cream" style="color:#f5e5cc"><a class="underline underline-offset-4" href="privacy.html" data-i18n="privacy.title" onclick="this.href='privacy.html?lang='+document.documentElement.lang">מדיניות פרטיות</a><a class="underline underline-offset-4" href="terms.html" data-i18n="terms.title" onclick="this.href='terms.html?lang='+document.documentElement.lang">תקנון האתר</a></nav>
+                    <nav class="flex flex-wrap gap-4 mt-5 text-sm font-semibold text-cream" style="color:#f5e5cc"><a class="underline underline-offset-4" href="privacy.html" data-i18n="privacy.title" onclick="this.href='privacy.html?lang='+document.documentElement.lang">מדיניות פרטיות</a><a class="underline underline-offset-4" href="terms.html" data-i18n="terms.title" onclick="this.href='terms.html?lang='+document.documentElement.lang">תקנון האתר</a><a id="ab-access-footer" class="underline underline-offset-4" href="accessibility.html">הצהרת נגישות</a></nav>
                 </div>
                 <div>
                     <h4 class="text-white font-bold mb-3" data-i18n="footer.contact"></h4>
@@ -789,16 +796,16 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
                     <p class="text-xs text-muted mb-4" data-i18n="prod.addText"></p>
                     <form onsubmit="handleAddProduct(event)" class="space-y-3">
                         <div>
-                            <label class="block text-xs font-bold mb-1" data-i18n="prod.nameHe"></label>
+                            <label for="new-prod-name-he" class="block text-xs font-bold mb-1" data-i18n="prod.nameHe"></label>
                             <input type="text" id="new-prod-name-he" required dir="rtl" data-i18n-placeholder="prod.namePh" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-roseGold/25 text-sm">
                         </div>
                         <div class="grid grid-cols-2 gap-2">
                             <div>
-                                <label class="block text-xs font-bold mb-1" data-i18n="prod.nameEn"></label>
+                                <label for="new-prod-name-en" class="block text-xs font-bold mb-1" data-i18n="prod.nameEn"></label>
                                 <input type="text" id="new-prod-name-en" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-roseGold/25 text-sm">
                             </div>
                             <div>
-                                <label class="block text-xs font-bold mb-1" data-i18n="prod.nameTr"></label>
+                                <label for="new-prod-name-tr" class="block text-xs font-bold mb-1" data-i18n="prod.nameTr"></label>
                                 <input type="text" id="new-prod-name-tr" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-roseGold/25 text-sm">
                             </div>
                         </div>
@@ -807,7 +814,7 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
                             <input type="number" id="new-prod-price" required min="1" placeholder="190" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-roseGold/25 text-sm">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold mb-1" data-i18n="prod.desc"></label>
+                            <label for="new-prod-desc" class="block text-xs font-bold mb-1" data-i18n="prod.desc"></label>
                             <textarea id="new-prod-desc" required rows="2" data-i18n-placeholder="prod.descPh" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-roseGold/25 text-sm"></textarea>
                         </div>
                         <button type="submit" class="w-full py-2.5 rounded-full bg-charcoal text-white text-sm font-semibold hover:bg-roseDark transition" data-i18n="prod.submit"></button>
@@ -899,11 +906,11 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
                 <h3 class="font-serif text-2xl font-bold text-charcoal" data-i18n="login.title"></h3>
             </div>
             <div>
-                <label class="block text-xs font-semibold text-charcoal mb-1" data-i18n="login.email"></label>
+                <label for="login-email" class="block text-xs font-semibold text-charcoal mb-1" data-i18n="login.email"></label>
                 <input type="email" id="login-email" required dir="ltr" autocomplete="username" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-roseGold/25 text-sm focus:outline-none focus:border-roseGold text-start">
             </div>
             <div>
-                <label class="block text-xs font-semibold text-charcoal mb-1" data-i18n="login.password"></label>
+                <label for="login-password" class="block text-xs font-semibold text-charcoal mb-1" data-i18n="login.password"></label>
                 <input type="password" id="login-password" required dir="ltr" autocomplete="current-password" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-roseGold/25 text-sm focus:outline-none focus:border-roseGold text-start">
             </div>
             <p id="login-error" class="hidden text-xs text-rose-600" data-i18n="login.error"></p>
@@ -988,7 +995,7 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
  if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;},{threshold:.1}).observe(track);else visible=true;
  function frame(now){
  const dt=Math.min(40,now-last);last=now;
- if(visible&&!document.hidden&&!reduced.matches&&!hovered&&!focused&&now>until){
+ if(false && visible&&!document.hidden&&!reduced.matches&&!hovered&&!focused&&now>until){
  const max=track.scrollWidth-track.clientWidth;
  if(max>2){
  const rtl=getComputedStyle(track).direction==='rtl';
@@ -1019,5 +1026,9 @@ function update(){const l=labels[document.documentElement.lang]||labels.en;title
 for(const pair of pairs){const card=document.createElement('div');card.className='ab-before-after';for(const [i,url] of [pair.before,pair.after].entries()){const img=document.createElement('img');img.src=url;img.loading='lazy';img.dataset.side=String(i+1);if(i)img.className='ab-after';card.append(img);const label=document.createElement('span');label.dataset.side=String(i+1);label.style.cssText='position:absolute;top:12px;'+(i?'right':'left')+':12px;background:#302722;color:white;padding:4px 9px;border-radius:20px;font-size:12px;z-index:1';card.append(label)}const line=document.createElement('div');line.className='ab-split';card.append(line);const slider=document.createElement('input');slider.type='range';slider.min='0';slider.max='100';slider.value='50';slider.style.zIndex='2';slider.addEventListener('input',()=>card.style.setProperty('--split',slider.value+'%'));card.append(slider);grid.append(card)}section.hidden=!pairs.length;update();new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});new MutationObserver(update).observe(document.getElementById('admin-view'),{attributes:true,attributeFilter:['class']});
 })();
 </script>
-</body>
+<script>
+(()=>{const words={he:['דילוג לתוכן','הצהרת נגישות','תאריך קודם','תאריך הבא','סגירה'],en:['Skip to content','Accessibility statement','Previous dates','Next dates','Close'],tr:['İçeriğe geç','Erişilebilirlik beyanı','Önceki tarihler','Sonraki tarihler','Kapat']};
+function update(){const lang=document.documentElement.lang;const w=words[lang]||words.he;document.getElementById('ab-skip').textContent=w[0];for(const id of ['ab-access','ab-access-footer']){const a=document.getElementById(id);a.textContent=w[1];a.href='accessibility.html?lang='+lang}document.querySelectorAll('.ab-date-nav>button').forEach((b,i)=>b.setAttribute('aria-label',w[i+2]));document.querySelectorAll('#checkout-form input[data-i18n-placeholder]').forEach(e=>{const v=window.I18N?.[lang]?.[e.dataset.i18nPlaceholder];if(v)e.setAttribute('aria-label',v)});document.querySelector('#cart-modal button[onclick="toggleCart(false)"]')?.setAttribute('aria-label',w[4]);}
+update();new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});document.getElementById('ab-skip').addEventListener('click',()=>document.getElementById('customer-view').focus());})();
+</script></body>
 </html>
