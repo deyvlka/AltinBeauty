@@ -253,7 +253,7 @@ async function refreshBookedSlots() {
 }
 
 function renderBookingSection() {
-    document.getElementById('hero-working-hours').textContent = `${pad(settings.startHour)}:00 - ${pad(settings.endHour)}:00`;
+    document.getElementById('hero-working-hours').textContent = `${hhmm(dailyHours(parseISODate(selectedDate).getDay()).start)} - ${hhmm(dailyHours(parseISODate(selectedDate).getDay()).end)}`;
 
     // Services
     document.getElementById('service-selection-grid').innerHTML = CFG.services.map(srv => {
@@ -300,6 +300,7 @@ function renderBookingSection() {
     updateBookingSummary();
 }
 
+function dailyHours(day) { return settings.dailyHours?.[day] || {start:settings.startHour*60,end:settings.endHour*60}; }
 function renderTimeSlots() {
     const slotsGrid = document.getElementById('time-slots-grid');
     if (!initialCalendarReady) { slotsGrid.innerHTML = ''; return; }
@@ -322,13 +323,14 @@ function renderTimeSlots() {
     const isToday = selectedDate === toISODate(now);
     const nowMins = now.getHours() * 60 + now.getMinutes();
     const step = settings.slotMinutes || 60;
+    const hours = dailyHours(dayOfWeek);
 
     let html = '';
     let previousAvailable = false, hiddenCount = 0;
-    for (let m = settings.startHour * 60; m < settings.endHour * 60; m += step) {
+    for (let m = hours.start; m < hours.end; m += step) {
         const timeStr = hhmm(m);
         const duration = serviceById(selectedServiceId)?.duration || 60;
-        const isBooked = m + duration > settings.endHour * 60 || bookedSlots.some(t => { const [h,min] = t.split(':').map(Number); const b = h*60+min; return b >= m && b < m+duration+5; });
+        const isBooked = m + duration > hours.end || bookedSlots.some(t => { const [h,min] = t.split(':').map(Number); const b = h*60+min; return b >= m && b < m+duration+5; });
         const isPast = isToday && m <= nowMins;
         const isSelected = selectedTime === timeStr;
 
@@ -618,15 +620,13 @@ async function renderAdminDashboard() {
         }).join('');
 
     // Schedule form
-    const hourOpts = (from, to, sel) => Array.from({ length: to - from + 1 }, (_, i) => from + i)
-        .map(h => `<option value="${h}" ${h === sel ? 'selected' : ''}>${pad(h)}:00</option>`).join('');
-    document.getElementById('admin-start-hour').innerHTML = hourOpts(6, 14, settings.startHour);
-    document.getElementById('admin-end-hour').innerHTML = hourOpts(12, 23, settings.endHour);
-    document.getElementById('admin-days-checkboxes').innerHTML = [0, 1, 2, 3, 4, 5, 6].map(idx => `
-        <label class="flex items-center gap-2 p-2.5 rounded-xl bg-cream border border-roseGold/20 cursor-pointer text-xs font-semibold">
-            <input type="checkbox" value="${idx}" class="schedule-day-cb rounded text-roseGold" ${settings.openDays.includes(idx) ? 'checked' : ''}>
-            <span>${esc(weekdayName(idx))}</span>
-        </label>`).join('');
+    const hourOpts = sel => Array.from({length: 289},(_,i)=>i*5).map(m=>`<option value="${m}" ${m===sel?'selected':''}>${hhmm(m)}</option>`).join('');
+    document.getElementById('admin-days-checkboxes').innerHTML = [0,1,2,3,4,5,6].map(idx=>`
+      <div class="flex flex-wrap items-center gap-2 p-2.5 rounded-xl bg-cream border border-roseGold/20">
+        <label class="flex items-center gap-2 flex-1 min-w-[100px] text-xs font-semibold"><input type="checkbox" value="${idx}" class="schedule-day-cb rounded text-roseGold" ${settings.openDays.includes(idx)?'checked':''}><span>${esc(weekdayName(idx))}</span></label>
+        <select aria-label="${esc(weekdayName(idx))} – start" id="day-start-${idx}" class="rounded-lg border border-roseGold/30 p-2 text-sm" dir="ltr">${hourOpts(dailyHours(idx).start)}</select>
+        <span>–</span><select aria-label="${esc(weekdayName(idx))} – end" id="day-end-${idx}" class="rounded-lg border border-roseGold/30 p-2 text-sm" dir="ltr">${hourOpts(dailyHours(idx).end)}</select>
+      </div>`).join('');
 
     // CRM
     document.getElementById('campaign-send-label').textContent = t('campaign.preview');
@@ -719,11 +719,14 @@ async function cancelAppointment(aptId) {
 }
 
 async function saveScheduleSettings() {
-    const startHour = parseInt(document.getElementById('admin-start-hour').value, 10);
-    const endHour = parseInt(document.getElementById('admin-end-hour').value, 10);
-    if (endHour <= startHour) { showToast(t('toast.schedError'), 'error'); return; }
-    const openDays = [...document.querySelectorAll('.schedule-day-cb:checked')].map(cb => parseInt(cb.value, 10));
-    const next = { ...settings, startHour, endHour, openDays };
+    const openDays = [...document.querySelectorAll('.schedule-day-cb:checked')].map(cb=>Number(cb.value));
+    const dailyHours = {};
+    for(let i=0;i<7;i++){
+      const start=Number(document.getElementById('day-start-'+i).value),end=Number(document.getElementById('day-end-'+i).value);
+      if(start>=end){showToast(t('toast.schedError'),'error');return;}
+      dailyHours[i]={start,end};
+    }
+    const next = {...settings,openDays,dailyHours};
     try {
         await DB.saveSettings(next);
         settings = next;
