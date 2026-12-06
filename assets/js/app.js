@@ -15,6 +15,7 @@ let availabilityDate = null;
 let availabilityRequest = 0;
 let availabilityLoading = false;
 let initialCalendarReady = false;
+let settingsReady = false;
 let selectedServiceId = CFG.services[0].id;
 let selectedDate = toISODate(new Date());
 let selectedTime = null;
@@ -253,7 +254,7 @@ async function refreshBookedSlots() {
 }
 
 function renderBookingSection() {
-    document.getElementById('hero-working-hours').textContent = !initialCalendarReady ? '' : `${hhmm(dailyHours(parseISODate(selectedDate).getDay()).start)} - ${hhmm(dailyHours(parseISODate(selectedDate).getDay()).end)}`;
+    document.getElementById('hero-working-hours').textContent = !settingsReady ? '' : `${hhmm(dailyHours(parseISODate(selectedDate).getDay()).start)} - ${hhmm(dailyHours(parseISODate(selectedDate).getDay()).end)}`;
 
     // Services
     document.getElementById('service-selection-grid').innerHTML = CFG.services.map(srv => {
@@ -855,23 +856,22 @@ window.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('booking-submit').disabled = true;
     try {
         await DB.init();
-        const [remoteSettings, remoteProducts] = await Promise.all([
-            DB.getSettings(),
-            DB.getProducts().catch(e => { console.error(e); return []; })
-        ]);
-        settings = remoteSettings;
-        products = remoteProducts;
+        const productsTask = DB.getProducts().then(items => { products = items; renderAll(); }).catch(e => console.error(e));
+        settings = await DB.getSettings();
+        settingsReady = true;
         if (!settings.openDays.includes(parseISODate(selectedDate).getDay())) {
             for (let i = 0; i < 30; i++) {
                 const d = new Date(); d.setDate(d.getDate() + i);
                 if (settings.openDays.includes(d.getDay())) { selectedDate = toISODate(d); break; }
             }
         }
+        renderBookingSection();
         await refreshBookedSlots();
         initialCalendarReady = true;
         renderAll();
         document.getElementById('booking-submit').disabled = false;
         if (location.hash === '#admin') switchMainTab('admin');
+        await productsTask;
     } catch (e) { console.error(e); }
 });
 
