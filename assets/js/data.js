@@ -126,7 +126,7 @@
   const mapApt = r => ({
     id: r.id, customerName: r.customer_name, phone: r.phone, email: r.email, serviceId: r.service_id,
     serviceName: r.service_name, price: Number(r.price), date: r.date, time: r.time, note: r.note,
-    lang: r.lang, status: r.status
+    lang: r.lang, status: r.status, attendanceResponse: r.attendance_response, whatsappConsent: r.whatsapp_consent
   });
   const mapProduct = r => ({ id: r.id, name: r.name, desc: r.description, tag: r.tag, price: Number(r.price), image: r.image });
   const mapOrder = r => ({
