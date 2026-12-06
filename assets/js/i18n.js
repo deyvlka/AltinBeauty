@@ -6,6 +6,10 @@
    ===================================================================== */
 window.I18N = {
   he: {
+    "attendance.pending": "ממתין לתשובה",
+    "attendance.attending": "הגעה אושרה",
+    "attendance.declined": "אין אפשרות להגיע",
+    "attendance.disabled": "אין הסכמה לוואטסאפ",
     "order.new": "חדש",
     "order.preparing": "בהכנה",
     "order.delivered": "נמסר",
@@ -319,6 +323,10 @@ window.I18N = {
   },
 
   en: {
+    "attendance.pending": "Awaiting response",
+    "attendance.attending": "Attendance confirmed",
+    "attendance.declined": "Unable to attend",
+    "attendance.disabled": "No WhatsApp consent",
     "order.new": "New",
     "order.preparing": "Preparing",
     "order.delivered": "Delivered",
@@ -632,6 +640,10 @@ window.I18N = {
   },
 
   tr: {
+    "attendance.pending": "Yanıt bekleniyor",
+    "attendance.attending": "Geleceğini onayladı",
+    "attendance.declined": "Gelemeyeceğini bildirdi",
+    "attendance.disabled": "WhatsApp izni yok",
     "order.new": "Yeni",
     "order.preparing": "Hazırlanıyor",
     "order.delivered": "Teslim edildi",
