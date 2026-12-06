@@ -187,6 +187,7 @@ async function refreshSystemHealth() {
  const add=(label,value)=>{const row=document.createElement('div');row.className='rounded-xl bg-cream p-4';const a=document.createElement('div');a.className='text-xs text-muted';a.textContent=label;const b=document.createElement('div');b.className='font-semibold text-charcoal mt-1';b.textContent=String(value);row.append(a,b);out.append(row);};
  add(t('health.title'),t(data.healthy?'health.ok':'health.bad'));
  out.lastElementChild.lastElementChild.style.color=data.healthy?'#15803d':'#b91c1c';
+ for(const k of ['database','whatsapp','email_health']){add(t('health.'+k),t(data[k]?'health.ok':'health.bad'));out.lastElementChild.lastElementChild.style.color=data[k]?'#15803d':'#b91c1c';}
  for(const k of fields){add(t('health.'+k),k==='checked_at'?new Date(data[k]).toLocaleString(document.documentElement.lang==='tr'?'tr-TR':document.documentElement.lang==='he'?'he-IL':'en-GB',{timeZone:'Asia/Jerusalem',hour12:false}):data[k]); if(['failed','delivery_failed'].includes(k))out.lastElementChild.lastElementChild.style.color=Number(data[k])>0?'#b91c1c':'#15803d';}
  }catch{out.textContent=t('health.error');}
 }
