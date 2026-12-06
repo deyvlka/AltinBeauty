@@ -32,9 +32,7 @@
       settings: { ...C.schedule },
       extraProducts: [],
       appointments: [
-        apt('apt-101', 'נועה לוי', '050-411-2233', 'noa@example.com', 'srv1', daysFromNow(1), '11:00', 'עור מעורב', 'he'),
-        apt('apt-102', 'Elif Şahin', '054-890-1245', 'elif@example.com', 'srv3', daysFromNow(1), '14:00', '', 'tr'),
-        apt('apt-103', 'Maya Cohen', '052-321-9876', 'maya@example.com', 'srv2', daysFromNow(2), '10:00', 'First visit', 'en')
+        
       ],
       customers: [
         { name: 'נועה לוי', phone: '050-411-2233', email: 'noa@example.com', visits: 3, consentMarketing: true, lang: 'he' },
@@ -125,7 +123,7 @@
   /* ----------------------------- SUPABASE ---------------------------- */
   const mapApt = r => ({
     id: r.id, customerName: r.customer_name, phone: r.phone, email: r.email, serviceId: r.service_id,
-    serviceName: r.service_name, price: Number(r.price), date: r.date, time: r.time, note: r.note,
+    durationMinutes: r.duration_minutes, serviceName: r.service_name, price: Number(r.price), date: r.date, time: r.time, note: r.note,
     lang: r.lang, status: r.status, attendanceResponse: r.attendance_response, whatsappConsent: r.whatsapp_consent
   });
   const mapProduct = r => ({ id: r.id, name: r.name, desc: r.description, tag: r.tag, price: Number(r.price), image: r.image });
