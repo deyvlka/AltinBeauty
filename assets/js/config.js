@@ -59,6 +59,7 @@ window.SITE_CONFIG = {
   },
   {
     "id": "plasma",
+    "sessions": 6,
     "name": {
       "en": "Plasma Anti-Aging Treatment",
       "he": "טיפול אנטי-אייג׳ינג בפלזמה",
@@ -70,6 +71,7 @@ window.SITE_CONFIG = {
   },
   {
     "id": "acupuncture",
+    "sessions": 10,
     "name": {
       "en": "Cosmetic Acupuncture",
       "he": "דיקור קוסמטי",
@@ -224,6 +226,7 @@ window.SITE_CONFIG = {
   },
   {
     "id": "cellulite",
+    "sessions": 10,
     "name": {
       "en": "Electrode Cellulite Treatment",
       "he": "טיפול בצלוליט באמצעות אלקטרודות",
