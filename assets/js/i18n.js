@@ -6,6 +6,9 @@
    ===================================================================== */
 window.I18N = {
   he: {
+    "health.database": "חיבור למסד הנתונים",
+    "health.whatsapp": "אוטומציית WhatsApp",
+    "health.email_health": "משימת ניטור דוא״ל",
     "health.title": "מצב המערכת",
     "health.refresh": "רענון",
     "health.ok": "פעיל",
@@ -272,6 +275,9 @@ window.I18N = {
   },
 
   en: {
+    "health.database": "Database connection",
+    "health.whatsapp": "WhatsApp automation",
+    "health.email_health": "Email monitoring job",
     "health.title": "System status",
     "health.refresh": "Refresh",
     "health.ok": "Operational",
@@ -538,6 +544,9 @@ window.I18N = {
   },
 
   tr: {
+    "health.database": "Veritabanı bağlantısı",
+    "health.whatsapp": "WhatsApp otomasyonu",
+    "health.email_health": "E-posta kontrol görevi",
     "health.title": "Sistem Durumu",
     "health.refresh": "Yenile",
     "health.ok": "Çalışıyor",
