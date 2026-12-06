@@ -325,7 +325,8 @@ function renderTimeSlots() {
     let html = '';
     for (let m = settings.startHour * 60; m < settings.endHour * 60; m += step) {
         const timeStr = hhmm(m);
-        const isBooked = bookedSlots.includes(timeStr);
+        const duration = serviceById(selectedServiceId)?.duration || 60;
+        const isBooked = m + duration > settings.endHour * 60 || bookedSlots.some(t => { const [h,min] = t.split(':').map(Number); const b = h*60+min; return b >= m && b < m+duration+5; });
         const isPast = isToday && m <= nowMins;
         const isSelected = selectedTime === timeStr;
 
@@ -346,7 +347,7 @@ function renderTimeSlots() {
     slotsGrid.innerHTML = html;
 }
 
-function selectService(id) { selectedServiceId = id; renderBookingSection(); }
+function selectService(id) { selectedServiceId = id; selectedTime = null; renderBookingSection(); }
 async function selectDate(dateStr) {
     if (!initialCalendarReady) return;
     selectedDate = dateStr;
