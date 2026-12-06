@@ -741,6 +741,8 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
                         <span id="campaign-send-label"></span>
                     </button>
 
+                    <button id="campaign-save" disabled onclick="saveCampaignDraft()" class="w-full py-3 rounded-full bg-charcoal text-white text-sm font-semibold disabled:opacity-40" data-i18n="campaign.save"></button>
+                    <div class="border-t border-sand pt-4"><h3 class="font-bold text-charcoal mb-2" data-i18n="campaign.history"></h3><div id="campaign-history" class="space-y-2"></div></div>
                     <!-- Integration status (settings live in config.js, never in the browser UI) -->
                     <div class="pt-4 border-t border-sand">
                         <label class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-2" data-i18n="integ.title"></label>
