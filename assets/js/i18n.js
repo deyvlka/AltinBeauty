@@ -6,6 +6,13 @@
    ===================================================================== */
 window.I18N = {
   he: {
+    "campaign.service": "טיפול במבצע",
+    "campaign.offer": "הטבה",
+    "campaign.expiry": "תאריך סיום",
+    "campaign.preview": "תצוגה מקדימה",
+    "campaign.disabled": "שליחה בפועל עדיין מושבתת.",
+    "campaign.required": "יש למלא את כל השדות.",
+    "campaign.email": "קמפיינים בדוא״ל עדיין אינם זמינים.",
     "health.history": "היסטוריית תקלות (30 רשומות אחרונות)",
     "health.empty": "אין תקלות מתועדות",
     "health.send_failed": "שליחת WhatsApp נכשלה",
@@ -286,6 +293,13 @@ window.I18N = {
   },
 
   en: {
+    "campaign.service": "Promoted treatment",
+    "campaign.offer": "Campaign offer",
+    "campaign.expiry": "Expiry date",
+    "campaign.preview": "Preview message",
+    "campaign.disabled": "Live sending is disabled.",
+    "campaign.required": "Complete all fields.",
+    "campaign.email": "Email campaigns are not ready.",
     "health.history": "Technical error history (last 30 records)",
     "health.empty": "No recorded technical errors",
     "health.send_failed": "WhatsApp send failed",
@@ -566,6 +580,13 @@ window.I18N = {
   },
 
   tr: {
+    "campaign.service": "Kampanyalı hizmet",
+    "campaign.offer": "Kampanya avantajı",
+    "campaign.expiry": "Bitiş tarihi",
+    "campaign.preview": "Mesajı ön izle",
+    "campaign.disabled": "Canlı gönderim henüz kapalı.",
+    "campaign.required": "Tüm alanları doldurun.",
+    "campaign.email": "E-posta kampanyası henüz hazır değil.",
     "health.history": "Teknik hata geçmişi (son 30 kayıt)",
     "health.empty": "Kayıtlı teknik hata yok",
     "health.send_failed": "WhatsApp gönderimi başarısız",
