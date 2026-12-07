@@ -33,11 +33,15 @@ jobs:
           sed -i -E "s#((href|src)=\"assets/[^\"?]+\.(css|js))(\?v=[^\"]*)?\"#\1?v=$V\"#g" index.html
           grep -nE 'assets/(css|js)' index.html
 
-      - name: Prepare public site only
+      - name: Prepare customer and management sites
         run: |
           mkdir -p _site
-          cp -r assets _site/
+          cp -r assets pro _site/
           cp *.html _site/
+          test -s _site/pro/index.html
+          test -s _site/pro/manifest.webmanifest
+          test -s _site/pro/icon-180.png
+          test -s _site/pro/sw.js
           for f in robots.txt sitemap.xml favicon.ico CNAME .nojekyll; do
             if [ -f "$f" ]; then cp "$f" _site/; fi
           done
