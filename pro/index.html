@@ -7,7 +7,7 @@
     <meta charset="UTF-8">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
     <title>Altin Beauty Pro</title>
     
     
@@ -24,6 +24,8 @@
     <meta name="description" content="Altin Beauty Pro – private management">
     <style>
     /* Critical first-paint shell, independent of external styles and scripts. */
+    /* Permit normal one-finger scrolling without pinch-to-zoom. */
+    html[data-app="pro"],html[data-app="pro"] body{touch-action:pan-x pan-y;}
     html[data-pro-boot="pending"],html[data-pro-boot="pending"] body{background:#f7f5f0;overflow:hidden;margin:0;min-height:100%}
     html[data-pro-boot="pending"] body>:not(#pro-startup){visibility:hidden!important;pointer-events:none!important}
     #pro-startup{display:none}
@@ -659,6 +661,7 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
 
     
 <script defer src="startup.js?v=2"></script>
+<script defer src="zoom-lock.js?v=1"></script>
 <script defer src="pro.js?v=2"></script>
 <script defer src="contacts.js?v=2"></script>
 </body></html>
