@@ -24,11 +24,11 @@
     <meta name="description" content="Altin Beauty Pro – private management">
     <style>
     /* Critical first-paint shell, independent of external styles and scripts. */
-    html[data-pro-boot="pending"] body{background:#f7f5f0;overflow:hidden}
+    html[data-pro-boot="pending"],html[data-pro-boot="pending"] body{background:#f7f5f0;overflow:hidden;margin:0;min-height:100%}
     html[data-pro-boot="pending"] body>:not(#pro-startup){visibility:hidden!important;pointer-events:none!important}
     #pro-startup{display:none}
     html[data-pro-boot="pending"] #pro-startup{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#f7f5f0;color:#302722;padding:24px;font:14px system-ui,sans-serif;text-align:center}
-    #pro-startup img{width:76px;height:76px;border-radius:21px;box-shadow:0 8px 28px #30272214}
+    #pro-startup .pro-launch-logo{display:block;width:76px;height:76px;border-radius:21px;box-shadow:0 8px 28px #30272214}
     #pro-startup strong{font:700 25px Georgia,serif}
     #pro-startup small{font-size:10px;letter-spacing:2.4px;font-weight:700;color:#805b3b}
     #pro-startup p{margin:6px 0 0;color:#71675e;max-width:290px;line-height:1.5}
@@ -47,36 +47,16 @@
     <link rel="preload" as="script" href="../assets/js/app.js?v=20261207-booking-result-fix">
     <link rel="preload" as="script" href="startup.js?v=2">
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans (Latin) + Frank Ruhl Libre & Heebo (Hebrew fallback) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all';this.dataset.proStyle='ready'" onerror="this.dataset.proStyle='failed'">
     <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all';this.dataset.proStyle='ready'" onerror="this.dataset.proStyle='failed'">
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'Heebo', 'sans-serif'],
-                        serif: ['"Cormorant Garamond"', '"Frank Ruhl Libre"', 'serif'],
-                    },
-                    colors: {
-                        cream: '#FAF8F4',
-                        sand: '#F1E9DD',
-                        roseGold: '#A17B50',
-                        roseDark: '#805B3B',
-                        charcoal: '#302722',
-                        muted: '#6E6562',
-                        whatsapp: '#25D366',
-                    }
-                }
-            }
-        }
-    </script>
-    <link rel="stylesheet" href="../assets/css/styles.css?v=20261201-calendar15">
+    <script defer src="tailwind-config.js?v=1"></script>
+    <link rel="stylesheet" href="../assets/css/styles.css?v=20261201-calendar15" data-pro-critical="true" media="print" onload="this.media='all';this.dataset.proStyle='ready'" onerror="this.dataset.proStyle='failed'">
 <style id="calendar-layout-v15">
 /* Refined calendar navigation */
 #randevu-bolumu .ab-book-calendar { padding:30px; background:#fffdf9; }
@@ -300,11 +280,11 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="stylesheet" href="pro.css?v=3">
+<link rel="stylesheet" href="pro.css?v=3" data-pro-critical="true" media="print" onload="this.media='all';this.dataset.proStyle='ready'" onerror="this.dataset.proStyle='failed'">
 </head>
 <body class="min-h-screen flex flex-col antialiased">
 <div id="pro-startup" role="status" aria-live="polite">
-  <img src="icon-192.png" width="76" height="76" alt="">
+  <svg class="pro-launch-logo" viewBox="0 0 76 76" width="76" height="76" aria-hidden="true"><rect width="76" height="76" rx="21" fill="#302722"/><circle cx="38" cy="38" r="31" fill="none" stroke="#a2804d"/><text x="38" y="47" font-family="Georgia,serif" font-size="29" text-anchor="middle" fill="#edd3a4">AB</text></svg>
   <strong>Altin Beauty</strong><small>PRO · MANAGEMENT</small>
   <span id="pro-startup-spinner" class="pro-startup-spinner" aria-hidden="true"></span>
   <p id="pro-startup-text">Güvenli bağlantı hazırlanıyor…</p>
@@ -318,7 +298,11 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
  const labels={tr:['Güvenli bağlantı hazırlanıyor…','Bağlantı beklenenden uzun sürüyor. İnternet bağlantınızı kontrol edin.','Tekrar dene'],en:['Preparing secure connection…','Connection is taking longer than expected. Check your internet connection.','Retry'],he:['מתחבר באופן מאובטח…','החיבור נמשך מהצפוי. בדקו את החיבור לאינטרנט.','ניסיון חוזר']};
  msg.textContent=labels[lng][0];retry.textContent=labels[lng][2];retry.onclick=()=>location.reload();
  const timeout=setTimeout(()=>{if(root.dataset.proBoot==='pending'){msg.textContent=labels[lng][1];spinner.hidden=true;retry.hidden=false;}},12000);
- window.finishProStartup=function(){if(root.dataset.proBoot!=='pending')return;clearTimeout(timeout);delete root.dataset.proBoot;};
+ const stylesReady=Promise.all(Array.from(document.querySelectorAll('link[data-pro-critical]')).map(link=>new Promise(resolve=>{
+   if(link.dataset.proStyle){resolve();return;}
+   link.addEventListener('load',resolve,{once:true});link.addEventListener('error',resolve,{once:true});
+ })));
+ window.finishProStartup=function(){if(root.dataset.proBoot!=='pending')return;void stylesReady.then(()=>{if(root.dataset.proBoot!=='pending')return;clearTimeout(timeout);delete root.dataset.proBoot;});};
 })();
 </script>
 <header class="pro-header"><div class="pro-brand"><img src="icon-192.png" alt="" width="46" height="46"><div><strong>Altin Beauty</strong><span>PRO · <span data-i18n="pro.management"></span></span></div></div><div class="pro-lang" aria-label="Language"><button type="button" class="lang-btn" data-lang="tr" onclick="setLang('tr')">TR</button><button type="button" class="lang-btn" data-lang="he" onclick="setLang('he')">עב</button><button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button></div></header>
@@ -663,18 +647,18 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
     
 <nav id="pro-bottom-nav" aria-label="Navigation"><button type="button" data-screen="home" aria-pressed="true"><i class="fa-solid fa-house" aria-hidden="true"></i><span data-pro-text="home"></span></button><button type="button" data-screen="appointments" aria-pressed="false"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span data-pro-text="appointments"></span></button><button type="button" data-screen="customers" aria-pressed="false"><i class="fa-solid fa-users" aria-hidden="true"></i><span data-pro-text="customers"></span></button><button type="button" data-screen="campaign" aria-pressed="false"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span data-pro-text="campaign"></span></button><button type="button" data-screen="more" aria-pressed="false"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i><span data-pro-text="more"></span></button></nav>
 <!-- Libraries (only used when configured in config.js) -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
     <!-- App -->
-    <script src="../assets/js/config.js?v=20261206-series"></script>
-    <script src="../assets/js/i18n.js?v=20261207-pro-v1"></script>
-    <script src="../assets/js/data.js?v=20261207-pro-v1"></script>
-    <script src="../assets/js/notify.js?v=20261201-1"></script>
-    <script src="../assets/js/app.js?v=20261207-booking-result-fix"></script>
+    <script defer src="../assets/js/config.js?v=20261206-series"></script>
+    <script defer src="../assets/js/i18n.js?v=20261207-pro-v1"></script>
+    <script defer src="../assets/js/data.js?v=20261207-pro-v1"></script>
+    <script defer src="../assets/js/notify.js?v=20261201-1"></script>
+    <script defer src="../assets/js/app.js?v=20261207-booking-result-fix"></script>
 
     
-<script src="startup.js?v=2"></script>
-<script src="pro.js?v=2"></script>
-<script src="contacts.js?v=2"></script>
+<script defer src="startup.js?v=2"></script>
+<script defer src="pro.js?v=2"></script>
+<script defer src="contacts.js?v=2"></script>
 </body></html>
