@@ -419,7 +419,7 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
                         <label class="min-w-0"><span class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="manual.phone"></span><input id="manual-phone" type="tel" inputmode="tel" dir="ltr" maxlength="25" autocomplete="off" required class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40" placeholder="050 123 4567"></label>
                     </div>
                     <label class="block"><span class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="manual.service"></span>
-                        <select id="manual-service" required onchange="refreshManualTimes()" class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40"><option value="" data-i18n="manual.choose"></option></select>
+                        <div id="manual-service-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3"></div><select id="manual-service" onchange="manualChooseCustom()" class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40"><option value="" data-i18n="manual.choose"></option></select>
                     </label>
                     <p id="manual-summary" class="hidden rounded-xl bg-cream px-3 py-2 text-sm font-medium text-roseDark" role="status"></p>
                     <label id="manual-regions-wrap" class="hidden block"><span class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="manual.regions"></span><select id="manual-regions" onchange="refreshManualTimes()" disabled class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
@@ -655,7 +655,7 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
     <script src="../assets/js/i18n.js?v=20261207-pro-v1"></script>
     <script src="../assets/js/data.js?v=20261207-pro-v1"></script>
     <script src="../assets/js/notify.js?v=20261201-1"></script>
-    <script src="../assets/js/app.js?v=20261207-booking-result-fix"></script>
+    <script src="../assets/js/app.js?v=20261207-multi-service-v1"></script>
 
     
 

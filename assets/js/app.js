@@ -19,8 +19,7 @@ let availabilityRequest = 0;
 let availabilityLoading = false;
 let initialCalendarReady = false;
 let settingsReady = false;
-let selectedServiceId = CFG.services[0].id;
-let selectedWaxIds = [];
+let selectedServiceIds = [CFG.services[0].id];
 let electrolysisRegions=1;
 function setElectrolysisRegions(n){electrolysisRegions=Number(n);selectedTime=null;renderBookingSection();}
 async function setNeedlePaid(el){try{const {error}=await DB.sb.rpc('admin_set_needle_paid',{p_phone:el.dataset.phone,p_paid:el.checked});if(error)throw error;await renderAdminDashboard();}catch(e){el.checked=!el.checked;showToast(t('toast.error'),'error');}}
@@ -43,7 +42,16 @@ async function setCustomerMarketing(el){
     }
 }
 const waxIds = ['wax-legs','wax-arms','wax-bikini','wax-back','wax-chest'];
-function selectedBookingService(){ const base=serviceById(selectedServiceId); if(base.id==='electrolysis')return {...base,price:base.price*electrolysisRegions,duration:base.duration*electrolysisRegions,name:Object.fromEntries(['tr','he','en'].map(l=>[l,base.name[l]+' × '+electrolysisRegions]))}; if(!selectedWaxIds.length)return base; const items=selectedWaxIds.map(serviceById); return {...base, name:Object.fromEntries(['tr','he','en'].map(l=>[l,items.map(x=>x.name[l]).join(' + ')])),price:items.reduce((n,x)=>n+x.price,0),duration:items.length===5?60:items.reduce((n,x)=>n+x.duration,0)}; }
+function combineServices(items,regions=1){
+    if(!items.length)return null;
+    const sorted=[...items].sort((a,b)=>a.id.localeCompare(b.id));
+    const factor=x=>x.id==='electrolysis'?regions:1;
+    const allWax=waxIds.every(id=>items.some(x=>x.id===id));
+    const duration=items.reduce((n,x)=>n+Number(x.duration)*factor(x),0)-(allWax?items.filter(x=>waxIds.includes(x.id)).reduce((n,x)=>n+Number(x.duration),0)-60:0);
+    return {...items[0],name:Object.fromEntries(['tr','he','en'].map(l=>[l,sorted.map(x=>x.name[l]+(x.id==='electrolysis'?' × '+regions:'')).join(' + ')])),price:items.reduce((n,x)=>n+Number(x.price)*factor(x),0),duration,sessions:items.some(x=>x.sessions),hasElectrolysis:items.some(x=>x.id==='electrolysis')};
+}
+function selectedBookingService(){return combineServices(selectedServiceIds.map(serviceById),electrolysisRegions);}
+
 let selectedDate = toISODate(new Date());
 let selectedTime = null;
 let showAllBookingTimes = false;
@@ -338,7 +346,7 @@ function renderBookingSection() {
 
     // Services
     document.getElementById('service-selection-grid').innerHTML = CFG.services.map(srv => {
-        const isSelected = waxIds.includes(srv.id) ? selectedWaxIds.includes(srv.id) : srv.id === selectedServiceId;
+        const isSelected = selectedServiceIds.includes(srv.id);
         return `
             <div onclick="selectService(this.dataset.serviceId)" data-service-id="${esc(srv.id)}" class="cursor-pointer p-4 rounded-2xl border transition flex items-center justify-between ${isSelected ? 'bg-roseGold/10 border-roseGold shadow-xs' : 'bg-cream/60 border-roseGold/15 hover:border-roseGold/50'}">
                 <div class="flex items-center gap-3">
@@ -346,7 +354,7 @@ function renderBookingSection() {
                         <i class="fa-solid ${esc(srv.icon)}"></i>
                     </div>
                     <div>
-                        <div class="font-bold text-xs sm:text-sm text-charcoal">${waxIds.includes(srv.id) ? (isSelected ? '☑ ' : '☐ ') : ''}${esc(L(srv.name))}</div>
+                        <div class="font-bold text-xs sm:text-sm text-charcoal">${isSelected ? '☑ ' : '☐ '}${esc(L(srv.name))}</div>
                         <div class="text-[11px] text-muted">${esc(t('service.minutes', { n: srv.duration }))}</div>${srv.sessions ? `<div class="text-[11px] text-muted mt-1">${esc(t('service.series',{n:srv.sessions}))}</div>` : ''}
                     </div>
                 </div>
@@ -355,7 +363,7 @@ function renderBookingSection() {
     }).join('');
 
     const regionBox=document.getElementById('electrolysis-options');
-    regionBox.hidden=selectedServiceId!=='electrolysis';
+    regionBox.hidden=!selectedServiceIds.includes('electrolysis');
     regionBox.innerHTML=regionBox.hidden?'':`<label class="text-sm font-semibold">${esc(t('needle.regions'))} <select class="p-2 rounded-xl border" onchange="setElectrolysisRegions(this.value)">${Array.from({length:10},(_,i)=>`<option value="${i+1}" ${electrolysisRegions===i+1?'selected':''}>${i+1}</option>`).join('')}</select></label><p class="text-xs text-muted mt-2">${esc(t('needle.fee'))}</p>`;
     // Next 30 days (including today)
     let dateHtml = '';
@@ -413,7 +421,8 @@ function renderTimeSlots() {
     let previousAvailable = false, hiddenCount = 0;
     for (let m = hours.start; m < hours.end; m += step) {
         const timeStr = hhmm(m);
-        const duration = selectedBookingService()?.duration || 60;
+        const duration = selectedBookingService()?.duration || 0;
+        if(!duration)continue;
         const isBooked = m + duration > hours.end || bookedSlots.some(t => { const [h,min] = t.split(':').map(Number); const b = h*60+min; return b >= m && b < m+duration+5; });
         const isPast = isToday && m <= nowMins;
         const isSelected = selectedTime === timeStr;
@@ -445,11 +454,9 @@ function renderTimeSlots() {
 function toggleBookingTimes() { showAllBookingTimes = !showAllBookingTimes; renderTimeSlots(); }
 function selectService(id) {
     showAllBookingTimes = false;
-    if(waxIds.includes(id)){
-      if(selectedWaxIds.includes(id)){ if(selectedWaxIds.length>1)selectedWaxIds=selectedWaxIds.filter(x=>x!==id); }
-      else selectedWaxIds.push(id);
-      selectedServiceId=selectedWaxIds[0];
-    }else{selectedWaxIds=[];selectedServiceId=id;}
+    if(!CFG.services.some(x=>x.id===id))return;
+    if(selectedServiceIds.includes(id))selectedServiceIds=selectedServiceIds.filter(x=>x!==id);
+    else selectedServiceIds.push(id);
     selectedTime=null;renderBookingSection();
 }
 async function selectDate(dateStr) {
@@ -466,7 +473,7 @@ function selectTime(timeStr) { if (availabilityDate !== selectedDate || availabi
 function updateBookingSummary() {
     const srv = selectedBookingService();
     document.getElementById('summary-service').textContent = srv ? L(srv.name) : '-';
-    document.getElementById('summary-price').textContent = srv ? money(srv.price) + (srv.sessions?' / '+t('service.perSession'):'') + (srv.id==='electrolysis'?' + '+t('needle.extra'):'') + ' · ' + t('service.minutes',{n:srv.duration}) : '-';
+    document.getElementById('summary-price').textContent = srv ? money(srv.price) + (srv.sessions?' / '+t('service.perSession'):'') + (srv.hasElectrolysis?' + '+t('needle.extra'):'') + ' · ' + t('service.minutes',{n:srv.duration}) : '-';
     const formattedDate = fmtDate(selectedDate, { day: 'numeric', month: 'long', year: 'numeric' });
     document.getElementById('summary-datetime').textContent = selectedTime
         ? t('summary.dateTime', { date: formattedDate, time: selectedTime })
@@ -478,6 +485,7 @@ async function handleBookingSubmit(e) {
     if (availabilityDate !== selectedDate || availabilityLoading || !selectedTime) { showToast(t('toast.pickTime'), 'error'); return; }
 
     const srv = selectedBookingService();
+    if(!srv){showToast(t('toast.pickTime'),'error');return;}
     const btn = document.getElementById('booking-submit');
     btn.disabled = true;
 
@@ -489,8 +497,8 @@ async function handleBookingSubmit(e) {
         consentMarketing: document.getElementById('cust-marketing').checked,
         whatsappConsent: document.getElementById('cust-wa-optout')?.checked === false,
         serviceId: srv.id,
-        electrolysisRegions: srv.id==='electrolysis'?electrolysisRegions:1,
-        serviceIds: selectedWaxIds.length ? [...selectedWaxIds] : [srv.id],
+        electrolysisRegions: srv.hasElectrolysis?electrolysisRegions:1,
+        serviceIds: [...selectedServiceIds],
         serviceName: L(srv.name),
         price: srv.price,
         date: selectedDate,
@@ -680,11 +688,21 @@ function manualSetStatus(message,error=false){
     el.textContent=message;el.className='text-sm font-medium '+(error?'text-rose-700':'text-emerald-800');
 }
 function manualSelection(){
-    const id=manualEl('service')?.value||'';
-    const custom=id==='__manual__',srv=manualCatalog?.find(x=>x.id===id);
-    const regions=id==='electrolysis'?Number(manualEl('regions')?.value||1):1;
-    const duration=custom?Number(manualEl('duration')?.value):srv?Number(srv.duration)*regions:0;
-    return {id,custom,srv,regions,duration};
+    const ids=[...document.querySelectorAll('#manual-service-list input:checked')].map(x=>x.value);
+    const custom=manualEl('service')?.value==='__manual__';
+    const id=custom?'__manual__':ids[0]||'';
+    const regions=ids.includes('electrolysis')?Number(manualEl('regions')?.value||1):1;
+    const srv=custom?null:combineServices(ids.map(id=>manualCatalog?.find(x=>x.id===id)).filter(Boolean),regions);
+    const duration=custom?Number(manualEl('duration')?.value):srv?.duration||0;
+    return {id,ids,custom,srv,regions,duration};
+}
+function manualToggleService(el){
+    if(el.checked)manualEl('service').value='';
+    refreshManualTimes();
+}
+function manualChooseCustom(){
+    if(manualEl('service').value==='__manual__')document.querySelectorAll('#manual-service-list input').forEach(x=>x.checked=false);
+    refreshManualTimes();
 }
 function manualSetBusy(){
     const b=manualEl('submit'),time=manualEl('time');
@@ -699,19 +717,24 @@ function manualRenderSelection(){
     for(const key of ['custom-name','price','duration']){
         const el=manualEl(key);el.disabled=!custom;el.required=custom;
     }
-    manualEl('regions-wrap').classList.toggle('hidden',id!=='electrolysis');
-    manualEl('regions').disabled=id!=='electrolysis';
+    manualEl('regions-wrap').classList.toggle('hidden',!srv?.hasElectrolysis);
+    manualEl('regions').disabled=!srv?.hasElectrolysis;
     const summary=manualEl('summary');
-    summary.textContent=srv?money(Number(srv.price)*regions)+' · '+duration+' '+t('manual.duration')+(id==='electrolysis'?' · '+t('manual.needle'):''):'';
+    summary.textContent=srv?money(srv.price)+' · '+duration+' '+t('manual.duration')+(srv.hasElectrolysis?' · '+t('manual.needle'):''):'';
     summary.classList.toggle('hidden',!srv);
 }
 function manualRenderCatalog(){
     if(!manualEl('form'))return;
-    const select=manualEl('service'),old=select.value;
-    select.replaceChildren(manualOption('',t('manual.choose')));
-    for(const srv of manualCatalog||[])select.append(manualOption(srv.id,L(srv.name)));
-    select.append(manualOption('__manual__',t('manual.custom')));
-    select.value=[...select.options].some(x=>x.value===old)?old:'';
+    const select=manualEl('service'),old=select.value,list=manualEl('service-list');
+    const checked=new Set([...list.querySelectorAll('input:checked')].map(x=>x.value));
+    select.replaceChildren(manualOption('',t('manual.choose')),manualOption('__manual__',t('manual.custom')));
+    select.value=old==='__manual__'?old:'';
+    list.replaceChildren();
+    for(const srv of manualCatalog||[]){
+        const label=document.createElement('label');label.className='flex items-center gap-2 rounded-xl border border-roseGold/25 p-3 cursor-pointer';
+        const box=document.createElement('input');box.type='checkbox';box.value=srv.id;box.checked=checked.has(srv.id);box.addEventListener('change',()=>manualToggleService(box));
+        const name=document.createElement('span');name.textContent=L(srv.name);label.append(box,name);list.append(label);
+    }
     manualRenderSelection();manualSetBusy();
 }
 async function ensureManualCatalog(){
@@ -742,6 +765,7 @@ function manualReset(){
     const form=manualEl('form');if(!form)return;
     form.reset();
     manualEl('service').replaceChildren(manualOption('',t('manual.choose')));
+    manualEl('service-list')?.replaceChildren();
     manualEl('service').disabled=false;
     manualEl('time').replaceChildren(manualOption('',t('manual.chooseFirst')));
     manualEl('time').disabled=true;
@@ -782,9 +806,10 @@ async function submitManualAppointment(e){
     e.preventDefault();
     const form=manualEl('form');
     if(manualSaving||currentView!=='admin'||!DB.sb||!form.reportValidity())return;
-    const epoch=adminEpoch,{id,custom,regions}=manualSelection();
+    const epoch=adminEpoch,{id,ids,custom,regions}=manualSelection();
     const p={customer_name:manualEl('name').value.trim(),phone:manualEl('phone').value.trim(),service_id:id,
         date:manualEl('date').value,time:manualEl('time').value,whatsapp_consent:true,electrolysis_regions:regions};
+    if(!custom)p.service_ids=ids;
     if(custom){p.custom_service_name=manualEl('custom-name').value.trim();p.custom_price=manualEl('price').value;p.custom_duration=manualEl('duration').value;}
     if(!p.time||!id)return;
     manualSaving=true;manualSetBusy();manualSetStatus('');
