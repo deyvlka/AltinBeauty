@@ -210,12 +210,15 @@ async function switchMainTab(tab) {
 }
 
 async function refreshSystemHealth() {
+ const epoch=adminEpoch;
+ const isCurrent=()=>epoch===adminEpoch&&currentView==='admin';
+ if(!isCurrent())return;
  const out=document.getElementById('system-health-data'); if(!out)return;
  out.replaceChildren();
  try {
  if(!DB.sb || !(await DB.isAdmin()))throw Error();
  const {data,error}=await DB.sb.rpc('admin_system_summary'); if(error||!data)throw Error();
- if(!(await DB.isAdmin()))return;
+ if(!(await DB.isAdmin())||!isCurrent())return;
  const fields=['accepted','failed','delivered','read','delivery_failed','email','checked_at'];
  const add=(label,value)=>{const row=document.createElement('div');row.className='rounded-xl bg-cream p-4';const a=document.createElement('div');a.className='text-xs text-muted';a.textContent=label;const b=document.createElement('div');b.className='font-semibold text-charcoal mt-1';b.textContent=String(value);row.append(a,b);out.append(row);};
  add(t('health.title'),t(data.healthy?'health.ok':'health.bad'));
@@ -226,11 +229,11 @@ async function refreshSystemHealth() {
  const heading=document.createElement('h3');heading.className='font-semibold mb-3';heading.textContent=t('health.history');history.append(heading);
  try {
  const {data:events,error:historyError}=await DB.sb.rpc('admin_recent_technical_errors');if(historyError||!Array.isArray(events))throw Error();
- if(!(await DB.isAdmin()))return;
+ if(!(await DB.isAdmin())||!isCurrent())return;
  if(!events.length){const p=document.createElement('p');p.className='text-sm text-muted';p.textContent=t('health.empty');history.append(p);}
  for(const event of events){const row=document.createElement('div');row.className='border-t border-sand py-3 text-sm';const reason=document.createElement('div');reason.className='font-semibold text-red-700';reason.textContent=t('health.'+(event.reason==='delivery_failed'?'delivery_failed_reason':event.reason));const detail=document.createElement('div');detail.className='text-muted';detail.textContent=[t('health.'+(event.kind==='email'?'email_kind':event.kind)),new Date(event.event_at).toLocaleString(document.documentElement.lang==='tr'?'tr-TR':document.documentElement.lang==='he'?'he-IL':'en-GB',{timeZone:'Asia/Jerusalem',hour12:false}),event.error_code==null?'':t('health.code')+': '+event.error_code].filter(Boolean).join(' · ');row.append(reason,detail);history.append(row);}
- }catch{const p=document.createElement('p');p.textContent=t('health.history_error');history.append(p);}
- }catch{out.textContent=t('health.error');}
+ }catch{if(!isCurrent())return;const p=document.createElement('p');p.textContent=t('health.history_error');history.append(p);}
+ }catch{if(isCurrent())out.textContent=t('health.error');}
 }
 function switchAdminSubTab(subtab) {
     if(subtab==='health') refreshSystemHealth();
@@ -794,6 +797,9 @@ async function saveScheduleSettings() {
 
 let campaignDraftPreview=null;
 async function refreshCampaignCount() {
+    const epoch=adminEpoch;
+    const isCurrent=()=>epoch===adminEpoch&&currentView==='admin';
+    if(!isCurrent())return;
     const label=document.getElementById('campaign-send-label');
     const cost=document.getElementById('campaign-cost');
     label.textContent=t('campaign.preview')+' (…)';
@@ -801,15 +807,17 @@ async function refreshCampaignCount() {
     try {
         if(DB.mode!=='supabase'||!(await DB.isAdmin()))throw Error();
         const {data,error}=await DB.sb.rpc('admin_campaign_cost_preview');
+        if(!isCurrent())return;
         if(error||!Number.isInteger(data?.eligible))throw Error();
         label.textContent=t('campaign.preview')+' ('+data.eligible+')';
         cost.textContent=data.other>0?t('campaign.foreign'):t('campaign.cost')+': '+new Intl.NumberFormat(document.documentElement.lang||'en',{style:'currency',currency:'USD'}).format(data.estimated_usd);
         return data;
-    } catch { label.textContent=t('campaign.preview')+' (—)';cost.textContent=t('campaign.costUnavailable'); }
+    } catch { if(!isCurrent())return;label.textContent=t('campaign.preview')+' (—)';cost.textContent=t('campaign.costUnavailable'); }
 }
 
 async function sendBulkCampaign() {
-    if (!(await DB.isAdmin())) return;
+    const epoch=adminEpoch;
+    if(currentView!=='admin'||!(await DB.isAdmin())||epoch!==adminEpoch||currentView!=='admin')return;
     if(document.querySelector('input[name="campaign-channel"]:checked').value !== 'whatsapp'){showToast(t('campaign.email'),'error');return;}
     const service=document.getElementById('campaign-title').value.trim();
     const offer=document.getElementById('campaign-message').value.trim();
@@ -819,6 +827,7 @@ async function sendBulkCampaign() {
     preview.textContent=['מבצע מיוחד - Altin Beauty','שלום דנה, 🌸','יש לנו מבצע מיוחד עבורך ב-Altin Beauty!','✨ הטיפול: '+service,'🎁 ההטבה: '+offer,'📅 בתוקף עד: '+date.split('-').reverse().join('/'),'לקביעת תור ופרטים נוספים, נשמח לשמוע ממך.','מחכים לראותך, Altin Beauty 🤍','להסרה מרשימת התפוצה, יש להשיב "הסרה".','פרסומת | Altin Beauty','לקביעת תור','הסרה מרשימת התפוצה'].join('\n\n');
     preview.classList.remove('hidden');
     const count=await refreshCampaignCount();
+    if(epoch!==adminEpoch||currentView!=='admin')return;
     campaignDraftPreview=count?.eligible>0?{id:crypto.randomUUID(),service,offer,date,count:count.eligible}:null;
     document.getElementById('campaign-save').disabled=!campaignDraftPreview;
 }
