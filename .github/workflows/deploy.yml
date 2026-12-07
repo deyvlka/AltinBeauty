@@ -47,7 +47,12 @@ jobs:
             if [ -f "$f" ]; then cp "$f" _site/; fi
           done
       - name: Prepare and verify existing AB logo for square link preview
-        run: bash scripts/prepare-share-preview.sh _site/assets/images/ab-share.png _site/assets/images/ab-share-square-v2.png
+        run: |
+          if ! command -v magick >/dev/null 2>&1 && ! command -v convert >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends imagemagick
+          fi
+          bash scripts/prepare-share-preview.sh _site/assets/images/ab-share.png _site/assets/images/ab-share-square-v2.png
       - name: Prepare and verify AI studio model and runtime
         run: bash pro/build-studio-assets.sh _site/pro/studio-assets/v2
       - uses: actions/configure-pages@v5
