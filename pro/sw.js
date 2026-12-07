@@ -1,0 +1,4 @@
+// Network-only admin PWA: never cache customer records, authenticated pages or APIs.
+self.addEventListener('install',()=>self.skipWaiting());
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{if(e.request.mode!=='navigate'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(fetch(e.request,{cache:'no-store'}).catch(()=>new Response('<!doctype html><html><meta name="viewport" content="width=device-width,initial-scale=1"><title>Altin Beauty Pro</title><body style="font-family:system-ui;padding:32px;background:#faf8f4;color:#302722"><h1>Altin Beauty Pro</h1><p>İnternet bağlantısı gerekli. Internet connection required. נדרש חיבור לאינטרנט.</p><a href="./">Tekrar dene / Retry</a></body></html>',{status:503,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}})));});

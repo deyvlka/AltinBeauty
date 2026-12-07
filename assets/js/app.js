@@ -4,6 +4,9 @@
    Functions referenced from onclick="" in index.html are global on purpose.
    ===================================================================== */
 const CFG = window.SITE_CONFIG;
+const PRO_MODE=document.documentElement.dataset.app==='pro';
+const PUBLIC_MODE=document.documentElement.dataset.app==='customer';
+let proReady=false;
 const LOCALES = { he: 'he-IL', en: 'en-GB', tr: 'tr-TR' };
 const { toISODate } = window.DBUtils;
 
@@ -73,10 +76,10 @@ function detectLang() {
     const fromUrl = new URLSearchParams(location.search).get('lang');
     if (fromUrl && CFG.languages.includes(fromUrl)) return fromUrl;
     try {
-        const saved = localStorage.getItem('aura_lang');
+        const saved = localStorage.getItem(PRO_MODE?'altin_pro_lang':'aura_lang');
         if (saved && CFG.languages.includes(saved)) return saved;
     } catch (e) {}
-    return CFG.defaultLang;
+    return PRO_MODE?'tr':CFG.defaultLang;
 }
 
 function tl(lng, key, vars = {}) {
@@ -137,7 +140,7 @@ function showToast(message, type = 'success') {
 function setLang(l) {
     if (!CFG.languages.includes(l)) return;
     lang = l;
-    try { localStorage.setItem('aura_lang', l); } catch (e) {}
+    try { localStorage.setItem(PRO_MODE?'altin_pro_lang':'aura_lang', l); } catch (e) {}
     applyStaticTranslations();
     renderAll();
 }
@@ -153,9 +156,9 @@ function applyStaticTranslations() {
     document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
     document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
 
-    document.title = t('meta.title', { brand: brand() });
+    document.title = PRO_MODE?'Altin Beauty Pro':t('meta.title', { brand: brand() });
     const md = document.querySelector('meta[name="description"]');
-    if (md) md.content = t('meta.description');
+    if (md&&!PRO_MODE) md.content = t('meta.description');
 
     document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
 
@@ -176,21 +179,22 @@ function applyStaticTranslations() {
     document.querySelectorAll('[data-biz="whatsapp"]').forEach(a => { a.href = `https://wa.me/${Notify.toE164(B.whatsapp)}`; });
     document.querySelectorAll('[data-biz="email"]').forEach(a => { a.href = `mailto:${B.email}`; });
     if (B.instagram) {
-        document.getElementById('instagram-row').classList.remove('hidden');
+        document.getElementById('instagram-row')?.classList.remove('hidden');
         document.querySelectorAll('[data-biz="instagram"]').forEach(a => { a.href = B.instagram; });
     }
-    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    const footerYear=document.getElementById('footer-year');if(footerYear)footerYear.textContent=new Date().getFullYear();
 
     // Admin strings with variables
-    document.getElementById('admin-welcome').textContent = t('admin.welcome', { name: B.specialist.firstName || B.specialist.name });
-    document.getElementById('auto-reminder-label').textContent = t('apt.autoReminder', { time: CFG.reminderTime });
-    document.getElementById('campaign-message-label').textContent = t('campaign.offer');
-    document.getElementById('new-prod-price-label').textContent = t('prod.price', { cur: CFG.currency });
+    if(document.getElementById('admin-welcome'))document.getElementById('admin-welcome').textContent = t('admin.welcome', { name: B.specialist.firstName || B.specialist.name });
+    if(document.getElementById('auto-reminder-label'))document.getElementById('auto-reminder-label').textContent = t('apt.autoReminder', { time: CFG.reminderTime });
+    if(document.getElementById('campaign-message-label'))document.getElementById('campaign-message-label').textContent = t('campaign.offer');
+    if(document.getElementById('new-prod-price-label'))document.getElementById('new-prod-price-label').textContent = t('prod.price', { cur: CFG.currency });
     
     
 }
 
 function renderAll() {
+    if(PRO_MODE){if(currentView==='admin')void renderAdminDashboard();return;}
     renderBookingSection();
     renderProducts();
     updateCartUI();
@@ -199,6 +203,15 @@ function renderAll() {
 
 /* --------------------------- VIEW SWITCH ----------------------------- */
 async function switchMainTab(tab) {
+    if(PUBLIC_MODE)return;
+    if(PRO_MODE){
+        if(tab!=='admin'||!proReady||DB.mode!=='supabase'||!(await DB.isAdmin())){proLock();return;}
+        const epoch=adminEpoch;
+        try{settings=await DB.getSettings();settingsReady=true;}catch{proLock();showToast(t('pro.connectionError'),'error');return;}
+        if(epoch!==adminEpoch||!(await DB.isAdmin())){proLock();return;}
+        currentView='admin';closeLoginModal();const panel=document.getElementById('admin-view');panel.hidden=false;panel.classList.remove('hidden');
+        await renderAdminDashboard();return;
+    }
     if (tab === 'admin' && !(await DB.isAdmin())) { openLoginModal(); return; }
     if (tab === 'customer' && currentView === 'admin') clearAdminData();
     currentView = tab;
@@ -266,6 +279,12 @@ function switchAdminSubTab(subtab) {
 }
 
 /* ------------------------------ LOGIN -------------------------------- */
+function proLock(){
+    if(!PRO_MODE)return;
+    if(currentView==='admin')clearAdminData();
+    currentView='customer';const panel=document.getElementById('admin-view');panel.hidden=true;panel.classList.add('hidden');
+    document.getElementById('login-modal').classList.remove('hidden');document.getElementById('login-password').value='';
+}
 function openLoginModal() {
     document.getElementById('login-error').classList.add('hidden');
     document.getElementById('login-modal').classList.remove('hidden');
@@ -274,17 +293,20 @@ function openLoginModal() {
 function closeLoginModal() { document.getElementById('login-modal').classList.add('hidden'); }
 async function handleAdminLogin(e) {
     e.preventDefault();
+    if(PUBLIC_MODE||(PRO_MODE&&(!proReady||DB.mode!=='supabase')))return;
+    const submit=PRO_MODE?document.getElementById('pro-login-submit'):null;
+    if(submit?.disabled)return;if(submit)submit.disabled=true;
     try {
         await DB.login(document.getElementById('login-email').value.trim(), document.getElementById('login-password').value);
-        closeLoginModal();
         document.getElementById('login-password').value = '';
-        switchMainTab('admin');
+        if(!PRO_MODE)closeLoginModal();
+        await switchMainTab('admin');
     } catch (err) {
         document.getElementById('login-error').classList.remove('hidden');
-    }
+    }finally{if(submit)submit.disabled=false;}
 }
 async function adminLogout() {
-    void switchMainTab('customer');
+    if(PRO_MODE)proLock();else void switchMainTab('customer');
     try { await DB.logout(); }
     catch { showToast(t('toast.error'), 'error'); }
 }
@@ -794,6 +816,7 @@ async function submitManualAppointment(e){
 /* ------------------------------ ADMIN -------------------------------- */
 async function renderAdminDashboard() {
     if (currentView !== 'admin') return;
+    if(PRO_MODE&&(DB.mode!=='supabase'||!(await DB.isAdmin()))){proLock();return;}
     const generation=++adminRenderGeneration;
     void ensureManualCatalog();
     const isDemo = DB.mode === 'local';
@@ -807,7 +830,7 @@ async function renderAdminDashboard() {
         adminData = { appointments, customers, orders };
     } catch (e) {
         if (generation !== adminRenderGeneration || currentView !== 'admin') return;
-        clearAdminData();
+        if(PRO_MODE)proLock();else clearAdminData();
         console.error(e); showToast(t('toast.error'), 'error'); return;
     }
     const { appointments, customers, orders } = adminData;
@@ -1165,6 +1188,18 @@ function closeWhatsAppModal() { document.getElementById('whatsapp-preview-modal'
 window.addEventListener('DOMContentLoaded', async () => {
     products = [];
     applyStaticTranslations();
+    if(PRO_MODE){
+        try{
+            if(DB.mode!=='supabase')throw Error('REMOTE_REQUIRED');
+            await DB.init();if(!DB.sb)throw Error('REMOTE_REQUIRED');
+            proReady=true;document.getElementById('pro-login-submit').disabled=false;document.getElementById('pro-connection').textContent='';document.getElementById('pro-connection').removeAttribute('data-i18n');
+            DB.sb.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT')proLock();});
+            await switchMainTab('admin');
+            document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentView==='admin')void renderAdminDashboard();});
+            window.addEventListener('pageshow',e=>{if(e.persisted&&currentView==='admin')void renderAdminDashboard();});
+        }catch{proReady=false;proLock();document.getElementById('pro-login-submit').disabled=true;const e=document.getElementById('pro-connection');e.dataset.i18n='pro.connectionError';e.textContent=t('pro.connectionError');}
+        return;
+    }
     renderAll();
     // Do not offer booking times until the shared calendar has loaded.
     document.getElementById('time-slots-grid').innerHTML = '';
@@ -1191,7 +1226,7 @@ window.addEventListener('DOMContentLoaded', async () => {
         initialCalendarReady = true;
         renderAll();
         document.getElementById('booking-submit').disabled = false;
-        if (location.hash === '#admin') switchMainTab('admin');
+        if (!PUBLIC_MODE&&location.hash === '#admin') switchMainTab('admin');
         await productsTask;
     } catch (e) { console.error(e); }
 });

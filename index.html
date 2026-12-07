@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" data-app="customer">
 <head>
     <link rel="preconnect" href="https://bxvdsmzgqshfpwzysfxr.supabase.co" crossorigin>
     <script>
@@ -316,14 +316,7 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
                     <span id="cart-badge" class="absolute -top-1 -end-1 w-5 h-5 rounded-full bg-roseGold text-white text-[11px] font-bold flex items-center justify-center">0</span>
                 </button>
 
-                <!-- View switch -->
-                <div class="bg-sand p-1 rounded-full border border-roseGold/20 hidden sm:flex items-center text-xs sm:text-sm font-semibold">
-                    <button id="btn-view-customer" onclick="switchMainTab('customer')" class="px-3 sm:px-4 py-1.5 rounded-full bg-charcoal text-white shadow-sm transition" data-i18n="view.customer"></button>
-                    <button id="btn-view-admin" onclick="switchMainTab('admin')" class="px-3 sm:px-4 py-1.5 rounded-full text-muted hover:text-charcoal transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-lock text-xs text-roseGold"></i>
-                        <span data-i18n="view.admin"></span>
-                    </button>
-                </div>
+                
             </div>
         </div>
         <div class="ab-scroll-progress" aria-hidden="true"></div>
@@ -566,11 +559,7 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
                         <li id="instagram-row" class="hidden"><i class="fa-brands fa-instagram text-roseGold me-2"></i><a data-biz="instagram" target="_blank" rel="noopener" class="hover:text-white" dir="ltr">@z.altinbeauty</a></li>
                     </ul>
                 </div>
-                <div>
-                    <h4 class="text-white font-bold mb-3" data-i18n="footer.adminTitle"></h4>
-                    <p class="text-cream/60 text-xs mb-3" data-i18n="footer.adminText"></p>
-                    <button onclick="switchMainTab('admin')" class="px-4 py-2 rounded-full bg-roseGold text-white text-xs font-semibold hover:bg-roseDark transition" data-i18n="footer.adminBtn"></button>
-                </div>
+                
             </div>
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-6 border-t border-white/10 text-xs text-cream/50">
                 
@@ -582,286 +571,7 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
     <!-- ===================================================================== -->
     <!-- 2. SPECIALIST / ADMIN PANEL                                           -->
     <!-- ===================================================================== -->
-    <section id="admin-view" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 fade-in">
-
-        <div id="demo-banner" class="hidden mb-4 bg-amber-50 border border-amber-200 text-amber-800 rounded-2xl px-4 py-3 text-xs">
-            <i class="fa-solid fa-triangle-exclamation me-1.5"></i><span data-i18n="admin.demoBanner"></span>
-        </div>
-
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 bg-white p-6 rounded-3xl border border-roseGold/20 shadow-sm">
-            <div>
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-roseGold/15 text-roseDark text-xs font-bold mb-2">
-                    <i class="fa-solid fa-shield-halved"></i>
-                    <span data-i18n="admin.badge"></span>
-                </div>
-                <h1 class="font-serif text-3xl font-bold text-charcoal" id="admin-welcome"></h1>
-                <p class="text-sm text-muted" data-i18n="admin.subtitle"></p>
-            </div>
-            <div class="flex flex-wrap gap-2">
-                <button id="btn-reset-demo" onclick="resetDemoData()" class="hidden px-4 py-2 rounded-xl bg-sand text-muted hover:text-charcoal text-xs font-semibold transition">
-                    <i class="fa-solid fa-rotate-right me-1"></i> <span data-i18n="admin.reset"></span>
-                </button>
-                <button id="btn-logout" onclick="adminLogout()" class="hidden px-4 py-2 rounded-xl bg-sand text-muted hover:text-charcoal text-xs font-semibold transition">
-                    <i class="fa-solid fa-right-from-bracket me-1"></i> <span data-i18n="admin.logout"></span>
-                </button>
-                <button onclick="switchMainTab('customer')" class="px-4 py-2 rounded-xl bg-charcoal text-white text-xs font-semibold hover:bg-roseDark transition">
-                    <i class="fa-solid fa-eye me-1"></i> <span data-i18n="admin.backToSite"></span>
-                </button>
-            </div>
-        </div>
-
-        <!-- Stats -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-            <div class="bg-white p-5 rounded-2xl border border-roseGold/20 shadow-sm">
-                <span class="text-xs text-muted font-medium" data-i18n="stat.appointments"></span>
-                <div class="text-2xl font-bold text-charcoal mt-1" id="stat-appointments">0</div>
-                <span class="text-[11px] text-emerald-600 font-semibold"><i class="fa-brands fa-whatsapp"></i> <span data-i18n="stat.appointmentsSub"></span></span>
-            </div>
-            <div class="bg-white p-5 rounded-2xl border border-roseGold/20 shadow-sm">
-                <span class="text-xs text-muted font-medium" data-i18n="stat.customers"></span>
-                <div class="text-2xl font-bold text-charcoal mt-1" id="stat-customers">0</div>
-                <span class="text-[11px] text-roseDark font-semibold" id="stat-customers-sub"></span>
-            </div>
-            <div class="bg-white p-5 rounded-2xl border border-roseGold/20 shadow-sm">
-                <span class="text-xs text-muted font-medium" data-i18n="stat.orders"></span>
-                <div class="text-2xl font-bold text-charcoal mt-1" id="stat-orders">0</div>
-                <span class="text-[11px] text-muted" data-i18n="stat.ordersSub"></span>
-            </div>
-            <div class="bg-white p-5 rounded-2xl border border-roseGold/20 shadow-sm">
-                <span class="text-xs text-muted font-medium" data-i18n="stat.revenue"></span>
-                <div class="text-2xl font-bold text-roseDark mt-1" id="stat-revenue">0</div>
-                <span class="text-[11px] text-muted" data-i18n="stat.revenueSub"></span>
-            </div>
-        </div>
-
-        <!-- Admin sub tabs -->
-        <div class="flex gap-2 overflow-x-auto pb-2 mb-6 border-b border-roseGold/20">
-            <button onclick="switchAdminSubTab('appointments')" id="subtab-btn-appointments" class="admin-subtab-btn px-5 py-2.5 rounded-t-xl font-semibold text-sm bg-charcoal text-white transition whitespace-nowrap">
-                <i class="fa-regular fa-calendar-check me-1.5"></i><span data-i18n="tab.appointments"></span>
-            </button>
-            <button onclick="switchAdminSubTab('schedule')" id="subtab-btn-schedule" class="admin-subtab-btn px-5 py-2.5 rounded-t-xl font-semibold text-sm bg-white text-muted hover:text-charcoal transition whitespace-nowrap">
-                <i class="fa-regular fa-clock me-1.5"></i><span data-i18n="tab.schedule"></span>
-            </button>
-            <button onclick="switchAdminSubTab('crm')" id="subtab-btn-crm" class="admin-subtab-btn px-5 py-2.5 rounded-t-xl font-semibold text-sm bg-white text-muted hover:text-charcoal transition whitespace-nowrap">
-                <i class="fa-solid fa-users me-1.5"></i><span data-i18n="tab.crm"></span>
-            </button>
-            <button onclick="switchAdminSubTab('products')" id="subtab-btn-products" class="admin-subtab-btn px-5 py-2.5 rounded-t-xl font-semibold text-sm bg-white text-muted hover:text-charcoal transition whitespace-nowrap">
-                <i class="fa-solid fa-box-open me-1.5"></i><span data-i18n="tab.products"></span>
-            </button>
-            <button onclick="switchAdminSubTab('health')" id="subtab-btn-health" class="admin-subtab-btn px-5 py-2.5 rounded-t-xl font-semibold text-sm bg-white text-muted hover:text-charcoal transition whitespace-nowrap"><i class="fa-solid fa-heart-pulse me-1"></i><span data-i18n="health.title"></span></button>
-        </div>
-
-        <!-- SUB TAB 1: APPOINTMENTS -->
-        <div id="admin-subtab-health" class="admin-subtab-content hidden space-y-4">
-<div class="bg-white rounded-3xl p-5 border border-roseGold/20">
-<div class="flex items-center justify-between gap-3 mb-4"><h2 class="font-serif text-xl font-bold" data-i18n="health.title"></h2><button onclick="refreshSystemHealth()" class="px-4 py-2 rounded-xl bg-sand text-charcoal text-sm font-semibold" data-i18n="health.refresh"></button></div>
-<div id="system-health-data" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" aria-live="polite"></div></div></div>
-        <div id="admin-subtab-appointments" class="admin-subtab-content space-y-4">
-            <section class="bg-white rounded-3xl p-4 sm:p-6 border border-roseGold/25 shadow-sm" aria-labelledby="manual-heading">
-                <div class="flex items-center gap-3 mb-4">
-                    <span class="shrink-0 w-10 h-10 rounded-xl bg-roseGold/10 text-roseDark flex items-center justify-center"><i class="fa-solid fa-calendar-plus" aria-hidden="true"></i></span>
-                    <div class="min-w-0"><h3 id="manual-heading" class="font-bold text-lg text-charcoal" data-i18n="manual.title"></h3><p class="text-xs text-muted" data-i18n="manual.subtitle"></p></div>
-                </div>
-                <form id="manual-form" onsubmit="submitManualAppointment(event)" class="space-y-4">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <label class="min-w-0"><span class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="manual.name"></span><input id="manual-name" type="text" maxlength="150" autocomplete="off" required class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40"></label>
-                        <label class="min-w-0"><span class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="manual.phone"></span><input id="manual-phone" type="tel" inputmode="tel" dir="ltr" maxlength="25" autocomplete="off" required class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40" placeholder="050 123 4567"></label>
-                    </div>
-                    <label class="block"><span class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="manual.service"></span>
-                        <select id="manual-service" required onchange="refreshManualTimes()" class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40"><option value="" data-i18n="manual.choose"></option></select>
-                    </label>
-                    <p id="manual-summary" class="hidden rounded-xl bg-cream px-3 py-2 text-sm font-medium text-roseDark" role="status"></p>
-                    <label id="manual-regions-wrap" class="hidden block"><span class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="manual.regions"></span><select id="manual-regions" onchange="refreshManualTimes()" disabled class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
-                    <div id="manual-custom-fields" class="hidden rounded-2xl border border-roseGold/20 bg-cream/60 p-3 space-y-3">
-                        <label class="block"><span class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="manual.customName"></span><input id="manual-custom-name" type="text" maxlength="120" disabled class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40"></label>
-                        <p class="text-xs text-muted" data-i18n="manual.languageNote"></p>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <label class="min-w-0"><span class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="manual.price"></span><input id="manual-price" type="number" min="0" max="100000" step="0.01" inputmode="decimal" dir="ltr" disabled class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40"></label>
-                            <label class="min-w-0"><span class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="manual.duration"></span><input id="manual-duration" type="number" min="5" max="480" step="5" value="60" inputmode="numeric" dir="ltr" onchange="refreshManualTimes()" disabled class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40"></label>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <label class="min-w-0"><span class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="manual.date"></span><input id="manual-date" type="date" dir="ltr" required onchange="refreshManualTimes()" class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40"></label>
-                        <div class="min-w-0"><label class="block text-xs font-semibold text-charcoal mb-1.5" for="manual-time" data-i18n="manual.time"></label><div class="flex gap-2"><select id="manual-time" dir="ltr" required disabled onchange="manualSetBusy()" class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40 flex-1"><option value="" data-i18n="manual.chooseFirst"></option></select><button type="button" onclick="refreshManualTimes()" class="shrink-0 rounded-xl border border-roseGold/25 px-3 text-roseDark" data-i18n-title="manual.refresh" data-i18n-aria="manual.refresh"><i class="fa-solid fa-rotate" aria-hidden="true"></i></button></div></div>
-                    </div>
-                    <p class="text-xs text-muted flex items-center gap-2"><i class="fa-brands fa-whatsapp text-emerald-600" aria-hidden="true"></i><span data-i18n="manual.consent"></span></p>
-                    <button id="manual-submit" type="submit" disabled class="w-full sm:w-auto rounded-xl px-6 py-3 bg-charcoal text-white text-sm font-semibold shadow-sm hover:bg-roseDark transition disabled:opacity-50 disabled:cursor-not-allowed" data-i18n="manual.submit"></button>
-                    <p id="manual-status" role="status" aria-live="polite" class="text-sm font-medium"></p>
-                </form>
-            </section>
-            <div class="bg-white rounded-3xl p-6 border border-roseGold/20 shadow-sm">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-                    <div>
-                        <h3 class="font-bold text-lg text-charcoal" data-i18n="apt.title"></h3>
-                        <p class="text-xs text-muted" data-i18n="apt.subtitle"></p>
-                    </div>
-                    <span class="text-xs bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-full font-semibold">
-                        <i class="fa-solid fa-robot me-1"></i> <span id="auto-reminder-label"></span>
-                    </span>
-                </div>
-
-                <div class="overflow-x-auto">
-                    <table class="w-full text-start border-collapse">
-                        <thead>
-                            <tr class="border-b border-sand text-xs uppercase text-muted">
-                                <th class="py-3 px-3 text-start" data-i18n="th.datetime"></th>
-                                <th class="py-3 px-3 text-start" data-i18n="th.client"></th>
-                                <th class="py-3 px-3 text-start" data-i18n="th.service"></th>
-                                <th class="py-3 px-3 text-start" data-i18n="th.note"></th>
-                                <th class="py-3 px-3 text-end" data-i18n="th.actions"></th>
-                            </tr>
-                        </thead>
-                        <tbody id="admin-appointments-tbody" class="divide-y divide-sand text-sm"></tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-
-        <!-- SUB TAB 2: SCHEDULE -->
-        <div id="admin-subtab-schedule" class="admin-subtab-content hidden">
-            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-roseGold/20 shadow-sm max-w-3xl">
-                <h3 class="font-bold text-lg text-charcoal mb-1" data-i18n="sched.title"></h3>
-                <p class="text-xs text-muted mb-6" data-i18n="sched.subtitle"></p>
-
-
-
-                <label class="block text-xs font-bold text-charcoal mb-2" data-i18n="sched.days"></label>
-                <div id="admin-days-checkboxes" class="grid grid-cols-1 gap-3 mb-6"></div>
-
-                <button onclick="saveScheduleSettings()" class="px-6 py-3 rounded-full bg-charcoal text-white text-sm font-semibold hover:bg-roseDark transition shadow-sm">
-                    <i class="fa-solid fa-check me-1.5"></i> <span data-i18n="sched.save"></span>
-                </button>
-            </div>
-        </div>
-
-        <!-- SUB TAB 3: CRM & CAMPAIGNS -->
-        <div id="admin-subtab-crm" class="admin-subtab-content hidden space-y-6">
-            <div class="grid lg:grid-cols-12 gap-6">
-                <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-roseGold/20 shadow-sm space-y-4">
-                    <div class="flex items-center gap-2 text-roseDark font-bold">
-                        <i class="fa-solid fa-bullhorn"></i>
-                        <h3 data-i18n="crm.campaignTitle"></h3>
-                    </div>
-                    <p class="text-xs text-muted" data-i18n="crm.campaignText"></p>
-
-                    <div>
-                        <label class="block text-xs font-bold text-charcoal mb-1" data-i18n="crm.channel"></label>
-                        <div class="grid grid-cols-2 gap-2">
-                            <label class="cursor-pointer">
-                                <input type="radio" name="campaign-channel" value="whatsapp" checked class="peer sr-only">
-                                <div class="p-2.5 rounded-xl border border-roseGold/30 text-center text-xs font-bold peer-checked:bg-emerald-50 peer-checked:border-whatsapp peer-checked:text-emerald-800 transition">
-                                    <i class="fa-brands fa-whatsapp text-whatsapp me-1"></i> <span data-i18n="crm.whatsapp"></span>
-                                </div>
-                            </label>
-                            <label class="cursor-pointer">
-                                <input type="radio" name="campaign-channel" value="email" class="peer sr-only">
-                                <div class="p-2.5 rounded-xl border border-roseGold/30 text-center text-xs font-bold peer-checked:bg-roseGold/15 peer-checked:border-roseGold peer-checked:text-charcoal transition">
-                                    <i class="fa-regular fa-envelope text-roseDark me-1"></i> <span data-i18n="crm.email"></span>
-                                </div>
-                            </label>
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold text-charcoal mb-1" data-i18n="campaign.service"></label>
-                        <input type="text" id="campaign-title" maxlength="120" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-roseGold/25 text-sm">
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold text-charcoal mb-1" id="campaign-message-label"></label>
-                        <textarea id="campaign-message" maxlength="200" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-roseGold/25 text-sm"></textarea>
-                    </div>
-
-                    <div><label for="campaign-expiry" class="block text-xs font-bold text-charcoal mb-1" data-i18n="campaign.expiry"></label><input id="campaign-expiry" type="date" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-roseGold/25 text-sm"></div>
-                    <p id="campaign-cost" aria-live="polite" class="text-sm font-semibold text-charcoal"></p>
-                    <p class="text-xs text-muted" data-i18n="campaign.disabled"></p>
-                    <div id="campaign-preview" dir="rtl" class="hidden whitespace-pre-wrap rounded-xl bg-emerald-50 p-4 text-sm"></div>
-                    <button onclick="sendBulkCampaign()" class="w-full py-3 rounded-full bg-charcoal text-white text-sm font-semibold hover:bg-roseDark transition flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-paper-plane"></i>
-                        <span id="campaign-send-label"></span>
-                    </button>
-
-                    <button id="campaign-save" disabled onclick="saveCampaignDraft()" class="w-full py-3 rounded-full bg-charcoal text-white text-sm font-semibold disabled:opacity-40" data-i18n="campaign.save"></button>
-                    <div class="border-t border-sand pt-4"><h3 class="font-bold text-charcoal mb-2" data-i18n="campaign.history"></h3><div id="campaign-history" class="space-y-2"></div></div>
-                    <!-- Integration status (settings live in config.js, never in the browser UI) -->
-                    <div class="pt-4 border-t border-sand">
-                        <label class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-2" data-i18n="integ.title"></label>
-                        <ul id="integration-status" class="space-y-1.5 text-xs"></ul>
-                        <p class="text-[11px] text-muted mt-2" data-i18n="integ.hint"></p>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-7 bg-white rounded-3xl p-6 border border-roseGold/20 shadow-sm">
-                    <div class="flex items-center justify-between gap-3 mb-4">
-                        <div>
-                            <h3 class="font-bold text-lg text-charcoal" data-i18n="crm.dbTitle"></h3>
-                            <p class="text-xs text-muted" data-i18n="crm.dbText"></p>
-                        </div>
-                        <button onclick="exportCustomersCSV()" class="px-3.5 py-2 rounded-xl bg-sand text-charcoal text-xs font-semibold hover:bg-roseGold/20 transition whitespace-nowrap">
-                            <i class="fa-solid fa-file-excel text-emerald-700 me-1"></i> <span data-i18n="crm.export"></span>
-                        </button>
-                    </div>
-
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-start border-collapse">
-                            <thead>
-                                <tr class="border-b border-sand text-xs uppercase text-muted">
-                                    <th class="py-3 px-2 text-start" data-i18n="th.name"></th>
-                                    <th class="py-3 px-2 text-start" data-i18n="th.phone"></th>
-                                    <th class="py-3 px-2 text-start" data-i18n="th.email"></th>
-                                    <th class="py-3 px-2 text-start" data-i18n="th.visits"></th>
-                                    <th class="py-3 px-2 text-start" data-i18n="th.lang"></th>
-                                    <th class="py-3 px-2 text-start" data-i18n="th.consent"></th>
-                                </tr>
-                            </thead>
-                            <tbody id="admin-customers-tbody" class="divide-y divide-sand text-sm"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- SUB TAB 4: PRODUCTS & ORDERS -->
-        <div id="admin-subtab-products" class="admin-subtab-content hidden space-y-6">
-            <div class="grid lg:grid-cols-12 gap-6">
-                <div class="lg:col-span-4 bg-white rounded-3xl p-6 border border-roseGold/20 shadow-sm h-fit">
-                    <h3 class="font-bold text-lg text-charcoal mb-1" data-i18n="prod.addTitle"></h3>
-                    <p class="text-xs text-muted mb-4" data-i18n="prod.addText"></p>
-                    <form onsubmit="handleAddProduct(event)" class="space-y-3">
-                        <div>
-                            <label for="new-prod-name-he" class="block text-xs font-bold mb-1" data-i18n="prod.nameHe"></label>
-                            <input type="text" id="new-prod-name-he" required dir="rtl" data-i18n-placeholder="prod.namePh" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-roseGold/25 text-sm">
-                        </div>
-                        <div class="grid grid-cols-2 gap-2">
-                            <div>
-                                <label for="new-prod-name-en" class="block text-xs font-bold mb-1" data-i18n="prod.nameEn"></label>
-                                <input type="text" id="new-prod-name-en" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-roseGold/25 text-sm">
-                            </div>
-                            <div>
-                                <label for="new-prod-name-tr" class="block text-xs font-bold mb-1" data-i18n="prod.nameTr"></label>
-                                <input type="text" id="new-prod-name-tr" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-roseGold/25 text-sm">
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold mb-1" id="new-prod-price-label"></label>
-                            <input type="number" id="new-prod-price" required min="1" placeholder="190" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-roseGold/25 text-sm">
-                        </div>
-                        <div>
-                            <label for="new-prod-desc" class="block text-xs font-bold mb-1" data-i18n="prod.desc"></label>
-                            <textarea id="new-prod-desc" required rows="2" data-i18n-placeholder="prod.descPh" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-roseGold/25 text-sm"></textarea>
-                        </div>
-                        <button type="submit" class="w-full py-2.5 rounded-full bg-charcoal text-white text-sm font-semibold hover:bg-roseDark transition" data-i18n="prod.submit"></button>
-                    </form>
-                </div>
-
-                <div class="lg:col-span-8 bg-white rounded-3xl p-6 border border-roseGold/20 shadow-sm">
-                    <h3 class="font-bold text-lg text-charcoal mb-4" data-i18n="prod.ordersTitle"></h3>
-                    <div id="admin-orders-list" class="space-y-3"></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
+    <div id="admin-view" class="hidden" hidden aria-hidden="true"></div>
     <!-- ===================================================================== -->
     <!-- MODALS                                                                -->
     <!-- ===================================================================== -->
@@ -932,38 +642,16 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
     </div>
 
     <!-- Admin login modal (Supabase mode only) -->
-    <div id="login-modal" class="hidden fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <form onsubmit="handleAdminLogin(event)" class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-roseGold/20 fade-in space-y-4">
-            <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-full bg-roseGold/15 text-roseDark flex items-center justify-center"><i class="fa-solid fa-lock"></i></div>
-                <h3 class="font-serif text-2xl font-bold text-charcoal" data-i18n="login.title"></h3>
-            </div>
-            <div>
-                <label for="login-email" class="block text-xs font-semibold text-charcoal mb-1" data-i18n="login.email"></label>
-                <input type="email" id="login-email" required dir="ltr" autocomplete="username" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-roseGold/25 text-sm focus:outline-none focus:border-roseGold text-start">
-            </div>
-            <div>
-                <label for="login-password" class="block text-xs font-semibold text-charcoal mb-1" data-i18n="login.password"></label>
-                <input type="password" id="login-password" required dir="ltr" autocomplete="current-password" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-roseGold/25 text-sm focus:outline-none focus:border-roseGold text-start">
-            </div>
-            <p id="login-error" class="hidden text-xs text-rose-600" data-i18n="login.error"></p>
-            <div class="flex gap-2">
-                <button type="submit" class="flex-1 py-2.5 rounded-full bg-charcoal text-white text-sm font-semibold hover:bg-roseDark transition" data-i18n="login.submit"></button>
-                <button type="button" onclick="closeLoginModal()" class="px-5 py-2.5 rounded-full bg-sand text-charcoal text-sm font-semibold transition" data-i18n="login.cancel"></button>
-            </div>
-        </form>
-    </div>
-
     <!-- Libraries (only used when configured in config.js) -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
     <!-- App -->
     <script src="assets/js/config.js?v=20261206-series"></script>
-    <script src="assets/js/i18n.js?v=20261207-reminder-label"></script>
-    <script src="assets/js/data.js?v=20261207-security"></script>
+    <script src="assets/js/i18n.js?v=20261207-pro-v1"></script>
+    <script src="assets/js/data.js?v=20261207-pro-v1"></script>
     <script src="assets/js/notify.js?v=20261201-1"></script>
-    <script src="assets/js/app.js?v=20261207-customer-crm"></script>
+    <script src="assets/js/app.js?v=20261207-pro-v1"></script>
 
     <script>
     (() => {

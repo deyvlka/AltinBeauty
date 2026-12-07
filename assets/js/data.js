@@ -140,7 +140,9 @@
     mode: 'supabase',
     sb: null,
     async init() {
-      this.sb = window.supabase.createClient(C.integrations.supabase.url, C.integrations.supabase.anonKey);
+      const mode=document.documentElement.dataset.app;
+      const auth=mode==='pro'?{storageKey:'altin-beauty-pro-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}:mode==='customer'?{storageKey:'altin-beauty-public-auth',persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}:{};
+      this.sb = window.supabase.createClient(C.integrations.supabase.url, C.integrations.supabase.anonKey,{auth});
     },
     async isAdmin() { const { data, error } = await this.sb.auth.getUser(); return !error && data?.user?.app_metadata?.role === 'admin'; },
     async login(email, password) {

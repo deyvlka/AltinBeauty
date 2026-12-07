@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr" data-app="pro">
+<head>
+    <link rel="preconnect" href="https://bxvdsmzgqshfpwzysfxr.supabase.co" crossorigin>
+    
+
+    <meta charset="UTF-8">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>Altin Beauty Pro</title>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <meta name="description" content="Altin Beauty Pro – private management">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans (Latin) + Frank Ruhl Libre & Heebo (Hebrew fallback) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'Heebo', 'sans-serif'],
+                        serif: ['"Cormorant Garamond"', '"Frank Ruhl Libre"', 'serif'],
+                    },
+                    colors: {
+                        cream: '#FAF8F4',
+                        sand: '#F1E9DD',
+                        roseGold: '#A17B50',
+                        roseDark: '#805B3B',
+                        charcoal: '#302722',
+                        muted: '#6E6562',
+                        whatsapp: '#25D366',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../assets/css/styles.css?v=20261201-calendar15">
+<style id="calendar-layout-v15">
+/* Refined calendar navigation */
+#randevu-bolumu .ab-book-calendar { padding:30px; background:#fffdf9; }
+.ab-date-nav { display:flex; align-items:center; gap:10px; margin:18px 0 24px; min-width:0; }
+.ab-date-nav > button { flex:0 0 34px; height:38px; border:1px solid #ddcbb4; border-radius:12px; background:#f6efe5; color:#805b3b; transition:background .2s; }
+.ab-date-nav > button:hover { background:#eadbc7; }
+[dir="rtl"] .ab-date-nav > button i { transform:rotate(180deg); }
+.ab-date-nav #date-pills-container { flex:1; min-width:0; margin:0; padding:4px 2px 6px; scrollbar-width:none; }
+.ab-date-nav #date-pills-container::-webkit-scrollbar { display:none; }
+#date-pills-container > button { width:86px; min-height:84px; border-radius:16px; }
+#date-pills-container > button.bg-charcoal { background:linear-gradient(145deg,#967044,#62472f); border-color:#967044; box-shadow:0 5px 12px #805b3b25; }
+#date-pills-container > button.bg-charcoal > div { color:#fff; }
+#time-slots-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+#time-slots-grid > button { min-height:64px; border-radius:14px; font-size:16px; }
+#time-slots-grid > button[class*="bg-emerald-50"] { background:#f2f8f3; border-color:#b4d4c1; color:#24583e; }
+#time-slots-grid > button[class*="bg-emerald-50"]:hover { background:#e2f0e6; border-color:#76a98b; }
+@media(min-width:640px){#time-slots-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
+@media(max-width:639px){#randevu-bolumu .ab-book-calendar{padding:18px 14px;} .ab-date-nav{gap:6px;} .ab-date-nav > button{flex-basis:28px;} #date-pills-container > button{width:74px;min-height:74px;} #time-slots-grid{gap:8px;} #time-slots-grid > button{min-height:58px;font-size:14px;}}
+
+
+/* Calendar revision 15: explicit layout independent of utility stylesheet order */
+#randevu-bolumu .ab-date-nav { display:flex; align-items:center; gap:12px; }
+#randevu-bolumu .ab-date-nav #date-pills-container { display:flex; overflow-x:auto; scrollbar-width:none; }
+#randevu-bolumu .ab-date-nav #date-pills-container::-webkit-scrollbar { display:none; }
+#randevu-bolumu .ab-date-nav > button { font-size:23px; line-height:1; flex:0 0 36px; height:46px; }
+#randevu-bolumu #time-slots-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+#randevu-bolumu #time-slots-grid > button { min-height:68px; font-size:16px; }
+@media(max-width:639px){#randevu-bolumu #time-slots-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;} #randevu-bolumu .ab-date-nav{gap:6px;} #randevu-bolumu .ab-date-nav > button{flex-basis:28px;} }
+
+[dir="rtl"] .ab-date-arrow { transform:rotate(180deg); }
+</style>
+
+<style id="product-motion-v17">
+#products-grid > div { position:relative; min-width:0; border:1px solid #e2d4c1; background:#fffdf9; transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s; }
+#products-grid > div > div:first-child > div:first-child { isolation:isolate; }
+#products-grid > div img { transition:transform .65s cubic-bezier(.2,.7,.2,1); }
+#products-grid > div > div:first-child > div:first-child > span { z-index:2; }
+#products-grid > div > div:first-child > div:first-child::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(115deg,transparent 30%,#ffffff55 49%,transparent 68%); transform:translateX(-130%); transition:transform .85s ease; z-index:1; }
+#products-grid > div button { transition:transform .2s,background .2s,box-shadow .2s; }
+#products-grid > div button:active { transform:scale(.95); }
+@media(hover:hover) and (pointer:fine) {
+#products-grid > div:hover { transform:translateY(-7px); box-shadow:0 18px 36px -15px #805b3b50; border-color:#b89a73; }
+#products-grid > div:hover img { transform:scale(1.075); }
+#products-grid > div:hover > div:first-child > div:first-child::after { transform:translateX(130%); }
+#products-grid > div:hover button { box-shadow:0 5px 12px #805b3b30; }
+}
+#products-grid > div:focus-within { border-color:#a17b50; }
+@keyframes ab-product-enter { from { opacity:.4; translate:0 24px; } to { opacity:1; translate:0 0; } }
+#products-grid > div.ab-scroll-arrived { animation:ab-product-enter .7s cubic-bezier(.2,.7,.2,1) backwards; animation-delay:var(--ab-delay,0ms); }
+@media(prefers-reduced-motion:reduce) { #products-grid > div,#products-grid > div img,#products-grid > div button,#products-grid > div > div:first-child > div:first-child::after { animation:none!important;transition:none!important;transform:none!important;translate:none!important; } }
+</style>
+
+<style id="instagram-v18">
+.ab-instagram-nav{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid #d9c4a6;border-radius:50%;color:#926d47;font-size:19px;transition:transform .25s,background .25s,color .25s}
+.ab-instagram-section{padding:24px 16px 32px;display:flex;justify-content:center;background:#faf7f1}
+.ab-instagram-follow{display:flex;align-items:center;gap:16px;padding:16px 24px;border:1px solid #d9c4a6;border-radius:20px;background:#fffdf9;color:#805b3b;box-shadow:0 8px 24px #805b3b12;transition:transform .25s,box-shadow .25s;max-width:100%}
+.ab-instagram-follow>.fa-instagram{font-size:32px}.ab-instagram-follow strong,.ab-instagram-follow small{display:block}.ab-instagram-follow small{font-size:12px;margin-top:4px}.ab-instagram-follow>.fa-arrow-up-right-from-square{font-size:12px;margin-inline-start:8px}
+@media(hover:hover){.ab-instagram-nav:hover{transform:translateY(-2px);background:#926d47;color:white}.ab-instagram-follow:hover{transform:translateY(-4px);box-shadow:0 14px 28px #805b3b25}}
+@media(prefers-reduced-motion:reduce){.ab-instagram-nav,.ab-instagram-follow{transition:none;transform:none!important}}
+</style>
+<style id="compact-spacing-v19">
+#customer-view .ab-hero{padding-bottom:24px}
+#customer-view .ab-quicklinks{padding-block:5px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#customer-view .ab-quicklinks a{padding-block:15px}
+#customer-view #randevu-bolumu{padding-top:28px}
+#customer-view #randevu-bolumu .ab-section-heading::before{margin-bottom:12px}
+@media(min-width:1024px){#customer-view .ab-hero{padding-bottom:22px}}
+@media(max-width:639px){#customer-view .ab-hero{padding-bottom:18px}#customer-view .ab-quicklinks{grid-template-columns:repeat(2,minmax(0,1fr));padding-block:4px}#customer-view .ab-quicklinks a{padding:10px 4px}#customer-view .ab-quicklinks a:nth-child(3){border-inline-start:0}#customer-view .ab-quicklinks a:nth-child(n+3){border-top:1px solid #e5d9ca}#customer-view #randevu-bolumu{padding-top:24px}}
+</style>
+<style id="product-carousel-v21">
+#urunler-bolumu #products-grid{display:flex!important;grid-template-columns:none!important;gap:20px;overflow-x:auto!important;scroll-behavior:auto!important;scrollbar-width:thin;scrollbar-color:#c6aa85 transparent;padding:10px 3px 20px;overscroll-behavior-inline:contain}
+#urunler-bolumu #products-grid>div{flex:0 0 calc((100% - 40px)/3.4);min-width:0}
+@media(max-width:1023px){#urunler-bolumu #products-grid>div{flex-basis:44%}}
+@media(max-width:639px){#urunler-bolumu #products-grid>div{flex-basis:78%}#urunler-bolumu #products-grid{gap:12px}}
+</style>
+<style id="responsive-mobile-only-v24">
+@media(max-width:767px){
+
+*,*::before,*::after{box-sizing:border-box}
+#customer-view{min-width:0;width:100%;max-width:100%}
+#randevu-bolumu > .grid{min-width:0;width:100%}
+#randevu-bolumu .ab-book-main,#randevu-bolumu .ab-book-details,#randevu-bolumu .ab-book-services,#randevu-bolumu .ab-book-calendar,#booking-form{min-width:0;width:100%;max-width:100%}
+#randevu-bolumu .ab-date-nav{min-width:0;width:100%;max-width:100%}
+#randevu-bolumu .ab-date-nav #date-pills-container{flex:1 1 0%;width:0;min-width:0;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+#randevu-bolumu .ab-date-nav>button{flex-shrink:0}
+#service-selection-grid>div>div:first-child>div:last-child{min-width:0;overflow-wrap:anywhere}
+#booking-form input:not([type=checkbox]),#booking-form textarea{min-width:0;max-width:100%;width:100%}
+#booking-form label>span,#booking-form [id^=summary-]{min-width:0;overflow-wrap:anywhere}
+#booking-form input[type=checkbox]{flex-shrink:0}
+#booking-form button{white-space:normal;min-width:0}
+#urunler-bolumu>div,#products-grid,.ab-review-grid,.ab-contact-inner,.ab-hero>div{min-width:0;max-width:100%}
+
+#randevu-bolumu > .grid{grid-template-columns:minmax(0,1fr);gap:20px;min-width:0;width:100%}
+#randevu-bolumu .ab-book-main,#randevu-bolumu .ab-book-details{grid-column:auto}
+#booking-form{position:static}
+}
+@media(max-width:639px){
+#randevu-bolumu{padding-inline:12px}
+#randevu-bolumu .ab-section-heading{margin-bottom:24px}
+#randevu-bolumu .ab-book-services,#randevu-bolumu .ab-book-calendar,#booking-form{padding:14px;border-radius:18px}
+#service-selection-grid{grid-template-columns:minmax(0,1fr)}
+#service-selection-grid>div{gap:8px;padding:10px}
+#service-selection-grid>div>div:last-child{flex-shrink:0;font-size:12px}
+#randevu-bolumu #time-slots-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#randevu-bolumu #time-slots-grid>button{min-width:0;min-height:54px;font-size:14px;padding-inline:3px}
+#randevu-bolumu .ab-date-nav{gap:5px}
+#randevu-bolumu .ab-date-nav>button{flex:0 0 25px;height:40px}
+#booking-form input:not([type=checkbox]),#booking-form textarea{font-size:16px}
+#booking-form [id^=summary-]{text-align:end}
+#booking-submit{min-height:48px}
+#customer-view .ab-hero>div{grid-template-columns:minmax(0,1fr)}
+#customer-view .ab-intro{min-width:0}
+#customer-view .ab-intro a{max-width:100%;white-space:normal}
+#customer-view .ab-quicklinks{width:100%;padding-inline:12px}
+#customer-view footer a{overflow-wrap:anywhere}
+}
+
+</style>
+<style id="mobile-instagram-v25">
+.ab-instagram-mobile{display:none}
+@media(max-width:767px){
+.glass-nav .ab-instagram-mobile{display:inline-flex;align-items:center;justify-content:center;flex:0 0 34px;width:34px;height:34px;border:1px solid #d9c4a6;border-radius:50%;color:#a17b50;background:#fffdf9;font-size:19px;transition:transform .2s,background .2s}
+.glass-nav .ab-instagram-mobile:active{transform:scale(.94);background:#f1e5d5}
+.glass-nav .ab-brand{min-width:0;flex-shrink:1}
+.glass-nav .ab-brand>div:first-child{flex-shrink:0}
+.glass-nav .ab-brand [data-biz="name"]{white-space:nowrap;font-size:clamp(15px,4.6vw,21px)}
+.glass-nav .ab-brand+nav+div{flex-shrink:0}
+}
+@media(max-width:359px){.glass-nav .ab-instagram-mobile{flex-basis:28px;width:28px;height:28px;font-size:16px}.glass-nav>div:first-child{padding-inline:8px;gap:4px}.glass-nav .ab-brand+nav+div{gap:4px}.glass-nav #lang-switcher .lang-btn{padding-inline:5px}}
+@media(prefers-reduced-motion:reduce){.ab-instagram-mobile{transition:none}}
+</style>
+<style id="ab-header-wordmark">
+html body .glass-nav .ab-brand [data-biz="name"]{font-family:"Cormorant Garamond",Georgia,serif!important;font-weight:700;font-size:28px;letter-spacing:.015em;line-height:1.05;color:#79532f;direction:ltr;unicode-bidi:isolate;white-space:nowrap;text-shadow:0 1px 0 #fff8ed;-webkit-text-stroke:.25px currentColor}
+@media(max-width:767px){html body .glass-nav .ab-brand [data-biz="name"]{font-size:clamp(15px,4.6vw,21px);letter-spacing:0;line-height:1}}
+</style>
+<style id="ab-december-campaign">
+.ab-campaign{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(105deg,#302722 0%,#503827 48%,#302722 100%);color:#fff1dc;text-align:center;padding:6px 12px;font-size:12px;line-height:1.35;font-weight:600;letter-spacing:.025em;box-shadow:inset 0 -1px 0 #d5b27b80}
+.ab-campaign:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#f7d9a52b 49%,transparent 63%);transform:translateX(-110%);animation:ab-campaign-shine 5.5s ease-in-out infinite}
+.ab-campaign b{display:inline-block;animation:ab-campaign-glow 3s ease-in-out infinite}
+@keyframes ab-campaign-shine{0%,18%{transform:translateX(-110%)}65%,100%{transform:translateX(110%)}}
+@keyframes ab-campaign-glow{0%,100%{text-shadow:0 0 0 transparent}50%{text-shadow:0 0 8px #f5d59e99}}
+@media(prefers-reduced-motion:reduce){.ab-campaign:before,.ab-campaign b{animation:none}}
+.ab-campaign span{display:none}html[lang="he"] .ab-campaign [lang="he"],html[lang="tr"] .ab-campaign [lang="tr"],html[lang="en"] .ab-campaign [lang="en"]{display:inline}
+.ab-campaign b{color:#f5d59e;font-weight:700}
+@media(max-width:639px){.ab-campaign{font-size:11px;padding:5px 6px;letter-spacing:0}}
+#admin-view:not(.hidden) ~ .ab-campaign{display:none}
+.ab-before-after{position:relative;overflow:hidden;aspect-ratio:4/3;border-radius:16px;background:#eee3d5;direction:ltr;--split:50%}
+.ab-before-after img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ab-before-after .ab-after{clip-path:inset(0 0 0 var(--split))}
+.ab-before-after .ab-split{position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:white;pointer-events:none}
+.ab-before-after .ab-split:after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:white;color:#79532f;border-radius:50%;width:36px;height:36px;display:grid;place-items:center;box-shadow:0 2px 8px #0003}
+.ab-before-after input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ab-before-after:focus-within{outline:2px solid #a17b50;outline-offset:3px}
+</style>
+<style id="ab-premium-refinement">
+/* Customer-only visual refinement; no booking or store behavior changes. */
+#customer-view{--premium-ink:#302722;--premium-gold:#a17b50;--premium-line:#e3d4bf;--premium-paper:#fffdf9}
+#customer-view .ab-hero{background:radial-gradient(ellipse at 10% 5%,#fffdf9 0,transparent 60%),linear-gradient(125deg,#f8f3eb,#e9d9c3)}
+#customer-view .ab-intro h1{color:#302722;letter-spacing:-.035em}
+html[lang="he"] #customer-view .ab-intro h1{letter-spacing:normal}
+#customer-view .ab-intro h1 [data-i18n="hero.titleAccent"]{color:#8b623d}
+#customer-view .ab-intro>p{color:#62554b;line-height:1.75}
+#customer-view .ab-intro a:first-child,#customer-view .ab-contact-inner a{box-shadow:0 8px 20px #30272220;transition:box-shadow .25s,transform .25s,background .25s}
+#customer-view .ab-intro a:first-child{background:linear-gradient(115deg,#302722,#59402d);border:1px solid #9c7952}
+#customer-view .ab-intro a:nth-child(2){border-color:#c6ac89;background:#fffdf9}
+#customer-view .ab-photo{box-shadow:0 18px 36px -24px #30272270}
+#customer-view .ab-photo .ab-image-frame{border-color:#f6e4c9aa}
+#customer-view .ab-info{background:linear-gradient(145deg,#fffdf9,#faf5ed);border-color:#d8c3a6;box-shadow:0 14px 35px -25px #30272266}
+#customer-view .ab-quicklinks a{color:#594332;transition:background .25s,color .25s,transform .25s}
+#customer-view .ab-quicklinks a i:first-child{color:#9a7048}
+#customer-view .ab-section-heading::before{width:66px;height:2px;background:linear-gradient(90deg,transparent,#a17b50,transparent)}
+#customer-view .ab-section-heading h2,#customer-view .ab-reviews h2{color:#302722;line-height:1.2}
+#customer-view .ab-section-heading p{color:#6b5b4c;line-height:1.65}
+#customer-view .ab-book-services,#customer-view .ab-book-calendar,#customer-view #booking-form{background:linear-gradient(155deg,#fffdf9,#fffaf4);border-color:#dfcfb9;box-shadow:0 12px 30px -25px #30272266}
+#customer-view #service-selection-grid>div{min-width:0;box-shadow:0 4px 12px -10px #30272255;transition:box-shadow .2s,transform .2s,border-color .2s}
+#customer-view #service-selection-grid>div>div:first-child{min-width:0}
+#customer-view #service-selection-grid>div>div:first-child>div:last-child{min-width:0;overflow-wrap:anywhere}
+#customer-view #service-selection-grid>div>div:last-child{color:#805b3b;font-variant-numeric:tabular-nums}
+#customer-view #urunler-bolumu{background:linear-gradient(180deg,#f7f0e5,#fcf9f4);border-color:#e2d3bd}
+#customer-view #products-grid>div{background:#fffdf9;border-color:#dfcfb9;box-shadow:0 9px 25px -21px #30272277}
+#customer-view #products-grid>div>div:first-child>div:first-child{background:linear-gradient(145deg,#f8f1e7,#e9dac5);border-color:#e3d4bf}
+#customer-view #products-grid>div h3{color:#302722;line-height:1.4}
+#customer-view #products-grid>div>div:last-child>span{color:#79532f;font-variant-numeric:tabular-nums}
+#customer-view #products-grid>div button{background:linear-gradient(115deg,#302722,#59402d);border:1px solid #9c7952}
+#customer-view .ab-reviews{background:linear-gradient(180deg,#fffdf9,#f7f0e6)}
+#customer-view .ab-review-card{border-color:#dfcfb9;background:linear-gradient(145deg,#fffdf9,#faf5ed)}
+#customer-view .ab-review-stars{color:#946c3e}
+#customer-view .ab-contact-inner{background:radial-gradient(ellipse at 90% 0,#63472f 0,transparent 65%),#302722;box-shadow:0 16px 40px -26px #30272288}
+#customer-view .ab-instagram-section{background:linear-gradient(180deg,#fffdf9,#f4eadc)}
+#customer-view .ab-instagram-follow{border-color:#c6ac89;background:linear-gradient(145deg,#fffdf9,#f8efe3)}
+#customer-view footer{background:radial-gradient(ellipse at 0 0,#59402d 0,transparent 65%),#302722;border-top:2px solid #b99a70}
+#customer-view footer h4{color:#f5e5cc;letter-spacing:.02em}
+#customer-view footer a:hover{color:#fff1d8}
+#customer-view footer [data-biz="name"]{color:#f5e5cc}
+#customer-view a:focus-visible,#customer-view button:focus-visible{outline:2px solid #a17b50;outline-offset:3px}
+@media(hover:hover){#customer-view .ab-intro a:hover{transform:translateY(-2px);box-shadow:0 12px 24px #30272225}#customer-view #service-selection-grid>div:hover{box-shadow:0 8px 20px -12px #30272255}#customer-view .ab-quicklinks a:hover{background:#f4eadc;color:#79532f}}
+@media(max-width:639px){#customer-view .ab-intro>p{line-height:1.65}#customer-view .ab-book-services,#customer-view .ab-book-calendar,#customer-view #booking-form{box-shadow:0 8px 20px -18px #30272266}}
+@media(prefers-reduced-motion:reduce){#customer-view .ab-intro a,#customer-view .ab-quicklinks a,#customer-view #service-selection-grid>div,#customer-view .ab-contact-inner a{transition:none!important;transform:none!important}}
+</style>
+<style id="ab-mobile-hero-spacing">
+@media(max-width:767px){
+html body #customer-view > section.ab-hero{padding-block-start:0!important;padding-top:0!important;margin-block-start:0!important}
+html body #customer-view > section.ab-hero > div{padding-block-start:0!important;margin-block-start:0!important;align-items:start!important;row-gap:20px!important}
+html body #customer-view > section.ab-hero .ab-intro{padding-block-start:8px!important;margin-block-start:0!important}
+html body #customer-view > section.ab-hero .ab-intro::before{margin-block:0 6px!important}
+html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:10px!important}
+}
+</style>
+<style>
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #805b3b!important;outline-offset:4px!important;box-shadow:0 0 0 2px white!important}
+#ab-skip{position:fixed;inset-inline-start:12px;top:8px;z-index:100;background:#302722;color:white;padding:12px;transform:translateY(-150%)}
+#ab-skip:focus{transform:none}
+#ab-access{position:fixed;inset-inline-start:auto;inset-inline-end:auto;left:12px!important;right:auto!important;bottom:18px;z-index:41;background:#302722;color:white;padding:10px 14px;border-radius:24px;font-size:14px}
+@media(max-width:767px){#ab-access{display:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#302722">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Altin Pro">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="stylesheet" href="pro.css?v=1">
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+<header class="pro-header"><div class="pro-brand"><img src="icon-192.png" alt="" width="46" height="46"><div><strong>Altin Beauty</strong><span>PRO · <span data-i18n="pro.management"></span></span></div></div><div class="pro-lang" aria-label="Language"><button type="button" class="lang-btn" data-lang="tr" onclick="setLang('tr')">TR</button><button type="button" class="lang-btn" data-lang="he" onclick="setLang('he')">עב</button><button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button></div></header>
+<div id="toast-container" role="status" aria-live="polite" class="fixed bottom-5 end-5 z-[60] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+<div id="login-modal" class="pro-login flex items-center justify-center p-4">
+        <form onsubmit="handleAdminLogin(event)" class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-roseGold/20 fade-in space-y-4">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full bg-roseGold/15 text-roseDark flex items-center justify-center"><i class="fa-solid fa-lock"></i></div>
+                <h3 class="font-serif text-2xl font-bold text-charcoal" data-i18n="login.title"></h3>
+            </div>
+            <div>
+                <label for="login-email" class="block text-xs font-semibold text-charcoal mb-1" data-i18n="login.email"></label>
+                <input type="email" id="login-email" required dir="ltr" autocomplete="username" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-roseGold/25 text-sm focus:outline-none focus:border-roseGold text-start">
+            </div>
+            <div>
+                <label for="login-password" class="block text-xs font-semibold text-charcoal mb-1" data-i18n="login.password"></label>
+                <input type="password" id="login-password" required dir="ltr" autocomplete="current-password" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-roseGold/25 text-sm focus:outline-none focus:border-roseGold text-start">
+            </div>
+            <p id="login-error" class="hidden text-xs text-rose-600" data-i18n="login.error"></p>
+            <p class="text-xs text-muted" data-i18n="pro.private"></p><p id="pro-connection" class="text-xs text-muted" role="status" data-i18n="pro.connecting"></p><div class="flex gap-2">
+                <button type="submit" id="pro-login-submit" disabled class="flex-1 py-2.5 rounded-full bg-charcoal text-white text-sm font-semibold hover:bg-roseDark transition" data-i18n="login.submit"></button>
+                
+            </div>
+        </form>
+    </div>
+
+    
+<section id="admin-view" hidden class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 fade-in">
+
+        <div id="demo-banner" class="hidden mb-4 bg-amber-50 border border-amber-200 text-amber-800 rounded-2xl px-4 py-3 text-xs">
+            <i class="fa-solid fa-triangle-exclamation me-1.5"></i><span data-i18n="admin.demoBanner"></span>
+        </div>
+
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 bg-white p-6 rounded-3xl border border-roseGold/20 shadow-sm">
+            <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-roseGold/15 text-roseDark text-xs font-bold mb-2">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span data-i18n="admin.badge"></span>
+                </div>
+                <h1 class="font-serif text-3xl font-bold text-charcoal" id="admin-welcome"></h1>
+                <p class="text-sm text-muted" data-i18n="admin.subtitle"></p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <button id="btn-reset-demo" onclick="resetDemoData()" class="hidden px-4 py-2 rounded-xl bg-sand text-muted hover:text-charcoal text-xs font-semibold transition">
+                    <i class="fa-solid fa-rotate-right me-1"></i> <span data-i18n="admin.reset"></span>
+                </button>
+                <button id="btn-logout" onclick="adminLogout()" class="hidden px-4 py-2 rounded-xl bg-sand text-muted hover:text-charcoal text-xs font-semibold transition">
+                    <i class="fa-solid fa-right-from-bracket me-1"></i> <span data-i18n="admin.logout"></span>
+                </button>
+                <a href="../" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl border border-roseGold/30 text-charcoal text-xs font-semibold"><i class="fa-solid fa-arrow-up-right-from-square me-1"></i> <span data-i18n="admin.backToSite"></span></a>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <div class="bg-white p-5 rounded-2xl border border-roseGold/20 shadow-sm">
+                <span class="text-xs text-muted font-medium" data-i18n="stat.appointments"></span>
+                <div class="text-2xl font-bold text-charcoal mt-1" id="stat-appointments">0</div>
+                <span class="text-[11px] text-emerald-600 font-semibold"><i class="fa-brands fa-whatsapp"></i> <span data-i18n="stat.appointmentsSub"></span></span>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-roseGold/20 shadow-sm">
+                <span class="text-xs text-muted font-medium" data-i18n="stat.customers"></span>
+                <div class="text-2xl font-bold text-charcoal mt-1" id="stat-customers">0</div>
+                <span class="text-[11px] text-roseDark font-semibold" id="stat-customers-sub"></span>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-roseGold/20 shadow-sm">
+                <span class="text-xs text-muted font-medium" data-i18n="stat.orders"></span>
+                <div class="text-2xl font-bold text-charcoal mt-1" id="stat-orders">0</div>
+                <span class="text-[11px] text-muted" data-i18n="stat.ordersSub"></span>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-roseGold/20 shadow-sm">
+                <span class="text-xs text-muted font-medium" data-i18n="stat.revenue"></span>
+                <div class="text-2xl font-bold text-roseDark mt-1" id="stat-revenue">0</div>
+                <span class="text-[11px] text-muted" data-i18n="stat.revenueSub"></span>
+            </div>
+        </div>
+
+        <!-- Admin sub tabs -->
+        <div class="flex gap-2 overflow-x-auto pb-2 mb-6 border-b border-roseGold/20">
+            <button onclick="switchAdminSubTab('appointments')" id="subtab-btn-appointments" class="admin-subtab-btn px-5 py-2.5 rounded-t-xl font-semibold text-sm bg-charcoal text-white transition whitespace-nowrap">
+                <i class="fa-regular fa-calendar-check me-1.5"></i><span data-i18n="tab.appointments"></span>
+            </button>
+            <button onclick="switchAdminSubTab('schedule')" id="subtab-btn-schedule" class="admin-subtab-btn px-5 py-2.5 rounded-t-xl font-semibold text-sm bg-white text-muted hover:text-charcoal transition whitespace-nowrap">
+                <i class="fa-regular fa-clock me-1.5"></i><span data-i18n="tab.schedule"></span>
+            </button>
+            <button onclick="switchAdminSubTab('crm')" id="subtab-btn-crm" class="admin-subtab-btn px-5 py-2.5 rounded-t-xl font-semibold text-sm bg-white text-muted hover:text-charcoal transition whitespace-nowrap">
+                <i class="fa-solid fa-users me-1.5"></i><span data-i18n="tab.crm"></span>
+            </button>
+            <button onclick="switchAdminSubTab('products')" id="subtab-btn-products" class="admin-subtab-btn px-5 py-2.5 rounded-t-xl font-semibold text-sm bg-white text-muted hover:text-charcoal transition whitespace-nowrap">
+                <i class="fa-solid fa-box-open me-1.5"></i><span data-i18n="tab.products"></span>
+            </button>
+            <button onclick="switchAdminSubTab('health')" id="subtab-btn-health" class="admin-subtab-btn px-5 py-2.5 rounded-t-xl font-semibold text-sm bg-white text-muted hover:text-charcoal transition whitespace-nowrap"><i class="fa-solid fa-heart-pulse me-1"></i><span data-i18n="health.title"></span></button>
+        </div>
+
+        <!-- SUB TAB 1: APPOINTMENTS -->
+        <div id="admin-subtab-health" class="admin-subtab-content hidden space-y-4">
+<div class="bg-white rounded-3xl p-5 border border-roseGold/20">
+<div class="flex items-center justify-between gap-3 mb-4"><h2 class="font-serif text-xl font-bold" data-i18n="health.title"></h2><button onclick="refreshSystemHealth()" class="px-4 py-2 rounded-xl bg-sand text-charcoal text-sm font-semibold" data-i18n="health.refresh"></button></div>
+<div id="system-health-data" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" aria-live="polite"></div></div></div>
+        <div id="admin-subtab-appointments" class="admin-subtab-content space-y-4">
+            <section class="bg-white rounded-3xl p-4 sm:p-6 border border-roseGold/25 shadow-sm" aria-labelledby="manual-heading">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="shrink-0 w-10 h-10 rounded-xl bg-roseGold/10 text-roseDark flex items-center justify-center"><i class="fa-solid fa-calendar-plus" aria-hidden="true"></i></span>
+                    <div class="min-w-0"><h3 id="manual-heading" class="font-bold text-lg text-charcoal" data-i18n="manual.title"></h3><p class="text-xs text-muted" data-i18n="manual.subtitle"></p></div>
+                </div>
+                <form id="manual-form" onsubmit="submitManualAppointment(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="min-w-0"><span class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="manual.name"></span><input id="manual-name" type="text" maxlength="150" autocomplete="off" required class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40"></label>
+                        <label class="min-w-0"><span class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="manual.phone"></span><input id="manual-phone" type="tel" inputmode="tel" dir="ltr" maxlength="25" autocomplete="off" required class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40" placeholder="050 123 4567"></label>
+                    </div>
+                    <label class="block"><span class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="manual.service"></span>
+                        <select id="manual-service" required onchange="refreshManualTimes()" class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40"><option value="" data-i18n="manual.choose"></option></select>
+                    </label>
+                    <p id="manual-summary" class="hidden rounded-xl bg-cream px-3 py-2 text-sm font-medium text-roseDark" role="status"></p>
+                    <label id="manual-regions-wrap" class="hidden block"><span class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="manual.regions"></span><select id="manual-regions" onchange="refreshManualTimes()" disabled class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
+                    <div id="manual-custom-fields" class="hidden rounded-2xl border border-roseGold/20 bg-cream/60 p-3 space-y-3">
+                        <label class="block"><span class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="manual.customName"></span><input id="manual-custom-name" type="text" maxlength="120" disabled class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40"></label>
+                        <p class="text-xs text-muted" data-i18n="manual.languageNote"></p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <label class="min-w-0"><span class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="manual.price"></span><input id="manual-price" type="number" min="0" max="100000" step="0.01" inputmode="decimal" dir="ltr" disabled class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40"></label>
+                            <label class="min-w-0"><span class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="manual.duration"></span><input id="manual-duration" type="number" min="5" max="480" step="5" value="60" inputmode="numeric" dir="ltr" onchange="refreshManualTimes()" disabled class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40"></label>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="min-w-0"><span class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="manual.date"></span><input id="manual-date" type="date" dir="ltr" required onchange="refreshManualTimes()" class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40"></label>
+                        <div class="min-w-0"><label class="block text-xs font-semibold text-charcoal mb-1.5" for="manual-time" data-i18n="manual.time"></label><div class="flex gap-2"><select id="manual-time" dir="ltr" required disabled onchange="manualSetBusy()" class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40 flex-1"><option value="" data-i18n="manual.chooseFirst"></option></select><button type="button" onclick="refreshManualTimes()" class="shrink-0 rounded-xl border border-roseGold/25 px-3 text-roseDark" data-i18n-title="manual.refresh" data-i18n-aria="manual.refresh"><i class="fa-solid fa-rotate" aria-hidden="true"></i></button></div></div>
+                    </div>
+                    <p class="text-xs text-muted flex items-center gap-2"><i class="fa-brands fa-whatsapp text-emerald-600" aria-hidden="true"></i><span data-i18n="manual.consent"></span></p>
+                    <button id="manual-submit" type="submit" disabled class="w-full sm:w-auto rounded-xl px-6 py-3 bg-charcoal text-white text-sm font-semibold shadow-sm hover:bg-roseDark transition disabled:opacity-50 disabled:cursor-not-allowed" data-i18n="manual.submit"></button>
+                    <p id="manual-status" role="status" aria-live="polite" class="text-sm font-medium"></p>
+                </form>
+            </section>
+            <div class="bg-white rounded-3xl p-6 border border-roseGold/20 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                    <div>
+                        <h3 class="font-bold text-lg text-charcoal" data-i18n="apt.title"></h3>
+                        <p class="text-xs text-muted" data-i18n="apt.subtitle"></p>
+                    </div>
+                    <span class="text-xs bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-full font-semibold">
+                        <i class="fa-solid fa-robot me-1"></i> <span id="auto-reminder-label"></span>
+                    </span>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-start border-collapse">
+                        <thead>
+                            <tr class="border-b border-sand text-xs uppercase text-muted">
+                                <th class="py-3 px-3 text-start" data-i18n="th.datetime"></th>
+                                <th class="py-3 px-3 text-start" data-i18n="th.client"></th>
+                                <th class="py-3 px-3 text-start" data-i18n="th.service"></th>
+                                <th class="py-3 px-3 text-start" data-i18n="th.note"></th>
+                                <th class="py-3 px-3 text-end" data-i18n="th.actions"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-appointments-tbody" class="divide-y divide-sand text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- SUB TAB 2: SCHEDULE -->
+        <div id="admin-subtab-schedule" class="admin-subtab-content hidden">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-roseGold/20 shadow-sm max-w-3xl">
+                <h3 class="font-bold text-lg text-charcoal mb-1" data-i18n="sched.title"></h3>
+                <p class="text-xs text-muted mb-6" data-i18n="sched.subtitle"></p>
+
+
+
+                <label class="block text-xs font-bold text-charcoal mb-2" data-i18n="sched.days"></label>
+                <div id="admin-days-checkboxes" class="grid grid-cols-1 gap-3 mb-6"></div>
+
+                <button onclick="saveScheduleSettings()" class="px-6 py-3 rounded-full bg-charcoal text-white text-sm font-semibold hover:bg-roseDark transition shadow-sm">
+                    <i class="fa-solid fa-check me-1.5"></i> <span data-i18n="sched.save"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- SUB TAB 3: CRM & CAMPAIGNS -->
+        <div id="admin-subtab-crm" class="admin-subtab-content hidden space-y-6">
+            <div class="grid lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-roseGold/20 shadow-sm space-y-4">
+                    <div class="flex items-center gap-2 text-roseDark font-bold">
+                        <i class="fa-solid fa-bullhorn"></i>
+                        <h3 data-i18n="crm.campaignTitle"></h3>
+                    </div>
+                    <p class="text-xs text-muted" data-i18n="crm.campaignText"></p>
+
+                    <div>
+                        <label class="block text-xs font-bold text-charcoal mb-1" data-i18n="crm.channel"></label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="campaign-channel" value="whatsapp" checked class="peer sr-only">
+                                <div class="p-2.5 rounded-xl border border-roseGold/30 text-center text-xs font-bold peer-checked:bg-emerald-50 peer-checked:border-whatsapp peer-checked:text-emerald-800 transition">
+                                    <i class="fa-brands fa-whatsapp text-whatsapp me-1"></i> <span data-i18n="crm.whatsapp"></span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="campaign-channel" value="email" class="peer sr-only">
+                                <div class="p-2.5 rounded-xl border border-roseGold/30 text-center text-xs font-bold peer-checked:bg-roseGold/15 peer-checked:border-roseGold peer-checked:text-charcoal transition">
+                                    <i class="fa-regular fa-envelope text-roseDark me-1"></i> <span data-i18n="crm.email"></span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-charcoal mb-1" data-i18n="campaign.service"></label>
+                        <input type="text" id="campaign-title" maxlength="120" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-roseGold/25 text-sm">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-charcoal mb-1" id="campaign-message-label"></label>
+                        <textarea id="campaign-message" maxlength="200" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-roseGold/25 text-sm"></textarea>
+                    </div>
+
+                    <div><label for="campaign-expiry" class="block text-xs font-bold text-charcoal mb-1" data-i18n="campaign.expiry"></label><input id="campaign-expiry" type="date" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-roseGold/25 text-sm"></div>
+                    <p id="campaign-cost" aria-live="polite" class="text-sm font-semibold text-charcoal"></p>
+                    <p class="text-xs text-muted" data-i18n="campaign.disabled"></p>
+                    <div id="campaign-preview" dir="rtl" class="hidden whitespace-pre-wrap rounded-xl bg-emerald-50 p-4 text-sm"></div>
+                    <button onclick="sendBulkCampaign()" class="w-full py-3 rounded-full bg-charcoal text-white text-sm font-semibold hover:bg-roseDark transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span id="campaign-send-label"></span>
+                    </button>
+
+                    <button id="campaign-save" disabled onclick="saveCampaignDraft()" class="w-full py-3 rounded-full bg-charcoal text-white text-sm font-semibold disabled:opacity-40" data-i18n="campaign.save"></button>
+                    <div class="border-t border-sand pt-4"><h3 class="font-bold text-charcoal mb-2" data-i18n="campaign.history"></h3><div id="campaign-history" class="space-y-2"></div></div>
+                    <!-- Integration status (settings live in config.js, never in the browser UI) -->
+                    <div class="pt-4 border-t border-sand">
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-2" data-i18n="integ.title"></label>
+                        <ul id="integration-status" class="space-y-1.5 text-xs"></ul>
+                        <p class="text-[11px] text-muted mt-2" data-i18n="integ.hint"></p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 border border-roseGold/20 shadow-sm">
+                    <div class="flex items-center justify-between gap-3 mb-4">
+                        <div>
+                            <h3 class="font-bold text-lg text-charcoal" data-i18n="crm.dbTitle"></h3>
+                            <p class="text-xs text-muted" data-i18n="crm.dbText"></p>
+                        </div>
+                        <button onclick="exportCustomersCSV()" class="px-3.5 py-2 rounded-xl bg-sand text-charcoal text-xs font-semibold hover:bg-roseGold/20 transition whitespace-nowrap">
+                            <i class="fa-solid fa-file-excel text-emerald-700 me-1"></i> <span data-i18n="crm.export"></span>
+                        </button>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-start border-collapse">
+                            <thead>
+                                <tr class="border-b border-sand text-xs uppercase text-muted">
+                                    <th class="py-3 px-2 text-start" data-i18n="th.name"></th>
+                                    <th class="py-3 px-2 text-start" data-i18n="th.phone"></th>
+                                    <th class="py-3 px-2 text-start" data-i18n="th.email"></th>
+                                    <th class="py-3 px-2 text-start" data-i18n="th.visits"></th>
+                                    <th class="py-3 px-2 text-start" data-i18n="th.lang"></th>
+                                    <th class="py-3 px-2 text-start" data-i18n="th.consent"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-customers-tbody" class="divide-y divide-sand text-sm"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SUB TAB 4: PRODUCTS & ORDERS -->
+        <div id="admin-subtab-products" class="admin-subtab-content hidden space-y-6">
+            <div class="grid lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-4 bg-white rounded-3xl p-6 border border-roseGold/20 shadow-sm h-fit">
+                    <h3 class="font-bold text-lg text-charcoal mb-1" data-i18n="prod.addTitle"></h3>
+                    <p class="text-xs text-muted mb-4" data-i18n="prod.addText"></p>
+                    <form onsubmit="handleAddProduct(event)" class="space-y-3">
+                        <div>
+                            <label for="new-prod-name-he" class="block text-xs font-bold mb-1" data-i18n="prod.nameHe"></label>
+                            <input type="text" id="new-prod-name-he" required dir="rtl" data-i18n-placeholder="prod.namePh" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-roseGold/25 text-sm">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label for="new-prod-name-en" class="block text-xs font-bold mb-1" data-i18n="prod.nameEn"></label>
+                                <input type="text" id="new-prod-name-en" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-roseGold/25 text-sm">
+                            </div>
+                            <div>
+                                <label for="new-prod-name-tr" class="block text-xs font-bold mb-1" data-i18n="prod.nameTr"></label>
+                                <input type="text" id="new-prod-name-tr" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-roseGold/25 text-sm">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold mb-1" id="new-prod-price-label"></label>
+                            <input type="number" id="new-prod-price" required min="1" placeholder="190" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-roseGold/25 text-sm">
+                        </div>
+                        <div>
+                            <label for="new-prod-desc" class="block text-xs font-bold mb-1" data-i18n="prod.desc"></label>
+                            <textarea id="new-prod-desc" required rows="2" data-i18n-placeholder="prod.descPh" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-roseGold/25 text-sm"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-2.5 rounded-full bg-charcoal text-white text-sm font-semibold hover:bg-roseDark transition" data-i18n="prod.submit"></button>
+                    </form>
+                </div>
+
+                <div class="lg:col-span-8 bg-white rounded-3xl p-6 border border-roseGold/20 shadow-sm">
+                    <h3 class="font-bold text-lg text-charcoal mb-4" data-i18n="prod.ordersTitle"></h3>
+                    <div id="admin-orders-list" class="space-y-3"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+<div id="whatsapp-preview-modal" class="hidden fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-roseGold/20 fade-in space-y-4">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full bg-emerald-100 text-whatsapp flex items-center justify-center text-2xl">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700" data-i18n="wa.fired"></span>
+                    <h3 class="font-bold text-lg text-charcoal" id="wa-modal-title"></h3>
+                </div>
+            </div>
+
+            <div class="bg-[#E7FFDB] border border-emerald-200 rounded-2xl p-4 text-sm text-charcoal relative shadow-xs">
+                <div class="text-[11px] font-bold text-emerald-800 mb-1 flex items-center justify-between gap-2">
+                    <span id="wa-modal-sender"></span>
+                    <span data-i18n="wa.now"></span>
+                </div>
+                <p id="wa-modal-message" class="leading-relaxed whitespace-pre-line text-xs sm:text-sm"></p>
+            </div>
+
+            <p class="text-xs text-muted" id="wa-modal-footer"></p>
+
+            <div class="flex gap-2 pt-2">
+                <a id="wa-direct-link" href="#" target="_blank" rel="noopener" class="flex-1 py-2.5 rounded-full bg-whatsapp text-white text-xs font-bold text-center hover:opacity-90 transition flex items-center justify-center gap-1.5">
+                    <i class="fa-brands fa-whatsapp text-base"></i> <span id="wa-direct-label"></span>
+                </a>
+                <button onclick="closeWhatsAppModal()" class="px-5 py-2.5 rounded-full bg-charcoal text-white text-xs font-semibold hover:bg-roseDark transition" data-i18n="wa.ok"></button>
+            </div>
+        </div>
+    </div>
+
+    
+<!-- Libraries (only used when configured in config.js) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+    <!-- App -->
+    <script src="../assets/js/config.js?v=20261206-series"></script>
+    <script src="../assets/js/i18n.js?v=20261207-pro-v1"></script>
+    <script src="../assets/js/data.js?v=20261207-pro-v1"></script>
+    <script src="../assets/js/notify.js?v=20261201-1"></script>
+    <script src="../assets/js/app.js?v=20261207-pro-v1"></script>
+
+    
+<script src="pro.js?v=1"></script>
+</body></html>
