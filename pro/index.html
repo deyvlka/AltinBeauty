@@ -282,7 +282,7 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="stylesheet" href="pro.css?v=3" data-pro-critical="true" media="print" onload="this.media='all';this.dataset.proStyle='ready'" onerror="this.dataset.proStyle='failed'">
+<link rel="stylesheet" href="pro.css?v=4" data-pro-critical="true" media="print" onload="this.media='all';this.dataset.proStyle='ready'" onerror="this.dataset.proStyle='failed'">
 </head>
 <body class="min-h-screen flex flex-col antialiased">
 <div id="pro-startup" role="status" aria-live="polite">
@@ -579,7 +579,7 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
                 <div class="lg:col-span-4 bg-white rounded-3xl p-6 border border-roseGold/20 shadow-sm h-fit">
                     <h3 class="font-bold text-lg text-charcoal mb-1" data-i18n="prod.addTitle"></h3>
                     <p class="text-xs text-muted mb-4" data-i18n="prod.addText"></p>
-                    <form onsubmit="handleAddProduct(event)" class="space-y-3">
+                    <form id="pro-product-form" onsubmit="handleProProduct(event)" class="space-y-3">
                         <div>
                             <label for="new-prod-name-he" class="block text-xs font-bold mb-1" data-i18n="prod.nameHe"></label>
                             <input type="text" id="new-prod-name-he" required dir="rtl" data-i18n-placeholder="prod.namePh" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-roseGold/25 text-sm">
@@ -602,7 +602,24 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
                             <label for="new-prod-desc" class="block text-xs font-bold mb-1" data-i18n="prod.desc"></label>
                             <textarea id="new-prod-desc" required rows="2" data-i18n-placeholder="prod.descPh" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-roseGold/25 text-sm"></textarea>
                         </div>
-                        <button type="submit" class="w-full py-2.5 rounded-full bg-charcoal text-white text-sm font-semibold hover:bg-roseDark transition" data-i18n="prod.submit"></button>
+                        <section class="pro-photo-section" aria-labelledby="pro-photo-title">
+<h4 id="pro-photo-title" data-photo-text="title"></h4><p class="pro-photo-note" data-photo-text="note"></p>
+<div class="pro-photo-actions">
+<button type="button" id="pro-photo-camera"><i class="fa-solid fa-camera" aria-hidden="true"></i><span data-photo-text="camera"></span></button>
+<button type="button" id="pro-photo-gallery"><i class="fa-regular fa-images" aria-hidden="true"></i><span data-photo-text="gallery"></span></button>
+</div>
+<input type="file" id="pro-camera-input" accept="image/*" capture="environment" hidden>
+<input type="file" id="pro-gallery-input" accept="image/*" hidden>
+<div id="pro-photo-compare" hidden>
+<div class="pro-photo-grid"><figure><img id="pro-photo-original" alt=""><figcaption data-photo-text="original"></figcaption></figure><figure><img id="pro-photo-enhanced" alt=""><figcaption data-photo-text="enhanced"></figcaption></figure></div>
+<div class="pro-photo-options"><button type="button" id="pro-photo-use-enhanced" data-photo-text="useEnhanced"></button><button type="button" id="pro-photo-use-original" data-photo-text="useOriginal"></button></div>
+</div>
+<div id="pro-photo-approved" hidden class="pro-photo-approved"><img id="pro-photo-chosen" alt=""><div><strong data-photo-text="approved"></strong><p data-photo-text="onSave"></p></div></div>
+<button type="button" id="pro-photo-clear" hidden data-photo-text="remove"></button>
+<p id="pro-photo-status" role="status" aria-live="polite"></p>
+</section>
+<button type="submit" id="pro-product-submit" class="w-full py-2.5 rounded-full bg-charcoal text-white text-sm font-semibold hover:bg-roseDark transition" data-i18n="prod.submit"></button>
+<p id="pro-product-status" role="status" aria-live="polite" class="text-sm"></p>
                     </form>
                 </div>
 
@@ -664,4 +681,5 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
 <script defer src="zoom-lock.js?v=1"></script>
 <script defer src="pro.js?v=2"></script>
 <script defer src="contacts.js?v=2"></script>
+<script defer src="product-photo.js?v=1"></script>
 </body></html>
