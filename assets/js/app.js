@@ -1030,6 +1030,22 @@ async function launchCampaign(c,button){
         await Promise.all([refreshCampaignCount(),refreshCampaignHistory()]);
     }
 }
+async function removeCampaign(c,button){
+    const epoch=adminEpoch;
+    if(currentView!=='admin'||button.disabled||!(await DB.isAdmin())||epoch!==adminEpoch||currentView!=='admin')return;
+    if(!confirm(t(c.status==='draft'?'campaign.deleteConfirm':'campaign.archiveConfirm')))return;
+    button.disabled=true;
+    try{
+        const {data,error}=await DB.sb.rpc('admin_campaign_remove',{p_id:c.id});
+        if(error||!['deleted','archived'].includes(data?.status))throw Error();
+        if(epoch!==adminEpoch||currentView!=='admin')return;
+        showToast(t('campaign.removed'));
+        await refreshCampaignHistory();
+    }catch{
+        if(epoch!==adminEpoch||currentView!=='admin')return;
+        showToast(t('campaign.removeError'),'error');button.disabled=false;
+    }
+}
 async function refreshCampaignHistory(){
     const epoch=adminEpoch;
     if(currentView!=='admin')return;
@@ -1057,6 +1073,14 @@ async function refreshCampaignHistory(){
                 launch.textContent=t('campaign.launch')+' ('+c.eligible_pending+')';
                 launch.addEventListener('click',()=>launchCampaign(c,launch));
                 item.append(launch);
+            }
+            if(c.status!=='queued'){
+                const remove=document.createElement('button');
+                remove.type='button';
+                remove.className='inline-flex items-center gap-2 mt-3 px-4 py-2 rounded-xl border border-red-200 text-red-700 bg-white text-sm font-semibold hover:bg-red-50 disabled:opacity-50';
+                remove.textContent=t('campaign.remove');
+                remove.addEventListener('click',()=>removeCampaign(c,remove));
+                item.append(remove);
             }
             out.append(item);
         }
