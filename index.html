@@ -242,6 +242,20 @@ html[lang="tr"] #customer-view .ab-facebook-follow strong>[lang="tr"],html[lang=
 #customer-view .ab-instagram-section>.ab-instagram-follow{flex:0 0 auto;width:100%;max-width:350px;padding:14px 16px;gap:12px}
 }
 </style>
+<style id="ab-google-review">
+#customer-view .ab-google-label>span{display:none}
+html[lang="tr"] #customer-view .ab-google-label>[lang="tr"],html[lang="en"] #customer-view .ab-google-label>[lang="en"],html[lang="he"] #customer-view .ab-google-label>[lang="he"]{display:inline}
+#customer-view .ab-google-review-cta{display:flex;flex-direction:column;align-items:center;gap:12px;margin:26px auto 0;padding:0 12px;text-align:center}
+#customer-view .ab-google-review-cta p{color:#594332;font-size:14px;margin:0}
+#customer-view .ab-google-review-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:13px 22px;min-height:48px;max-width:100%;border:1px solid #b69a73;border-radius:14px;background:#79532f;color:#fffdf9;font-weight:700;font-size:14px;line-height:1.4;text-decoration:none;box-shadow:0 8px 22px #805b3b24;transition:background .2s,transform .2s}
+#customer-view .ab-google-review-btn>.fa-google{font-size:21px;flex-shrink:0}
+#customer-view .ab-google-review-btn>.fa-arrow-up-right-from-square{font-size:12px;flex-shrink:0}
+#customer-view .ab-google-follow>.fa-google{font-size:30px;width:32px;text-align:center;flex-shrink:0}
+#customer-view .ab-google-review-btn:focus-visible,#customer-view .ab-google-follow:focus-visible{outline:2px solid #926d47;outline-offset:3px}
+@media(hover:hover){#customer-view .ab-google-review-btn:hover{background:#604226;transform:translateY(-2px)}}
+@media(max-width:767px){#customer-view .ab-google-review-btn{width:100%;max-width:350px}#customer-view .ab-google-review-cta{margin-top:20px}}
+@media(prefers-reduced-motion:reduce){#customer-view .ab-google-review-btn{transition:none;transform:none!important}}
+</style>
 <style id="ab-december-campaign">
 .ab-campaign{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(105deg,#302722 0%,#503827 48%,#302722 100%);color:#fff1dc;text-align:center;padding:6px 12px;font-size:12px;line-height:1.35;font-weight:600;letter-spacing:.025em;box-shadow:inset 0 -1px 0 #d5b27b80}
 .ab-campaign:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#f7d9a52b 49%,transparent 63%);transform:translateX(-110%);animation:ab-campaign-shine 5.5s ease-in-out infinite}
@@ -581,13 +595,14 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
                 <div class="ab-review-grid"><article class="ab-review-card"><div class="ab-review-top"><span class="ab-review-stars" aria-hidden="true">★★★★★</span><i class="fa-solid fa-quote-right" aria-hidden="true"></i></div><p data-i18n="reviews.one"></p><div class="ab-review-person"><span class="ab-review-avatar"><i class="fa-regular fa-user" aria-hidden="true"></i></span><span>ויקי</span></div></article>
 <article class="ab-review-card"><div class="ab-review-top"><span class="ab-review-stars" aria-hidden="true">★★★★★</span><i class="fa-solid fa-quote-right" aria-hidden="true"></i></div><p data-i18n="reviews.two"></p><div class="ab-review-person"><span class="ab-review-avatar"><i class="fa-regular fa-user" aria-hidden="true"></i></span><span>קרן</span></div></article>
 <article class="ab-review-card"><div class="ab-review-top"><span class="ab-review-stars" aria-hidden="true">★★★★★</span><i class="fa-solid fa-quote-right" aria-hidden="true"></i></div><p data-i18n="reviews.three"></p><div class="ab-review-person"><span class="ab-review-avatar"><i class="fa-regular fa-user" aria-hidden="true"></i></span><span>ליסה</span></div></article></div>
+                <div class="ab-google-review-cta"><p><span class="ab-google-label"><span lang="tr">Deneyiminizi bizimle paylaşın.</span><span lang="en">Share your experience with us.</span><span lang="he">שתפו אותנו בחוויה שלכם.</span></span></p><a class="ab-google-review-btn" href="https://g.page/r/CQRhxF2vjK1GEBM/review" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-google" aria-hidden="true"></i><span class="ab-google-label"><span lang="tr">Google'da yorum yapın</span><span lang="en">Leave a Google review</span><span lang="he">כתבו ביקורת בגוגל</span></span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
             </div>
         </section>
 
         <section class="ab-contact-banner"><div class="ab-contact-inner"><div><span class="ab-contact-kicker">ALTIN BEAUTY</span><h2 data-i18n="hero.titleAccent"></h2><p data-biz="about"></p></div><a href="#randevu-bolumu"><i class="fa-regular fa-calendar-check"></i><span data-i18n="hero.ctaBook"></span></a></div></section>
 
         <!-- ABOUT / FOOTER -->
-        <section class="ab-instagram-section"><a data-biz="instagram" href="https://www.instagram.com/z.altinbeauty/" target="_blank" rel="noopener noreferrer" class="ab-instagram-follow"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span><strong data-i18n="social.instagram"></strong><small dir="ltr">@z.altinbeauty</small></span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a href="https://www.facebook.com/z.altinbeauty/" target="_blank" rel="noopener noreferrer" class="ab-instagram-follow ab-facebook-follow"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i><span><strong><span lang="tr">Facebook'ta bizi takip edin</span><span lang="en">Follow us on Facebook</span><span lang="he">עקבו אחרינו בפייסבוק</span></strong><small dir="ltr">@z.altinbeauty</small></span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></section>
+        <section class="ab-instagram-section"><a data-biz="instagram" href="https://www.instagram.com/z.altinbeauty/" target="_blank" rel="noopener noreferrer" class="ab-instagram-follow"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span><strong data-i18n="social.instagram"></strong><small dir="ltr">@z.altinbeauty</small></span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a href="https://www.facebook.com/z.altinbeauty/" target="_blank" rel="noopener noreferrer" class="ab-instagram-follow ab-facebook-follow"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i><span><strong><span lang="tr">Facebook'ta bizi takip edin</span><span lang="en">Follow us on Facebook</span><span lang="he">עקבו אחרינו בפייסבוק</span></strong><small dir="ltr">@z.altinbeauty</small></span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a href="https://g.page/r/CQRhxF2vjK1GEBM/review" target="_blank" rel="noopener noreferrer" class="ab-instagram-follow ab-google-follow"><i class="fa-brands fa-google" aria-hidden="true"></i><span><strong><span class="ab-google-label"><span lang="tr">Google'da yorum yapın</span><span lang="en">Leave a Google review</span><span lang="he">כתבו ביקורת בגוגל</span></span></strong><small>Google Reviews</small></span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></section>
         <footer id="hakkimizda-bolumu" class="bg-charcoal text-cream/80 py-12">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8 text-sm">
                 <div>
