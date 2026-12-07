@@ -715,7 +715,7 @@ function manualRenderSelection(){
     const {id,custom,srv,regions,duration}=manualSelection();
     manualEl('custom-fields').classList.toggle('hidden',!custom);
     for(const key of ['custom-name','price','duration']){
-        const el=manualEl(key);el.disabled=!custom;el.required=custom;
+        const el=manualEl(key);el.disabled=!custom;el.required=custom&&key!=='price';
     }
     manualEl('regions-wrap').classList.toggle('hidden',!srv?.hasElectrolysis);
     manualEl('regions').disabled=!srv?.hasElectrolysis;
@@ -897,7 +897,7 @@ async function renderAdminDashboard() {
                     </td>
                     <td class="py-3.5 px-3">
                         <span class="font-medium text-roseDark">${esc((apt.serviceIds?.length > 1 || apt.serviceId==='electrolysis') ? apt.serviceName : (srv ? L(srv.name) : apt.serviceName))}</span>
-                        <span class="block text-xs text-muted">${money(apt.price)}</span>
+                        <span class="block text-xs text-muted">${apt.price==null?"":money(apt.price)}</span>
                     </td>
                     <td class="py-3.5 px-3 text-xs text-muted">${esc(apt.note || '-')}</td>
                     <td class="py-3.5 px-3 text-end whitespace-nowrap">
