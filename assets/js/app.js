@@ -788,19 +788,28 @@ async function submitManualAppointment(e){
     if(custom){p.custom_service_name=manualEl('custom-name').value.trim();p.custom_price=manualEl('price').value;p.custom_duration=manualEl('duration').value;}
     if(!p.time||!id)return;
     manualSaving=true;manualSetBusy();manualSetStatus('');
+    let saved=false;
     try{
         if(!(await DB.isAdmin())||epoch!==adminEpoch||currentView!=='admin')throw Error('ADMIN_REQUIRED');
         const {data,error}=await DB.sb.rpc('admin_create_manual_appointment',{p});
         if(error)throw error;
         if(!data)throw Error('UNKNOWN_RESULT');
+        saved=true;
         if(epoch!==adminEpoch||currentView!=='admin')return;
         form.reset();manualDateLimits();manualRenderSelection();
         manualEl('time').replaceChildren(manualOption('',t('manual.chooseFirst')));manualEl('time').disabled=true;
         manualSetStatus(t('manual.success'));showToast(t('manual.success'));
         await renderAdminDashboard();
-        await refreshBookedSlots();renderBookingSection();
+        if(!PRO_MODE){await refreshBookedSlots();renderBookingSection();}
     }catch(err){
         if(epoch!==adminEpoch||currentView!=='admin')return;
+        if(saved){
+            // The database already committed; a display refresh is not a booking failure.
+            console.error('Post-booking UI refresh failed',err);
+            manualSetStatus(t('manual.success'));
+            showToast(({tr:'Randevu kaydedildi. Listeyi güncellemek için ekranı yenileyin.',en:'Appointment saved. Refresh the screen to update the list.',he:'התור נשמר. רעננו את המסך לעדכון הרשימה.'})[lang]||'Appointment saved. Refresh the screen to update the list.');
+            return;
+        }
         const message=String(err?.message||'');
         let key='manual.uncertain';
         if(err?.code==='23505'||/SLOT_TAKEN/.test(message))key='toast.slotTaken';
