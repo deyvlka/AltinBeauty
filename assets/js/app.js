@@ -29,6 +29,25 @@ let showAllBookingTimes = false;
 let cart = [];
 let currentView = 'customer';
 let adminData = { appointments: [], customers: [], orders: [] };
+let adminEpoch = 0, adminRenderGeneration = 0;
+function clearAdminData() {
+    adminEpoch++;
+    adminRenderGeneration++;
+    adminData = { appointments: [], customers: [], orders: [] };
+    campaignDraftPreview = null;
+    for (const id of ['admin-appointments-tbody','admin-customers-tbody','admin-orders-list','system-health-data','campaign-history','campaign-preview','campaign-cost','stat-appointments','stat-customers','stat-customers-sub','stat-orders','stat-revenue']) {
+        document.getElementById(id)?.replaceChildren();
+    }
+    const save=document.getElementById('campaign-save');
+    if(save)save.disabled=true;
+    for(const id of ['campaign-title','campaign-message','campaign-expiry']) {
+        const field=document.getElementById(id);
+        if(field)field.value='';
+    }
+    closeWhatsAppModal();
+    for(const id of ['wa-modal-message','wa-modal-footer','wa-modal-title','wa-direct-label']) document.getElementById(id)?.replaceChildren();
+    document.getElementById('wa-direct-link')?.removeAttribute('href');
+}
 
 /* ------------------------------ HELPERS ------------------------------ */
 function detectLang() {
@@ -162,6 +181,7 @@ function renderAll() {
 /* --------------------------- VIEW SWITCH ----------------------------- */
 async function switchMainTab(tab) {
     if (tab === 'admin' && !(await DB.isAdmin())) { openLoginModal(); return; }
+    if (tab === 'customer' && currentView === 'admin') clearAdminData();
     currentView = tab;
     const customerView = document.getElementById('customer-view');
     const adminView = document.getElementById('admin-view');
@@ -240,7 +260,11 @@ async function handleAdminLogin(e) {
         document.getElementById('login-error').classList.remove('hidden');
     }
 }
-async function adminLogout() { await DB.logout(); switchMainTab('customer'); }
+async function adminLogout() {
+    void switchMainTab('customer');
+    try { await DB.logout(); }
+    catch { showToast(t('toast.error'), 'error'); }
+}
 
 /* ----------------------------- BOOKING ------------------------------- */
 async function refreshBookedSlots() {
@@ -591,6 +615,8 @@ async function handleCheckout(e) {
 
 /* ------------------------------ ADMIN -------------------------------- */
 async function renderAdminDashboard() {
+    if (currentView !== 'admin') return;
+    const generation=++adminRenderGeneration;
     const isDemo = DB.mode === 'local';
     document.getElementById('demo-banner').classList.toggle('hidden', !isDemo);
     document.getElementById('btn-reset-demo').classList.toggle('hidden', !isDemo);
@@ -598,8 +624,13 @@ async function renderAdminDashboard() {
 
     try {
         const [appointments, customers, orders] = await Promise.all([DB.getAppointments(), DB.getCustomers(), DB.getOrders()]);
+        if (generation !== adminRenderGeneration || currentView !== 'admin') return;
         adminData = { appointments, customers, orders };
-    } catch (e) { console.error(e); showToast(t('toast.error'), 'error'); }
+    } catch (e) {
+        if (generation !== adminRenderGeneration || currentView !== 'admin') return;
+        clearAdminData();
+        console.error(e); showToast(t('toast.error'), 'error'); return;
+    }
     const { appointments, customers, orders } = adminData;
 
     // Stats
@@ -808,11 +839,14 @@ async function saveCampaignDraft() {
     } catch {showToast(t('campaign.saveError'),'error');b.disabled=false;}
 }
 async function refreshCampaignHistory(){
+    const epoch=adminEpoch;
+    if(currentView!=='admin')return;
     const out=document.getElementById('campaign-history');
     out.textContent='…';
     try{
         if(DB.mode!=='supabase'||!(await DB.isAdmin()))throw Error();
         const {data,error}=await DB.sb.rpc('admin_campaign_history');
+        if(epoch!==adminEpoch||currentView!=='admin')return;
         if(error||!Array.isArray(data))throw Error();
         out.replaceChildren();
         if(!data.length)out.textContent=t('campaign.empty');
@@ -821,7 +855,7 @@ async function refreshCampaignHistory(){
             item.textContent=c.service_label+' — '+c.offer+'\n'+c.expires_on+' · '+t('campaign.'+c.status)+'\n'+['recipients','accepted','delivered','read','failed'].map(k=>t('campaign.'+k)+': '+c[k]).join(' · ');
             out.append(item);
         }
-    }catch{out.textContent=t('toast.error');}
+    }catch{if(epoch===adminEpoch&&currentView==='admin')out.textContent=t('toast.error');}
 }
 
 async function handleAddProduct(e) {
@@ -844,8 +878,14 @@ async function handleAddProduct(e) {
     } catch (err) { console.error(err); showToast(t('toast.error'), 'error'); }
 }
 
-function exportCustomersCSV() {
-    const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+async function exportCustomersCSV() {
+    const epoch=adminEpoch;
+    if(currentView!=='admin'||!(await DB.isAdmin())||epoch!==adminEpoch||currentView!=='admin')return;
+    const q = v => {
+        let value=String(v ?? '');
+        if(/^[\s\uFEFF]*[=+\-@\t\r\n]/u.test(value)||/^[\t\r\n]/.test(value))value="'"+value;
+        return '"'+value.replace(/"/g,'""')+'"';
+    };
     let csv = '﻿' + [t('th.name'), t('th.phone'), t('th.email'), t('th.visits'), t('th.lang'), t('th.consent')].map(q).join(',') + '\n';
     adminData.customers.forEach(c => {
         csv += [c.name, c.phone, c.email, c.visits, c.lang, c.consentMarketing ? '✓' : ''].map(q).join(',') + '\n';
@@ -855,6 +895,7 @@ function exportCustomersCSV() {
     link.href = URL.createObjectURL(blob);
     link.download = 'clients.csv';
     link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),1000);
     showToast(t('toast.exported'));
 }
 
@@ -882,6 +923,12 @@ window.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('booking-submit').disabled = true;
     try {
         await DB.init();
+        if(DB.sb)DB.sb.auth.onAuthStateChange(event=>{
+            if(event==='SIGNED_OUT'&&currentView==='admin'){
+                clearAdminData();
+                setTimeout(()=>{if(currentView==='admin')void switchMainTab('customer');},0);
+            }
+        });
         const productsTask = DB.getProducts().then(items => { products = items; renderAll(); }).catch(e => console.error(e));
         settings = await DB.getSettings();
         settingsReady = true;
