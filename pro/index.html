@@ -46,7 +46,7 @@
     <link rel="preload" as="script" href="../assets/js/config.js?v=20261206-series">
     <link rel="preload" as="script" href="../assets/js/i18n.js?v=20261207-pro-v1">
     <link rel="preload" as="script" href="../assets/js/data.js?v=20261207-pro-v1">
-    <link rel="preload" as="script" href="../assets/js/app.js?v=20261207-multi-service-v1">
+    <link rel="preload" as="script" href="../assets/js/app.js?v=20261207-multi-service-v2">
     <link rel="preload" as="script" href="startup.js?v=2">
     <!-- Tailwind CSS -->
     <script defer src="https://cdn.tailwindcss.com"></script>
@@ -419,9 +419,9 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
                     <div class="pro-contact-actions"><button type="button" id="pro-contact-pick"><i class="fa-regular fa-address-book" aria-hidden="true"></i><span data-contact-text="device"></span></button><button type="button" id="pro-customer-pick"><i class="fa-solid fa-users" aria-hidden="true"></i><span data-contact-text="registered"></span></button></div>
                     <p id="pro-contact-hint" hidden role="status" class="pro-contact-hint"></p>
                     <div id="pro-contact-results" hidden class="pro-contact-results"><div class="pro-contact-head"><strong id="pro-contact-title"></strong><button id="pro-contact-close" type="button" aria-label="Close">✕</button></div><input id="pro-contact-search" type="search" autocomplete="off" aria-label="Search" hidden><div id="pro-contact-list"></div></div>
-                    <label class="block"><span class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="manual.service"></span>
+                    <div class="block"><span class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="manual.service"></span>
                         <div id="manual-service-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3"></div><select id="manual-service" onchange="manualChooseCustom()" class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40"><option value="" data-i18n="manual.choose"></option></select>
-                    </label>
+                    </div>
                     <p id="manual-summary" class="hidden rounded-xl bg-cream px-3 py-2 text-sm font-medium text-roseDark" role="status"></p>
                     <label id="manual-regions-wrap" class="hidden block"><span class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="manual.regions"></span><select id="manual-regions" onchange="refreshManualTimes()" disabled class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
                     <div id="manual-custom-fields" class="hidden rounded-2xl border border-roseGold/20 bg-cream/60 p-3 space-y-3">
@@ -678,7 +678,7 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
     <script defer src="../assets/js/i18n.js?v=20261207-pro-v1"></script>
     <script defer src="../assets/js/data.js?v=20261207-pro-v1"></script>
     <script defer src="../assets/js/notify.js?v=20261201-1"></script>
-    <script defer src="../assets/js/app.js?v=20261207-multi-service-v1"></script>
+    <script defer src="../assets/js/app.js?v=20261207-multi-service-v2"></script>
 
     
 <script defer src="startup.js?v=2"></script>

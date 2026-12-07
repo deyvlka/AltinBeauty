@@ -19,7 +19,7 @@ let availabilityRequest = 0;
 let availabilityLoading = false;
 let initialCalendarReady = false;
 let settingsReady = false;
-let selectedServiceIds = [CFG.services[0].id];
+let selectedServiceIds = [];
 let electrolysisRegions=1;
 function setElectrolysisRegions(n){electrolysisRegions=Number(n);selectedTime=null;renderBookingSection();}
 async function setNeedlePaid(el){try{const {error}=await DB.sb.rpc('admin_set_needle_paid',{p_phone:el.dataset.phone,p_paid:el.checked});if(error)throw error;await renderAdminDashboard();}catch(e){el.checked=!el.checked;showToast(t('toast.error'),'error');}}
@@ -348,7 +348,7 @@ function renderBookingSection() {
     document.getElementById('service-selection-grid').innerHTML = CFG.services.map(srv => {
         const isSelected = selectedServiceIds.includes(srv.id);
         return `
-            <div onclick="selectService(this.dataset.serviceId)" data-service-id="${esc(srv.id)}" class="cursor-pointer p-4 rounded-2xl border transition flex items-center justify-between ${isSelected ? 'bg-roseGold/10 border-roseGold shadow-xs' : 'bg-cream/60 border-roseGold/15 hover:border-roseGold/50'}">
+            <button type="button" aria-pressed="${isSelected}" onclick="selectService(this.dataset.serviceId)" data-service-id="${esc(srv.id)}" class="cursor-pointer p-4 rounded-2xl border transition flex items-center justify-between ${isSelected ? 'bg-roseGold/10 border-roseGold shadow-xs' : 'bg-cream/60 border-roseGold/15 hover:border-roseGold/50'}">
                 <div class="flex items-center gap-3">
                     <div class="w-9 h-9 shrink-0 rounded-xl ${isSelected ? 'bg-roseGold text-white' : 'bg-white text-roseGold'} flex items-center justify-center text-sm border border-roseGold/20">
                         <i class="fa-solid ${esc(srv.icon)}"></i>
@@ -359,7 +359,7 @@ function renderBookingSection() {
                     </div>
                 </div>
                 <div class="font-bold text-sm text-roseDark whitespace-nowrap ms-2">${money(srv.price)}${srv.sessions ? `<div class="text-[10px] font-normal text-muted">${esc(t('service.perSession'))}</div>` : ''}</div>
-            </div>`;
+            </button>`;
     }).join('');
 
     const regionBox=document.getElementById('electrolysis-options');
@@ -720,14 +720,14 @@ function manualRenderSelection(){
     manualEl('regions-wrap').classList.toggle('hidden',!srv?.hasElectrolysis);
     manualEl('regions').disabled=!srv?.hasElectrolysis;
     const summary=manualEl('summary');
-    summary.textContent=srv?money(srv.price)+' · '+duration+' '+t('manual.duration')+(srv.hasElectrolysis?' · '+t('manual.needle'):''):'';
+    summary.textContent=srv?L(srv.name)+' · '+money(srv.price)+' · '+duration+' '+t('manual.duration')+(srv.hasElectrolysis?' · '+t('manual.needle'):''):'';
     summary.classList.toggle('hidden',!srv);
 }
 function manualRenderCatalog(){
     if(!manualEl('form'))return;
     const select=manualEl('service'),old=select.value,list=manualEl('service-list');
     const checked=new Set([...list.querySelectorAll('input:checked')].map(x=>x.value));
-    select.replaceChildren(manualOption('',t('manual.choose')),manualOption('__manual__',t('manual.custom')));
+    select.replaceChildren(manualOption('',({tr:'Özel hizmet ekle (isteğe bağlı)',en:'Custom service (optional)',he:'טיפול מותאם אישית (לא חובה)'})[lang]),manualOption('__manual__',t('manual.custom')));
     select.value=old==='__manual__'?old:'';
     list.replaceChildren();
     for(const srv of manualCatalog||[]){
@@ -777,7 +777,7 @@ async function refreshManualTimes(){
     manualDateLimits();manualRenderSelection();
     const time=manualEl('time'),old=time.value,date=manualEl('date').value,{id,duration}=manualSelection();
     time.disabled=true;time.replaceChildren(manualOption('',t('manual.chooseFirst')));manualSetBusy();
-    if(!id||!date||!Number.isInteger(duration)||duration<5||duration>480||duration%5)return;
+    if(!id||!date||!Number.isInteger(duration)||duration<5||(manualSelection().custom&&duration>480)||duration%5)return;
     time.replaceChildren(manualOption('',t('manual.loading')));
     try{
         const [freshSettings,slots]=await Promise.all([DB.getSettings(),DB.getBookedSlots(date)]);
