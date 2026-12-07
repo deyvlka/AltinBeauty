@@ -149,7 +149,7 @@
       if (!(await this.isAdmin())) { await this.sb.auth.signOut(); throw new Error('ADMIN_REQUIRED'); }
       return true;
     },
-    async logout() { await this.sb.auth.signOut(); },
+    async logout() { const {error}=await this.sb.auth.signOut(); if(error)throw error; },
 
     async getSettings() {
       const early = window.earlyScheduleRequest;
