@@ -5,7 +5,7 @@ const labels={tr:{device:'Rehberden seç',registered:'Kayıtlı müşteri',ios:'
 const words=()=>labels[document.documentElement.lang]||labels.tr;
 let mode='',options=[],hintKey='',generation=0;
 function active(){return !panel.hidden&&currentView==='admin'&&panel.dataset.screen==='new';}
-function normalize(raw){const s=String(raw||'').trim().replace(/[\s().-]/g,'');return /^\+?\d{8,15}$/.test(s)?s:'';}
+function normalize(raw){const s=String(raw||'').trim().replace(/[\s().-]/g,'');if(/^05\d{8}$/.test(s))return '+972'+s.slice(1);if(/^5\d{8}$/.test(s)||/^\+54\d{7}$/.test(s))return '+972'+s.replace(/^\+/,'');if(/^00972\d{9}$/.test(s))return '+'+s.slice(2);return /^\+?\d{8,15}$/.test(s)?s:'';}
 function close(){generation++;mode='';options=[];results.hidden=true;list.replaceChildren();search.value='';search.hidden=true;}
 function showHint(k){hintKey=k;hint.textContent=words()[k];hint.hidden=false;}
 function clearHint(){hintKey='';hint.hidden=true;hint.textContent='';}
