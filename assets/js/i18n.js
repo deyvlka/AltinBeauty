@@ -1084,3 +1084,7 @@ Object.assign(window.I18N.he, {
   "manual.uncertain": "לא ניתן לאשר שמירת תור; בדקו את הרשימה לפני ניסיון נוסף.",
   "manual.summary": "מחיר ומשך"
 });
+
+Object.assign(window.I18N.tr,{"campaign.launch":"Kampanyayı gönder","campaign.launchConfirm":"Bu kampanya {n} izinli müşteriye WhatsApp üzerinden gönderilecek. Meta mesaj ücreti uygulanabilir. Onaylıyor musunuz?","campaign.launched":"Kampanya gönderim kuyruğuna alındı.","campaign.launchError":"Gönderim başlatılamadı. Alıcı izinlerini ve taslağın geçerliliğini kontrol edin."});
+Object.assign(window.I18N.en,{"campaign.launch":"Send campaign","campaign.launchConfirm":"Send this campaign to {n} opted-in customers via WhatsApp? Meta message charges may apply.","campaign.launched":"Campaign queued for sending.","campaign.launchError":"Unable to launch. Check recipient consent and draft validity."});
+Object.assign(window.I18N.he,{"campaign.launch":"שליחת קמפיין","campaign.launchConfirm":"לשלוח את הקמפיין בוואטסאפ ל-{n} לקוחות שהסכימו? ייתכן חיוב על הודעות מטא.","campaign.launched":"הקמפיין נוסף לתור השליחה.","campaign.launchError":"לא ניתן להתחיל בשליחה. בדקו הסכמות לקוחות ותוקף הטיוטה."});
