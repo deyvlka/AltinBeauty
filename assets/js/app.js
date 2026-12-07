@@ -35,6 +35,7 @@ function clearAdminData() {
     adminRenderGeneration++;
     adminData = { appointments: [], customers: [], orders: [] };
     campaignDraftPreview = null;
+    manualReset();
     for (const id of ['admin-appointments-tbody','admin-customers-tbody','admin-orders-list','system-health-data','campaign-history','campaign-preview','campaign-cost','stat-appointments','stat-customers','stat-customers-sub','stat-orders','stat-revenue']) {
         document.getElementById(id)?.replaceChildren();
     }
@@ -237,6 +238,7 @@ async function refreshSystemHealth() {
 }
 function switchAdminSubTab(subtab) {
     if(subtab==='health') refreshSystemHealth();
+    if(subtab==='appointments'){void ensureManualCatalog();}
     document.querySelectorAll('.admin-subtab-content').forEach(el => el.classList.add('hidden'));
     document.getElementById(`admin-subtab-${subtab}`).classList.remove('hidden');
     document.querySelectorAll('.admin-subtab-btn').forEach(btn => {
@@ -616,10 +618,166 @@ async function handleCheckout(e) {
     });
 }
 
+
+/* ----------------------- MANUAL APPOINTMENTS ------------------------- */
+let manualCatalog = null, manualCatalogLoading = false, manualTimeGeneration = 0, manualSaving = false;
+const manualEl = id => document.getElementById('manual-'+id);
+function manualLocalNow(){
+    const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+    const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));
+    return {date:p.year+'-'+p.month+'-'+p.day,minutes:Number(p.hour)*60+Number(p.minute)};
+}
+function manualDateLimits(){
+    const field=manualEl('date');if(!field)return;
+    const today=manualLocalNow().date;
+    const end=new Date(today+'T00:00:00Z');end.setUTCDate(end.getUTCDate()+90);
+    field.min=today;field.max=end.toISOString().slice(0,10);
+    if(!field.value||field.value<field.min||field.value>field.max)field.value=today;
+}
+function manualOption(value,label){const opt=document.createElement('option');opt.value=value;opt.textContent=label;return opt;}
+function manualSetStatus(message,error=false){
+    const el=manualEl('status');if(!el)return;
+    el.textContent=message;el.className='text-sm font-medium '+(error?'text-rose-700':'text-emerald-800');
+}
+function manualSelection(){
+    const id=manualEl('service')?.value||'';
+    const custom=id==='__manual__',srv=manualCatalog?.find(x=>x.id===id);
+    const regions=id==='electrolysis'?Number(manualEl('regions')?.value||1):1;
+    const duration=custom?Number(manualEl('duration')?.value):srv?Number(srv.duration)*regions:0;
+    return {id,custom,srv,regions,duration};
+}
+function manualSetBusy(){
+    const b=manualEl('submit'),time=manualEl('time');
+    if(!b||!time)return;
+    b.disabled=manualSaving||time.disabled||!time.value;
+    b.textContent=t(manualSaving?'manual.saving':'manual.submit');
+}
+function manualRenderSelection(){
+    if(!manualEl('form'))return;
+    const {id,custom,srv,regions,duration}=manualSelection();
+    manualEl('custom-fields').classList.toggle('hidden',!custom);
+    for(const key of ['custom-name','price','duration']){
+        const el=manualEl(key);el.disabled=!custom;el.required=custom;
+    }
+    manualEl('regions-wrap').classList.toggle('hidden',id!=='electrolysis');
+    manualEl('regions').disabled=id!=='electrolysis';
+    const summary=manualEl('summary');
+    summary.textContent=srv?money(Number(srv.price)*regions)+' · '+duration+' '+t('manual.duration')+(id==='electrolysis'?' · '+t('manual.needle'):''):'';
+    summary.classList.toggle('hidden',!srv);
+}
+function manualRenderCatalog(){
+    if(!manualEl('form'))return;
+    const select=manualEl('service'),old=select.value;
+    select.replaceChildren(manualOption('',t('manual.choose')));
+    for(const srv of manualCatalog||[])select.append(manualOption(srv.id,L(srv.name)));
+    select.append(manualOption('__manual__',t('manual.custom')));
+    select.value=[...select.options].some(x=>x.value===old)?old:'';
+    manualRenderSelection();manualSetBusy();
+}
+async function ensureManualCatalog(){
+    const root=manualEl('form');if(!root||!DB.sb||currentView!=='admin')return;
+    manualDateLimits();
+    if(manualCatalog){manualRenderCatalog();return;}
+    if(manualCatalogLoading)return;
+    const epoch=adminEpoch;manualCatalogLoading=true;
+    manualEl('service').disabled=true;
+    try{
+        const {data,error}=await DB.sb.from('services').select('id,name,duration,price').eq('active',true).order('id');
+        if(error||!Array.isArray(data))throw Error();
+        if(epoch!==adminEpoch||currentView!=='admin')return;
+        manualCatalog=data.filter(x=>x.id!=='__manual__');
+        manualRenderCatalog();
+        manualSetStatus('');
+    }catch{
+        if(epoch===adminEpoch&&currentView==='admin'){
+            manualCatalog=null;manualRenderCatalog();manualSetStatus(t('manual.loadError'),true);
+        }
+    }finally{
+        if(epoch===adminEpoch){manualCatalogLoading=false;manualEl('service').disabled=false;}
+    }
+}
+function manualReset(){
+    manualTimeGeneration++;
+    manualCatalog=null;manualCatalogLoading=false;manualSaving=false;
+    const form=manualEl('form');if(!form)return;
+    form.reset();
+    manualEl('service').replaceChildren(manualOption('',t('manual.choose')));
+    manualEl('service').disabled=false;
+    manualEl('time').replaceChildren(manualOption('',t('manual.chooseFirst')));
+    manualEl('time').disabled=true;
+    manualDateLimits();manualRenderSelection();manualSetBusy();manualSetStatus('');
+}
+async function refreshManualTimes(){
+    if(!manualEl('form')||!DB.sb||currentView!=='admin')return;
+    const epoch=adminEpoch,generation=++manualTimeGeneration;
+    manualDateLimits();manualRenderSelection();
+    const time=manualEl('time'),old=time.value,date=manualEl('date').value,{id,duration}=manualSelection();
+    time.disabled=true;time.replaceChildren(manualOption('',t('manual.chooseFirst')));manualSetBusy();
+    if(!id||!date||!Number.isInteger(duration)||duration<5||duration>480||duration%5)return;
+    time.replaceChildren(manualOption('',t('manual.loading')));
+    try{
+        const [freshSettings,slots]=await Promise.all([DB.getSettings(),DB.getBookedSlots(date)]);
+        if(epoch!==adminEpoch||generation!==manualTimeGeneration||currentView!=='admin')return;
+        const day=parseISODate(date).getDay(),hours=freshSettings.dailyHours?.[day]||{start:freshSettings.startHour*60,end:freshSettings.endHour*60};
+        const now=manualLocalNow(),busy=slots.map(x=>{const [h,m]=x.split(':').map(Number);return h*60+m;});
+        const available=[];
+        if(freshSettings.openDays.includes(day)&&date>=now.date){
+            for(let m=Math.ceil(Number(hours.start)/5)*5;m+duration<=Number(hours.end);m+=5){
+                if(date===now.date&&m<=now.minutes)continue;
+                if(busy.some(b=>b>=m&&b<m+duration+5))continue;
+                available.push(hhmm(m));
+            }
+        }
+        time.replaceChildren(manualOption('',available.length?t('manual.time'):t('manual.noTimes')));
+        for(const value of available)time.append(manualOption(value,value));
+        if(available.includes(old))time.value=old;
+        time.disabled=!available.length;manualSetBusy();
+    }catch{
+        if(epoch===adminEpoch&&generation===manualTimeGeneration&&currentView==='admin'){
+            time.replaceChildren(manualOption('',t('calendar.retry')));time.disabled=true;manualSetBusy();
+        }
+    }
+}
+async function submitManualAppointment(e){
+    e.preventDefault();
+    const form=manualEl('form');
+    if(manualSaving||currentView!=='admin'||!DB.sb||!form.reportValidity())return;
+    const epoch=adminEpoch,{id,custom,regions}=manualSelection();
+    const p={customer_name:manualEl('name').value.trim(),phone:manualEl('phone').value.trim(),service_id:id,
+        date:manualEl('date').value,time:manualEl('time').value,whatsapp_consent:manualEl('consent').checked,electrolysis_regions:regions};
+    if(custom){p.custom_service_name=manualEl('custom-name').value.trim();p.custom_price=manualEl('price').value;p.custom_duration=manualEl('duration').value;}
+    if(!p.time||!id)return;
+    manualSaving=true;manualSetBusy();manualSetStatus('');
+    try{
+        if(!(await DB.isAdmin())||epoch!==adminEpoch||currentView!=='admin')throw Error('ADMIN_REQUIRED');
+        const {data,error}=await DB.sb.rpc('admin_create_manual_appointment',{p});
+        if(error)throw error;
+        if(!data)throw Error('UNKNOWN_RESULT');
+        if(epoch!==adminEpoch||currentView!=='admin')return;
+        form.reset();manualDateLimits();manualRenderSelection();
+        manualEl('time').replaceChildren(manualOption('',t('manual.chooseFirst')));manualEl('time').disabled=true;
+        manualSetStatus(t('manual.success'));showToast(t('manual.success'));
+        await renderAdminDashboard();
+        await refreshBookedSlots();renderBookingSection();
+    }catch(err){
+        if(epoch!==adminEpoch||currentView!=='admin')return;
+        const message=String(err?.message||'');
+        let key='manual.uncertain';
+        if(err?.code==='23505'||/SLOT_TAKEN/.test(message))key='toast.slotTaken';
+        else if(/ADMIN_REQUIRED|Forbidden/.test(message)||err?.code==='42501')key='manual.auth';
+        else if(/INVALID_PRICE|INVALID_DURATION/.test(message))key='manual.priceError';
+        else if(/CLOSED|INVALID_DATE/.test(message))key='manual.closed';
+        else if(/INVALID_CUSTOMER|INVALID_SERVICE/.test(message))key='manual.invalid';
+        manualSetStatus(isRateLimited(err)?rateLimitMessage():t(key),true);
+        if(key==='toast.slotTaken')await refreshManualTimes();
+    }finally{if(epoch===adminEpoch){manualSaving=false;manualSetBusy();}}
+}
+
 /* ------------------------------ ADMIN -------------------------------- */
 async function renderAdminDashboard() {
     if (currentView !== 'admin') return;
     const generation=++adminRenderGeneration;
+    void ensureManualCatalog();
     const isDemo = DB.mode === 'local';
     document.getElementById('demo-banner').classList.toggle('hidden', !isDemo);
     document.getElementById('btn-reset-demo').classList.toggle('hidden', !isDemo);
