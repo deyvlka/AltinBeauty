@@ -282,7 +282,7 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="stylesheet" href="pro.css?v=4" data-pro-critical="true" media="print" onload="this.media='all';this.dataset.proStyle='ready'" onerror="this.dataset.proStyle='failed'">
+<link rel="stylesheet" href="pro.css?v=5" data-pro-critical="true" media="print" onload="this.media='all';this.dataset.proStyle='ready'" onerror="this.dataset.proStyle='failed'">
 </head>
 <body class="min-h-screen flex flex-col antialiased">
 <div id="pro-startup" role="status" aria-live="polite">
@@ -613,7 +613,11 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
 <div id="pro-photo-compare" hidden>
 <div class="pro-photo-grid"><figure><img id="pro-photo-original" alt=""><figcaption data-photo-text="original"></figcaption></figure><figure><img id="pro-photo-enhanced" alt=""><figcaption data-photo-text="enhanced"></figcaption></figure></div>
 <div class="pro-photo-options"><button type="button" id="pro-photo-use-enhanced" data-photo-text="useEnhanced"></button><button type="button" id="pro-photo-use-original" data-photo-text="useOriginal"></button></div>
+<div class="pro-studio-controls"><label for="pro-studio-style" data-photo-text="studioStyle"></label><select id="pro-studio-style"><option value="cream" data-photo-text="cream"></option><option value="white" data-photo-text="white"></option><option value="rose" data-photo-text="rose"></option></select><button type="button" id="pro-studio-run" data-photo-text="studioRun"></button><p id="pro-studio-status" role="status" aria-live="polite"></p></div>
+<div id="pro-studio-result" hidden><figure><img id="pro-photo-studio" alt=""><figcaption data-photo-text="studioResult"></figcaption></figure><button type="button" id="pro-photo-use-studio" data-photo-text="useStudio"></button></div>
+<p class="pro-photo-note" data-photo-text="tapPreview"></p>
 </div>
+<dialog id="pro-photo-lightbox" aria-labelledby="pro-lightbox-title"><div class="pro-lightbox-header"><strong id="pro-lightbox-title"></strong><button id="pro-lightbox-close" type="button" data-photo-text="closePreview"></button></div><div class="pro-lightbox-tabs"><button type="button" data-preview="original" data-photo-text="original"></button><button type="button" data-preview="enhanced" data-photo-text="enhanced"></button><button type="button" data-preview="studio" data-photo-text="studioResult"></button></div><div class="pro-lightbox-scroll" id="pro-lightbox-scroll"><img id="pro-lightbox-image" alt=""></div><div class="pro-lightbox-zoom"><label for="pro-lightbox-scale" data-photo-text="zoom"></label><input id="pro-lightbox-scale" type="range" min="100" max="300" step="25" value="100"></div></dialog>
 <div id="pro-photo-approved" hidden class="pro-photo-approved"><img id="pro-photo-chosen" alt=""><div><strong data-photo-text="approved"></strong><p data-photo-text="onSave"></p></div></div>
 <button type="button" id="pro-photo-clear" hidden data-photo-text="remove"></button>
 <p id="pro-photo-status" role="status" aria-live="polite"></p>
@@ -681,5 +685,5 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
 <script defer src="zoom-lock.js?v=1"></script>
 <script defer src="pro.js?v=2"></script>
 <script defer src="contacts.js?v=2"></script>
-<script defer src="product-photo.js?v=1"></script>
+<script defer src="product-photo.js?v=2"></script>
 </body></html>
