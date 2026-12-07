@@ -744,7 +744,7 @@ async function submitManualAppointment(e){
     if(manualSaving||currentView!=='admin'||!DB.sb||!form.reportValidity())return;
     const epoch=adminEpoch,{id,custom,regions}=manualSelection();
     const p={customer_name:manualEl('name').value.trim(),phone:manualEl('phone').value.trim(),service_id:id,
-        date:manualEl('date').value,time:manualEl('time').value,whatsapp_consent:manualEl('consent').checked,electrolysis_regions:regions};
+        date:manualEl('date').value,time:manualEl('time').value,whatsapp_consent:true,electrolysis_regions:regions};
     if(custom){p.custom_service_name=manualEl('custom-name').value.trim();p.custom_price=manualEl('price').value;p.custom_duration=manualEl('duration').value;}
     if(!p.time||!id)return;
     manualSaving=true;manualSetBusy();manualSetStatus('');
