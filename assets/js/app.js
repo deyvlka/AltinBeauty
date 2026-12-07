@@ -55,6 +55,11 @@ function L(obj, lng = lang) {
     return obj[lng] || obj[CFG.defaultLang] || obj.en || Object.values(obj)[0] || '';
 }
 
+function rateLimitMessage() {
+    return ({tr:'Çok fazla işlem yapıldı. Lütfen daha sonra tekrar deneyin veya bizimle iletişime geçin.',en:'Too many requests. Please try again later or contact us.',he:'בוצעו יותר מדי פעולות. אנא נסו שוב מאוחר יותר או צרו איתנו קשר.'})[lang] || 'Too many requests. Please try again later.';
+}
+function isRateLimited(err) { return /\bRATE_LIMITED\b/.test(String(err?.message || '')); }
+
 function esc(s) {
     return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
@@ -428,7 +433,9 @@ async function handleBookingSubmit(e) {
         await DB.bookAppointment(apt);
     } catch (err) {
         btn.disabled = false;
-        if (err.code === 'SLOT_TAKEN') {
+        if (isRateLimited(err)) {
+            showToast(rateLimitMessage(), 'error');
+        } else if (err.code === 'SLOT_TAKEN') {
             showToast(t('toast.slotTaken'), 'error');
             selectedTime = null;
             await refreshBookedSlots();
@@ -554,7 +561,7 @@ async function handleCheckout(e) {
 
     let order;
     try { order = await DB.placeOrder(o); }
-    catch (err) { console.error(err); btn.disabled = false; showToast(t('toast.error'), 'error'); return; }
+    catch (err) { btn.disabled = false; if (!isRateLimited(err)) console.error(err); showToast(isRateLimited(err) ? rateLimitMessage() : t('toast.error'), 'error'); return; }
 
     const message = t('msg.order', { name: o.customerName, id: order.orderNo, brand: brand(), total: money(o.total), address: o.address });
     const sent = await Notify.send('order.received', {
