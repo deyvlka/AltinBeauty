@@ -684,7 +684,7 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
                         <label class="min-w-0"><span class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="manual.date"></span><input id="manual-date" type="date" dir="ltr" required onchange="refreshManualTimes()" class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40"></label>
                         <div class="min-w-0"><label class="block text-xs font-semibold text-charcoal mb-1.5" for="manual-time" data-i18n="manual.time"></label><div class="flex gap-2"><select id="manual-time" dir="ltr" required disabled onchange="manualSetBusy()" class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40 flex-1"><option value="" data-i18n="manual.chooseFirst"></option></select><button type="button" onclick="refreshManualTimes()" class="shrink-0 rounded-xl border border-roseGold/25 px-3 text-roseDark" data-i18n-title="manual.refresh" data-i18n-aria="manual.refresh"><i class="fa-solid fa-rotate" aria-hidden="true"></i></button></div></div>
                     </div>
-                    <label class="flex items-start gap-2 rounded-xl bg-cream p-3 text-sm text-charcoal cursor-pointer"><input id="manual-consent" type="checkbox" class="mt-0.5 rounded text-roseGold"><span data-i18n="manual.consent"></span></label>
+                    <p class="text-xs text-muted flex items-center gap-2"><i class="fa-brands fa-whatsapp text-emerald-600" aria-hidden="true"></i><span data-i18n="manual.consent"></span></p>
                     <button id="manual-submit" type="submit" disabled class="w-full sm:w-auto rounded-xl px-6 py-3 bg-charcoal text-white text-sm font-semibold shadow-sm hover:bg-roseDark transition disabled:opacity-50 disabled:cursor-not-allowed" data-i18n="manual.submit"></button>
                     <p id="manual-status" role="status" aria-live="polite" class="text-sm font-medium"></p>
                 </form>
@@ -960,10 +960,10 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
 
     <!-- App -->
     <script src="assets/js/config.js?v=20261206-series"></script>
-    <script src="assets/js/i18n.js?v=20261207-manual"></script>
+    <script src="assets/js/i18n.js?v=20261207-manual-auto"></script>
     <script src="assets/js/data.js?v=20261207-security"></script>
     <script src="assets/js/notify.js?v=20261201-1"></script>
-    <script src="assets/js/app.js?v=20261207-manual"></script>
+    <script src="assets/js/app.js?v=20261207-manual-auto"></script>
 
     <script>
     (() => {
