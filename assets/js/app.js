@@ -21,6 +21,24 @@ let selectedWaxIds = [];
 let electrolysisRegions=1;
 function setElectrolysisRegions(n){electrolysisRegions=Number(n);selectedTime=null;renderBookingSection();}
 async function setNeedlePaid(el){try{const {error}=await DB.sb.rpc('admin_set_needle_paid',{p_phone:el.dataset.phone,p_paid:el.checked});if(error)throw error;await renderAdminDashboard();}catch(e){el.checked=!el.checked;showToast(t('toast.error'),'error');}}
+async function setCustomerMarketing(el){
+    const epoch=adminEpoch;
+    if(currentView!=='admin'||DB.mode!=='supabase'||el.disabled)return;
+    const allowed=el.dataset.allowed==='true';
+    if(!confirm(t(allowed?'crm.confirmMarketingOn':'crm.confirmMarketingOff')))return;
+    el.disabled=true;
+    try{
+        if(!(await DB.isAdmin())||epoch!==adminEpoch||currentView!=='admin')throw Error();
+        const {data,error}=await DB.sb.rpc('admin_set_customer_marketing',{p_phone:el.dataset.phone,p_allowed:allowed});
+        if(error||data?.allowed!==allowed)throw Error();
+        if(epoch!==adminEpoch||currentView!=='admin')return;
+        showToast(t('crm.marketingUpdated'));
+        await renderAdminDashboard();
+    }catch{
+        if(epoch!==adminEpoch||currentView!=='admin')return;
+        el.disabled=false;showToast(t('toast.error'),'error');
+    }
+}
 const waxIds = ['wax-legs','wax-arms','wax-bikini','wax-back','wax-chest'];
 function selectedBookingService(){ const base=serviceById(selectedServiceId); if(base.id==='electrolysis')return {...base,price:base.price*electrolysisRegions,duration:base.duration*electrolysisRegions,name:Object.fromEntries(['tr','he','en'].map(l=>[l,base.name[l]+' × '+electrolysisRegions]))}; if(!selectedWaxIds.length)return base; const items=selectedWaxIds.map(serviceById); return {...base, name:Object.fromEntries(['tr','he','en'].map(l=>[l,items.map(x=>x.name[l]).join(' + ')])),price:items.reduce((n,x)=>n+x.price,0),duration:items.length===5?60:items.reduce((n,x)=>n+x.duration,0)}; }
 let selectedDate = toISODate(new Date());
@@ -860,7 +878,8 @@ async function renderAdminDashboard() {
             <td class="py-3 px-2 text-xs uppercase text-muted">${esc(c.lang || '-')}</td>
             <td class="py-3 px-2 text-xs">${c.consentMarketing
                 ? `<span class="text-emerald-700 font-bold">${esc(t('crm.optedIn'))}</span>`
-                : `<span class="text-gray-400">${esc(t('crm.optedOut'))}</span>`}</td>
+                : `<span class="text-gray-400">${esc(t('crm.optedOut'))}</span>`}
+                ${DB.mode==='supabase'?`<button type="button" class="block mt-1 text-xs underline font-medium ${c.consentMarketing?'text-rose-700':'text-emerald-700'} disabled:opacity-50" data-phone="${esc(c.phone)}" data-allowed="${!c.consentMarketing}" onclick="setCustomerMarketing(this)">${esc(t(c.consentMarketing?'crm.marketingOff':'crm.marketingOn'))}</button>`:''}</td>
         </tr>`).join('');
 
     const statusRow = (label, on) => `<li class="flex items-center justify-between gap-2"><span class="text-charcoal">${esc(label)}</span>
@@ -1078,7 +1097,7 @@ async function refreshCampaignHistory(){
                 const remove=document.createElement('button');
                 remove.type='button';
                 remove.className='inline-flex items-center gap-2 mt-3 px-4 py-2 rounded-xl border border-red-200 text-red-700 bg-white text-sm font-semibold hover:bg-red-50 disabled:opacity-50';
-                remove.textContent=t('campaign.remove');
+                remove.textContent=t('campaign.remove')==='campaign.remove'?({tr:'Sil',en:'Delete',he:'מחיקה'}[lang]||'Delete'):t('campaign.remove');
                 remove.addEventListener('click',()=>removeCampaign(c,remove));
                 item.append(remove);
             }
