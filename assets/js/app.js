@@ -266,7 +266,7 @@ function renderBookingSection() {
     document.getElementById('service-selection-grid').innerHTML = CFG.services.map(srv => {
         const isSelected = waxIds.includes(srv.id) ? selectedWaxIds.includes(srv.id) : srv.id === selectedServiceId;
         return `
-            <div onclick="selectService('${srv.id}')" class="cursor-pointer p-4 rounded-2xl border transition flex items-center justify-between ${isSelected ? 'bg-roseGold/10 border-roseGold shadow-xs' : 'bg-cream/60 border-roseGold/15 hover:border-roseGold/50'}">
+            <div onclick="selectService(this.dataset.serviceId)" data-service-id="${esc(srv.id)}" class="cursor-pointer p-4 rounded-2xl border transition flex items-center justify-between ${isSelected ? 'bg-roseGold/10 border-roseGold shadow-xs' : 'bg-cream/60 border-roseGold/15 hover:border-roseGold/50'}">
                 <div class="flex items-center gap-3">
                     <div class="w-9 h-9 shrink-0 rounded-xl ${isSelected ? 'bg-roseGold text-white' : 'bg-white text-roseGold'} flex items-center justify-center text-sm border border-roseGold/20">
                         <i class="fa-solid ${esc(srv.icon)}"></i>
