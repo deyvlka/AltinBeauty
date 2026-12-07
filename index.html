@@ -199,21 +199,32 @@ html body .glass-nav .ab-brand [data-biz="name"]{font-family:"Cormorant Garamond
 .ab-social-nav a:focus-visible,.ab-social-mobile a:focus-visible{outline:2px solid #926d47;outline-offset:3px}
 @media(min-width:768px) and (max-width:1023px){.glass-nav #customer-nav-links{gap:12px}.glass-nav .ab-social-nav{gap:6px}.glass-nav .ab-social-nav a{width:32px;height:32px;font-size:17px}}
 @media(max-width:767px){
-.glass-nav .ab-header-main{padding-inline:8px;gap:6px}
-.glass-nav .ab-brand{gap:5px}
-.glass-nav .ab-brand>div:first-child{width:30px;height:30px}
-html body .glass-nav .ab-brand [data-biz="name"]{font-size:clamp(15px,4.1vw,19px)}
-.glass-nav .ab-brand+nav+div{gap:5px;min-width:0}
-.glass-nav .ab-social-mobile{display:inline-flex;align-items:center;gap:4px;flex-shrink:0}
-.glass-nav .ab-social-mobile .ab-instagram-mobile{width:31px;height:31px;flex-basis:31px;font-size:17px}
-.glass-nav #lang-switcher{padding:2px}
-.glass-nav #lang-switcher .lang-btn{padding-inline:6px}
-.glass-nav #cart-btn{padding:6px;flex-shrink:0}
+.glass-nav .ab-header-main{padding-inline:12px;gap:12px}
+.glass-nav .ab-brand{gap:7px}
+.glass-nav .ab-brand>div:first-child{width:36px;height:36px}
+html body .glass-nav .ab-brand [data-biz="name"]{font-size:clamp(17px,4.2vw,21px)}
+.glass-nav .ab-brand+nav+div{gap:10px;min-width:0}
+.glass-nav .ab-social-mobile{display:inline-flex;align-items:center;gap:9px;flex-shrink:0}
+.glass-nav .ab-social-mobile .ab-instagram-mobile{width:42px;height:42px;flex-basis:42px;font-size:23px}
+.glass-nav #lang-switcher{padding:3px}
+.glass-nav #lang-switcher .lang-btn{padding-inline:8px;min-height:30px}
+.glass-nav #cart-btn{width:40px;height:40px;padding:0;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}
+}
+@media(max-width:519px){
+.glass-nav .ab-header-main{height:auto;min-height:88px;padding-block:7px;gap:10px;flex-wrap:nowrap;justify-content:space-between}
+.glass-nav .ab-brand{flex:0 1 auto;justify-content:flex-start}
+.glass-nav .ab-brand+nav+div{display:grid;grid-template-columns:auto 40px;grid-template-rows:42px auto;gap:6px 10px;flex:0 0 auto;align-items:center;justify-items:center}
+.glass-nav .ab-social-mobile{grid-column:1/-1;justify-self:center;gap:12px}
+.glass-nav #lang-switcher{grid-column:1;grid-row:2}
+.glass-nav #cart-btn{grid-column:2;grid-row:2}
 }
 @media(max-width:359px){
-.glass-nav .ab-header-main{height:auto;min-height:64px;flex-wrap:wrap;justify-content:center;padding-block:7px;gap:6px}
-.glass-nav .ab-brand{flex:0 0 100%;justify-content:center}
-.glass-nav .ab-brand+nav+div{justify-content:center;flex:0 0 auto}
+.glass-nav .ab-header-main{padding-inline:8px;gap:8px}
+.glass-nav .ab-brand{gap:5px}
+.glass-nav .ab-brand>div:first-child{width:30px;height:30px}
+html body .glass-nav .ab-brand [data-biz="name"]{font-size:16px}
+.glass-nav .ab-brand+nav+div{column-gap:7px}
+.glass-nav #lang-switcher .lang-btn{padding-inline:6px}
 }
 </style>
 <style id="ab-facebook-footer">
