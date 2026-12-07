@@ -865,10 +865,18 @@ async function renderAdminDashboard() {
 
     const statusRow = (label, on) => `<li class="flex items-center justify-between gap-2"><span class="text-charcoal">${esc(label)}</span>
         <span class="px-2 py-0.5 rounded-full font-semibold ${on ? 'bg-emerald-50 text-emerald-700' : 'bg-gray-100 text-gray-500'}">${esc(on ? t('integ.on') : t('integ.off'))}</span></li>`;
-    document.getElementById('integration-status').innerHTML =
-        statusRow(t('integ.db'), DB.mode === 'supabase') +
-        statusRow(t('integ.whatsapp'), Notify.whatsappEnabled()) +
-        statusRow(t('integ.email'), Notify.emailEnabled() || Notify.whatsappEnabled());
+    const integrationStatus=document.getElementById('integration-status');
+    integrationStatus.innerHTML=statusRow(t('integ.db'),DB.mode==='supabase');
+    if(DB.mode==='supabase'){
+        const current=()=>generation===adminRenderGeneration&&currentView==='admin';
+        void DB.sb.rpc('admin_system_summary').then(({data,error})=>{
+            if(!current())return;
+            if(error||!data){integrationStatus.insertAdjacentHTML('beforeend','<li class="text-xs text-muted">'+esc(t('campaign.healthUnknown'))+'</li>');return;}
+            integrationStatus.innerHTML=statusRow(t('integ.db'),data.database===true)+statusRow(t('integ.whatsapp'),data.whatsapp===true)+statusRow(t('campaign.technicalEmail'),data.email_health===true);
+        }).catch(()=>{if(current())integrationStatus.insertAdjacentHTML('beforeend','<li class="text-xs text-muted">'+esc(t('campaign.healthUnknown'))+'</li>');});
+    }else{
+        integrationStatus.innerHTML+=statusRow(t('integ.whatsapp'),Notify.whatsappEnabled())+statusRow(t('integ.email'),Notify.emailEnabled());
+    }
 
     // Orders
     const ordersList = document.getElementById('admin-orders-list');
@@ -1008,10 +1016,10 @@ async function saveCampaignDraft() {
 async function launchCampaign(c,button){
     const epoch=adminEpoch;
     if(currentView!=='admin'||button.disabled||!(await DB.isAdmin())||epoch!==adminEpoch||currentView!=='admin')return;
-    if(!confirm(t('campaign.launchConfirm',{n:c.recipients})))return;
+    if(!confirm(t('campaign.launchConfirm',{n:c.eligible_pending})))return;
     button.disabled=true;
     try{
-        const {data,error}=await DB.sb.rpc('admin_campaign_launch',{p_id:c.id,p_expected_count:Number(c.recipients)});
+        const {data,error}=await DB.sb.rpc('admin_campaign_launch',{p_id:c.id,p_expected_count:Number(c.eligible_pending)});
         if(error||data?.status!=='queued')throw Error();
         if(epoch!==adminEpoch||currentView!=='admin')return;
         showToast(t('campaign.launched'));
@@ -1019,6 +1027,7 @@ async function launchCampaign(c,button){
     }catch{
         if(epoch!==adminEpoch||currentView!=='admin')return;
         showToast(t('campaign.launchError'),'error');button.disabled=false;
+        await Promise.all([refreshCampaignCount(),refreshCampaignHistory()]);
     }
 }
 async function refreshCampaignHistory(){
@@ -1036,11 +1045,16 @@ async function refreshCampaignHistory(){
         for(const c of data){
             const item=document.createElement('div');item.className='rounded-xl bg-cream p-3 text-sm whitespace-pre-wrap';
             item.textContent=c.service_label+' — '+c.offer+'\n'+c.expires_on+' · '+t('campaign.'+c.status)+'\n'+['recipients','accepted','delivered','read','failed'].map(k=>t('campaign.'+k)+': '+c[k]).join(' · ');
-            if(c.status==='draft'&&Number(c.recipients)>0){
+            if(c.status==='draft'){
+                const info=document.createElement('div');info.className='mt-2 text-xs font-medium text-muted';
+                info.textContent=c.valid_date?t('campaign.currentEligible',{n:c.eligible_pending}):t('campaign.expired');
+                item.append(info);
+            }
+            if(c.status==='draft'&&c.valid_date&&Number(c.eligible_pending)>0){
                 const launch=document.createElement('button');
                 launch.type='button';
                 launch.className='block mt-3 px-4 py-2 rounded-xl bg-charcoal text-white text-sm font-semibold disabled:opacity-50';
-                launch.textContent=t('campaign.launch')+' ('+c.recipients+')';
+                launch.textContent=t('campaign.launch')+' ('+c.eligible_pending+')';
                 launch.addEventListener('click',()=>launchCampaign(c,launch));
                 item.append(launch);
             }
