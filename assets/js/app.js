@@ -1005,6 +1005,22 @@ async function saveCampaignDraft() {
         await refreshCampaignHistory();
     } catch {showToast(t('campaign.saveError'),'error');b.disabled=false;}
 }
+async function launchCampaign(c,button){
+    const epoch=adminEpoch;
+    if(currentView!=='admin'||button.disabled||!(await DB.isAdmin())||epoch!==adminEpoch||currentView!=='admin')return;
+    if(!confirm(t('campaign.launchConfirm',{n:c.recipients})))return;
+    button.disabled=true;
+    try{
+        const {data,error}=await DB.sb.rpc('admin_campaign_launch',{p_id:c.id,p_expected_count:Number(c.recipients)});
+        if(error||data?.status!=='queued')throw Error();
+        if(epoch!==adminEpoch||currentView!=='admin')return;
+        showToast(t('campaign.launched'));
+        await refreshCampaignHistory();
+    }catch{
+        if(epoch!==adminEpoch||currentView!=='admin')return;
+        showToast(t('campaign.launchError'),'error');button.disabled=false;
+    }
+}
 async function refreshCampaignHistory(){
     const epoch=adminEpoch;
     if(currentView!=='admin')return;
@@ -1020,6 +1036,14 @@ async function refreshCampaignHistory(){
         for(const c of data){
             const item=document.createElement('div');item.className='rounded-xl bg-cream p-3 text-sm whitespace-pre-wrap';
             item.textContent=c.service_label+' — '+c.offer+'\n'+c.expires_on+' · '+t('campaign.'+c.status)+'\n'+['recipients','accepted','delivered','read','failed'].map(k=>t('campaign.'+k)+': '+c[k]).join(' · ');
+            if(c.status==='draft'&&Number(c.recipients)>0){
+                const launch=document.createElement('button');
+                launch.type='button';
+                launch.className='block mt-3 px-4 py-2 rounded-xl bg-charcoal text-white text-sm font-semibold disabled:opacity-50';
+                launch.textContent=t('campaign.launch')+' ('+c.recipients+')';
+                launch.addEventListener('click',()=>launchCampaign(c,launch));
+                item.append(launch);
+            }
             out.append(item);
         }
     }catch{if(epoch===adminEpoch&&currentView==='admin')out.textContent=t('toast.error');}
