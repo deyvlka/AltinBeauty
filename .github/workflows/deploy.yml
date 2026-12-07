@@ -46,6 +46,8 @@ jobs:
           for f in robots.txt sitemap.xml favicon.ico CNAME .nojekyll; do
             if [ -f "$f" ]; then cp "$f" _site/; fi
           done
+      - name: Prepare and verify AI studio model and runtime
+        run: bash pro/build-studio-assets.sh _site/pro/studio-assets/v2
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
