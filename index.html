@@ -282,7 +282,7 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
         <div class="ab-campaign" id="ab-december-banner"><span lang="tr">✦ Aralık ayına özel: <b>%10 indirim</b> ✦</span><span lang="en">✦ December special: <b>10% off</b> ✦</span><span lang="he">✦ מבצע דצמבר: <b>10% הנחה</b> ✦</span></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2">
             <!-- Brand -->
-            <a href="#" onclick="switchMainTab('customer'); return false;" class="ab-brand flex items-center gap-3 group">
+            <a href="#customer-view" class="ab-brand flex items-center gap-3 group">
                 <div class="w-10 h-10 rounded-full bg-roseGold/15 border border-roseGold/40 flex items-center justify-center text-roseGold group-hover:bg-roseGold group-hover:text-white transition">
                     <span class="ab-monogram" aria-hidden="true">A<span>B</span></span>
                 </div>
@@ -571,7 +571,7 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
     <!-- ===================================================================== -->
     <!-- 2. SPECIALIST / ADMIN PANEL                                           -->
     <!-- ===================================================================== -->
-    <div id="admin-view" class="hidden" hidden aria-hidden="true"></div>
+    
     <!-- ===================================================================== -->
     <!-- MODALS                                                                -->
     <!-- ===================================================================== -->
@@ -743,8 +743,8 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
 const pairs=[]; // Add only approved real before/after image pairs: {before,after}.
 const section=document.getElementById('ab-results-gallery'),grid=document.getElementById('ab-results-grid'),title=document.getElementById('ab-results-title'),banner=document.getElementById('ab-december-banner');
 const labels={tr:['Öncesi ve sonrası','Öncesi','Sonrası','Fotoğrafları karşılaştır'],en:['Before & after','Before','After','Compare photos'],he:['לפני ואחרי','לפני','אחרי','השוואת תמונות']};
-function update(){const l=labels[document.documentElement.lang]||labels.en;title.textContent=l[0];grid.querySelectorAll('input').forEach(e=>e.setAttribute('aria-label',l[3]));grid.querySelectorAll('[data-side]').forEach(e=>{const v=l[Number(e.dataset.side)];if(e.tagName==='IMG')e.alt=v;else e.textContent=v});const admin=document.getElementById('admin-view');const now=new Date();banner.hidden=!(now.getFullYear()===2026&&now.getMonth()===11)||!admin.classList.contains('hidden');}
-for(const pair of pairs){const card=document.createElement('div');card.className='ab-before-after';for(const [i,url] of [pair.before,pair.after].entries()){const img=document.createElement('img');img.src=url;img.loading='lazy';img.dataset.side=String(i+1);if(i)img.className='ab-after';card.append(img);const label=document.createElement('span');label.dataset.side=String(i+1);label.style.cssText='position:absolute;top:12px;'+(i?'right':'left')+':12px;background:#302722;color:white;padding:4px 9px;border-radius:20px;font-size:12px;z-index:1';card.append(label)}const line=document.createElement('div');line.className='ab-split';card.append(line);const slider=document.createElement('input');slider.type='range';slider.min='0';slider.max='100';slider.value='50';slider.style.zIndex='2';slider.addEventListener('input',()=>card.style.setProperty('--split',slider.value+'%'));card.append(slider);grid.append(card)}section.hidden=!pairs.length;update();new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});new MutationObserver(update).observe(document.getElementById('admin-view'),{attributes:true,attributeFilter:['class']});
+function update(){const l=labels[document.documentElement.lang]||labels.en;title.textContent=l[0];grid.querySelectorAll('input').forEach(e=>e.setAttribute('aria-label',l[3]));grid.querySelectorAll('[data-side]').forEach(e=>{const v=l[Number(e.dataset.side)];if(e.tagName==='IMG')e.alt=v;else e.textContent=v});const now=new Date();banner.hidden=!(now.getFullYear()===2026&&now.getMonth()===11);}
+for(const pair of pairs){const card=document.createElement('div');card.className='ab-before-after';for(const [i,url] of [pair.before,pair.after].entries()){const img=document.createElement('img');img.src=url;img.loading='lazy';img.dataset.side=String(i+1);if(i)img.className='ab-after';card.append(img);const label=document.createElement('span');label.dataset.side=String(i+1);label.style.cssText='position:absolute;top:12px;'+(i?'right':'left')+':12px;background:#302722;color:white;padding:4px 9px;border-radius:20px;font-size:12px;z-index:1';card.append(label)}const line=document.createElement('div');line.className='ab-split';card.append(line);const slider=document.createElement('input');slider.type='range';slider.min='0';slider.max='100';slider.value='50';slider.style.zIndex='2';slider.addEventListener('input',()=>card.style.setProperty('--split',slider.value+'%'));card.append(slider);grid.append(card)}section.hidden=!pairs.length;update();new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
 </script>
 <script>
