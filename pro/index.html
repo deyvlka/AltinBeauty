@@ -276,7 +276,7 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="stylesheet" href="pro.css?v=1">
+<link rel="stylesheet" href="pro.css?v=2">
 </head>
 <body class="min-h-screen flex flex-col antialiased">
 <header class="pro-header"><div class="pro-brand"><img src="icon-192.png" alt="" width="46" height="46"><div><strong>Altin Beauty</strong><span>PRO · <span data-i18n="pro.management"></span></span></div></div><div class="pro-lang" aria-label="Language"><button type="button" class="lang-btn" data-lang="tr" onclick="setLang('tr')">TR</button><button type="button" class="lang-btn" data-lang="he" onclick="setLang('he')">עב</button><button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button></div></header>
@@ -304,13 +304,13 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
     </div>
 
     
-<section id="admin-view" hidden class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 fade-in">
+<section id="admin-view" hidden class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 fade-in" data-screen="home">
 
         <div id="demo-banner" class="hidden mb-4 bg-amber-50 border border-amber-200 text-amber-800 rounded-2xl px-4 py-3 text-xs">
             <i class="fa-solid fa-triangle-exclamation me-1.5"></i><span data-i18n="admin.demoBanner"></span>
         </div>
 
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 bg-white p-6 rounded-3xl border border-roseGold/20 shadow-sm">
+        <div id="pro-welcome" class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 bg-white p-6 rounded-3xl border border-roseGold/20 shadow-sm">
             <div>
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-roseGold/15 text-roseDark text-xs font-bold mb-2">
                     <i class="fa-solid fa-shield-halved"></i>
@@ -331,7 +331,7 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
         </div>
 
         <!-- Stats -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div id="pro-stats" class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
             <div class="bg-white p-5 rounded-2xl border border-roseGold/20 shadow-sm">
                 <span class="text-xs text-muted font-medium" data-i18n="stat.appointments"></span>
                 <div class="text-2xl font-bold text-charcoal mt-1" id="stat-appointments">0</div>
@@ -354,8 +354,9 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
             </div>
         </div>
 
-        <!-- Admin sub tabs -->
-        <div class="flex gap-2 overflow-x-auto pb-2 mb-6 border-b border-roseGold/20">
+        <section id="pro-home" class="pro-page"><div class="pro-section-head"><div><span class="pro-eyebrow" data-pro-text="overview"></span><h2 data-pro-text="quick"></h2></div><button type="button" id="pro-refresh" class="pro-icon-btn" aria-label="Refresh"><i class="fa-solid fa-arrows-rotate"></i></button></div><button type="button" class="pro-primary" data-open="new"><i class="fa-solid fa-plus"></i><span data-pro-text="new"></span></button><div class="pro-quick-grid"><button type="button" data-open="appointments"><i class="fa-solid fa-calendar-check"></i><span data-pro-text="appointments"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="customers"><i class="fa-solid fa-users"></i><span data-pro-text="customers"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="campaign"><i class="fa-solid fa-bullhorn"></i><span data-pro-text="campaign"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="schedule"><i class="fa-solid fa-clock"></i><span data-pro-text="schedule"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="products"><i class="fa-solid fa-box"></i><span data-pro-text="products"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="health"><i class="fa-solid fa-heart-pulse"></i><span data-pro-text="health"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button></div></section><section id="pro-more" class="pro-page" hidden><div class="pro-section-head"><h2 data-pro-text="more"></h2></div><div class="pro-quick-grid"><button type="button" data-open="schedule"><i class="fa-solid fa-clock"></i><span data-pro-text="schedule"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="products"><i class="fa-solid fa-box"></i><span data-pro-text="products"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="health"><i class="fa-solid fa-heart-pulse"></i><span data-pro-text="health"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><a href="../admin/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-desktop"></i><span data-pro-text="classic"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></a></div><button type="button" id="pro-signout" class="pro-secondary"><i class="fa-solid fa-right-from-bracket"></i><span data-pro-text="logout"></span></button></section><div id="pro-page-heading" hidden class="pro-section-head"><h2 id="pro-current-title"></h2><button type="button" data-open="new" id="pro-add-appointment" class="pro-small"><i class="fa-solid fa-plus"></i> <span data-pro-text="newShort"></span></button></div>
+<!-- Admin sub tabs -->
+        <div id="pro-legacy-tabs" class="flex gap-2 overflow-x-auto pb-2 mb-6 border-b border-roseGold/20">
             <button onclick="switchAdminSubTab('appointments')" id="subtab-btn-appointments" class="admin-subtab-btn px-5 py-2.5 rounded-t-xl font-semibold text-sm bg-charcoal text-white transition whitespace-nowrap">
                 <i class="fa-regular fa-calendar-check me-1.5"></i><span data-i18n="tab.appointments"></span>
             </button>
@@ -377,7 +378,7 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
 <div class="flex items-center justify-between gap-3 mb-4"><h2 class="font-serif text-xl font-bold" data-i18n="health.title"></h2><button onclick="refreshSystemHealth()" class="px-4 py-2 rounded-xl bg-sand text-charcoal text-sm font-semibold" data-i18n="health.refresh"></button></div>
 <div id="system-health-data" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" aria-live="polite"></div></div></div>
         <div id="admin-subtab-appointments" class="admin-subtab-content space-y-4">
-            <section class="bg-white rounded-3xl p-4 sm:p-6 border border-roseGold/25 shadow-sm" aria-labelledby="manual-heading">
+            <section id="pro-manual-card" class="bg-white rounded-3xl p-4 sm:p-6 border border-roseGold/25 shadow-sm" aria-labelledby="manual-heading">
                 <div class="flex items-center gap-3 mb-4">
                     <span class="shrink-0 w-10 h-10 rounded-xl bg-roseGold/10 text-roseDark flex items-center justify-center"><i class="fa-solid fa-calendar-plus" aria-hidden="true"></i></span>
                     <div class="min-w-0"><h3 id="manual-heading" class="font-bold text-lg text-charcoal" data-i18n="manual.title"></h3><p class="text-xs text-muted" data-i18n="manual.subtitle"></p></div>
@@ -409,7 +410,7 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
                     <p id="manual-status" role="status" aria-live="polite" class="text-sm font-medium"></p>
                 </form>
             </section>
-            <div class="bg-white rounded-3xl p-6 border border-roseGold/20 shadow-sm">
+            <div id="pro-appointment-list" class="bg-white rounded-3xl p-6 border border-roseGold/20 shadow-sm">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
                     <div>
                         <h3 class="font-bold text-lg text-charcoal" data-i18n="apt.title"></h3>
@@ -457,7 +458,7 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
         <!-- SUB TAB 3: CRM & CAMPAIGNS -->
         <div id="admin-subtab-crm" class="admin-subtab-content hidden space-y-6">
             <div class="grid lg:grid-cols-12 gap-6">
-                <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-roseGold/20 shadow-sm space-y-4">
+                <div id="pro-campaign-card" class="lg:col-span-5 bg-white rounded-3xl p-6 border border-roseGold/20 shadow-sm space-y-4">
                     <div class="flex items-center gap-2 text-roseDark font-bold">
                         <i class="fa-solid fa-bullhorn"></i>
                         <h3 data-i18n="crm.campaignTitle"></h3>
@@ -511,7 +512,7 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
                     </div>
                 </div>
 
-                <div class="lg:col-span-7 bg-white rounded-3xl p-6 border border-roseGold/20 shadow-sm">
+                <div id="pro-customer-card" class="lg:col-span-7 bg-white rounded-3xl p-6 border border-roseGold/20 shadow-sm">
                     <div class="flex items-center justify-between gap-3 mb-4">
                         <div>
                             <h3 class="font-bold text-lg text-charcoal" data-i18n="crm.dbTitle"></h3>
@@ -615,6 +616,7 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
     </div>
 
     
+<nav id="pro-bottom-nav" aria-label="Navigation"><button type="button" data-screen="home" aria-pressed="true"><i class="fa-solid fa-house" aria-hidden="true"></i><span data-pro-text="home"></span></button><button type="button" data-screen="appointments" aria-pressed="false"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span data-pro-text="appointments"></span></button><button type="button" data-screen="customers" aria-pressed="false"><i class="fa-solid fa-users" aria-hidden="true"></i><span data-pro-text="customers"></span></button><button type="button" data-screen="campaign" aria-pressed="false"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span data-pro-text="campaign"></span></button><button type="button" data-screen="more" aria-pressed="false"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i><span data-pro-text="more"></span></button></nav>
 <!-- Libraries (only used when configured in config.js) -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
@@ -627,5 +629,5 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
     <script src="../assets/js/app.js?v=20261207-pro-v1"></script>
 
     
-<script src="pro.js?v=1"></script>
+<script src="pro.js?v=2"></script>
 </body></html>
