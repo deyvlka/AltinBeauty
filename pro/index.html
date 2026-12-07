@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr" dir="ltr" data-app="pro">
+<html lang="tr" dir="ltr" data-app="pro" data-pro-boot="pending">
 <head>
     <link rel="preconnect" href="https://bxvdsmzgqshfpwzysfxr.supabase.co" crossorigin>
     
@@ -22,6 +22,22 @@
     
     
     <meta name="description" content="Altin Beauty Pro – private management">
+    <style>
+    /* Critical first-paint shell, independent of external styles and scripts. */
+    html[data-pro-boot="pending"] body{background:#f7f5f0;overflow:hidden}
+    html[data-pro-boot="pending"] body>:not(#pro-startup){visibility:hidden!important;pointer-events:none!important}
+    #pro-startup{display:none}
+    html[data-pro-boot="pending"] #pro-startup{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#f7f5f0;color:#302722;padding:24px;font:14px system-ui,sans-serif;text-align:center}
+    #pro-startup img{width:76px;height:76px;border-radius:21px;box-shadow:0 8px 28px #30272214}
+    #pro-startup strong{font:700 25px Georgia,serif}
+    #pro-startup small{font-size:10px;letter-spacing:2.4px;font-weight:700;color:#805b3b}
+    #pro-startup p{margin:6px 0 0;color:#71675e;max-width:290px;line-height:1.5}
+    .pro-startup-spinner{width:23px;height:23px;border:2px solid #dfd2c0;border-top-color:#805b3b;border-radius:50%;animation:pro-startup-spin .8s linear infinite;margin-top:12px}
+    @keyframes pro-startup-spin{to{transform:rotate(360deg)}}
+    #pro-startup button{background:#302722;color:white;border:0;border-radius:12px;padding:12px 22px;min-height:44px;font:600 14px system-ui,sans-serif}
+    #pro-startup [hidden]{display:none!important}
+    @media(prefers-reduced-motion:reduce){.pro-startup-spinner{animation:none}}
+    </style>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans (Latin) + Frank Ruhl Libre & Heebo (Hebrew fallback) -->
@@ -279,6 +295,24 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
 <link rel="stylesheet" href="pro.css?v=3">
 </head>
 <body class="min-h-screen flex flex-col antialiased">
+<div id="pro-startup" role="status" aria-live="polite">
+  <img src="icon-192.png" width="76" height="76" alt="">
+  <strong>Altin Beauty</strong><small>PRO · MANAGEMENT</small>
+  <span id="pro-startup-spinner" class="pro-startup-spinner" aria-hidden="true"></span>
+  <p id="pro-startup-text">Güvenli bağlantı hazırlanıyor…</p>
+  <button id="pro-startup-retry" type="button" hidden>Tekrar dene</button>
+  <noscript>Uygulamayı kullanmak için JavaScript etkin olmalıdır.</noscript>
+</div>
+<script>
+(function(){
+ const root=document.documentElement, msg=document.getElementById('pro-startup-text'),retry=document.getElementById('pro-startup-retry'),spinner=document.getElementById('pro-startup-spinner');
+ let lng='tr';try{const saved=localStorage.getItem('altin_pro_lang');if(['tr','he','en'].includes(saved))lng=saved;}catch{}
+ const labels={tr:['Güvenli bağlantı hazırlanıyor…','Bağlantı beklenenden uzun sürüyor. İnternet bağlantınızı kontrol edin.','Tekrar dene'],en:['Preparing secure connection…','Connection is taking longer than expected. Check your internet connection.','Retry'],he:['מתחבר באופן מאובטח…','החיבור נמשך מהצפוי. בדקו את החיבור לאינטרנט.','ניסיון חוזר']};
+ msg.textContent=labels[lng][0];retry.textContent=labels[lng][2];retry.onclick=()=>location.reload();
+ const timeout=setTimeout(()=>{if(root.dataset.proBoot==='pending'){msg.textContent=labels[lng][1];spinner.hidden=true;retry.hidden=false;}},12000);
+ window.finishProStartup=function(){if(root.dataset.proBoot!=='pending')return;clearTimeout(timeout);delete root.dataset.proBoot;};
+})();
+</script>
 <header class="pro-header"><div class="pro-brand"><img src="icon-192.png" alt="" width="46" height="46"><div><strong>Altin Beauty</strong><span>PRO · <span data-i18n="pro.management"></span></span></div></div><div class="pro-lang" aria-label="Language"><button type="button" class="lang-btn" data-lang="tr" onclick="setLang('tr')">TR</button><button type="button" class="lang-btn" data-lang="he" onclick="setLang('he')">עב</button><button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button></div></header>
 <div id="toast-container" role="status" aria-live="polite" class="fixed bottom-5 end-5 z-[60] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 <div id="login-modal" class="pro-login flex items-center justify-center p-4">
@@ -632,6 +666,7 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
     <script src="../assets/js/app.js?v=20261207-booking-result-fix"></script>
 
     
+<script src="startup.js?v=1"></script>
 <script src="pro.js?v=2"></script>
 <script src="contacts.js?v=2"></script>
 </body></html>
