@@ -193,6 +193,29 @@
 html body .glass-nav .ab-brand [data-biz="name"]{font-family:"Cormorant Garamond",Georgia,serif!important;font-weight:700;font-size:28px;letter-spacing:.015em;line-height:1.05;color:#79532f;direction:ltr;unicode-bidi:isolate;white-space:nowrap;text-shadow:0 1px 0 #fff8ed;-webkit-text-stroke:.25px currentColor}
 @media(max-width:767px){html body .glass-nav .ab-brand [data-biz="name"]{font-size:clamp(15px,4.6vw,21px);letter-spacing:0;line-height:1}}
 </style>
+<style id="ab-facebook-social">
+.ab-social-nav{display:inline-flex;align-items:center;gap:8px;flex-shrink:0}
+.ab-social-mobile{display:none}
+.ab-social-nav a:focus-visible,.ab-social-mobile a:focus-visible{outline:2px solid #926d47;outline-offset:3px}
+@media(min-width:768px) and (max-width:1023px){.glass-nav #customer-nav-links{gap:12px}.glass-nav .ab-social-nav{gap:6px}.glass-nav .ab-social-nav a{width:32px;height:32px;font-size:17px}}
+@media(max-width:767px){
+.glass-nav .ab-header-main{padding-inline:8px;gap:6px}
+.glass-nav .ab-brand{gap:5px}
+.glass-nav .ab-brand>div:first-child{width:30px;height:30px}
+html body .glass-nav .ab-brand [data-biz="name"]{font-size:clamp(15px,4.1vw,19px)}
+.glass-nav .ab-brand+nav+div{gap:5px;min-width:0}
+.glass-nav .ab-social-mobile{display:inline-flex;align-items:center;gap:4px;flex-shrink:0}
+.glass-nav .ab-social-mobile .ab-instagram-mobile{width:31px;height:31px;flex-basis:31px;font-size:17px}
+.glass-nav #lang-switcher{padding:2px}
+.glass-nav #lang-switcher .lang-btn{padding-inline:6px}
+.glass-nav #cart-btn{padding:6px;flex-shrink:0}
+}
+@media(max-width:359px){
+.glass-nav .ab-header-main{height:auto;min-height:64px;flex-wrap:wrap;justify-content:center;padding-block:7px;gap:6px}
+.glass-nav .ab-brand{flex:0 0 100%;justify-content:center}
+.glass-nav .ab-brand+nav+div{justify-content:center;flex:0 0 auto}
+}
+</style>
 <style id="ab-december-campaign">
 .ab-campaign{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(105deg,#302722 0%,#503827 48%,#302722 100%);color:#fff1dc;text-align:center;padding:6px 12px;font-size:12px;line-height:1.35;font-weight:600;letter-spacing:.025em;box-shadow:inset 0 -1px 0 #d5b27b80}
 .ab-campaign:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#f7d9a52b 49%,transparent 63%);transform:translateX(-110%);animation:ab-campaign-shine 5.5s ease-in-out infinite}
@@ -280,7 +303,7 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
     <!-- TOP NAVIGATION -->
     <header class="glass-nav sticky top-0 z-40">
         <div class="ab-campaign" id="ab-december-banner"><span lang="tr">✦ Aralık ayına özel: <b>%10 indirim</b> ✦</span><span lang="en">✦ December special: <b>10% off</b> ✦</span><span lang="he">✦ מבצע דצמבר: <b>10% הנחה</b> ✦</span></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2">
+        <div class="ab-header-main max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2">
             <!-- Brand -->
             <a href="#customer-view" class="ab-brand flex items-center gap-3 group">
                 <div class="w-10 h-10 rounded-full bg-roseGold/15 border border-roseGold/40 flex items-center justify-center text-roseGold group-hover:bg-roseGold group-hover:text-white transition">
@@ -297,12 +320,12 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
                 <a href="#randevu-bolumu" class="hover:text-roseDark transition" data-i18n="nav.booking"></a>
                 <a href="#urunler-bolumu" class="hover:text-roseDark transition" data-i18n="nav.products"></a>
                 <a href="#hakkimizda-bolumu" class="hover:text-roseDark transition" data-i18n="nav.about"></a>
-                <a class="ab-instagram-nav" data-biz="instagram" href="https://www.instagram.com/z.altinbeauty/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @z.altinbeauty"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                <span class="ab-social-nav"><a class="ab-instagram-nav" data-biz="instagram" href="https://www.instagram.com/z.altinbeauty/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @z.altinbeauty"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a class="ab-instagram-nav" href="https://www.facebook.com/z.altinbeauty/" target="_blank" rel="noopener noreferrer" aria-label="Facebook @z.altinbeauty"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></span>
             </nav>
 
             <!-- Right actions -->
             <div class="flex items-center gap-2 sm:gap-3">
-                <a class="ab-instagram-mobile" data-biz="instagram" href="https://www.instagram.com/z.altinbeauty/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @z.altinbeauty"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                <span class="ab-social-mobile"><a class="ab-instagram-mobile" data-biz="instagram" href="https://www.instagram.com/z.altinbeauty/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @z.altinbeauty"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a class="ab-instagram-mobile" href="https://www.facebook.com/z.altinbeauty/" target="_blank" rel="noopener noreferrer" aria-label="Facebook @z.altinbeauty"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></span>
                 <!-- Language switcher -->
                 <div id="lang-switcher" class="bg-white p-1 rounded-full border border-roseGold/25 flex items-center text-[11px] sm:text-xs font-bold" role="group" data-i18n-aria="lang.label">
                     <button type="button" data-lang="he" onclick="setLang('he')" class="lang-btn px-2 sm:px-2.5 py-1 rounded-full transition">עב</button>
