@@ -216,6 +216,20 @@ html body .glass-nav .ab-brand [data-biz="name"]{font-size:clamp(15px,4.1vw,19px
 .glass-nav .ab-brand+nav+div{justify-content:center;flex:0 0 auto}
 }
 </style>
+<style id="ab-facebook-footer">
+#customer-view .ab-instagram-section{gap:16px;flex-wrap:wrap}
+#customer-view .ab-instagram-section>.ab-instagram-follow{flex:0 1 350px;min-width:0}
+#customer-view .ab-instagram-follow>.fa-facebook-f{font-size:32px;width:32px;text-align:center}
+#customer-view .ab-instagram-follow>span{min-width:0;flex:1}
+#customer-view .ab-instagram-follow>.fa-arrow-up-right-from-square{flex-shrink:0}
+#customer-view .ab-facebook-follow strong>span{display:none}
+html[lang="tr"] #customer-view .ab-facebook-follow strong>[lang="tr"],html[lang="en"] #customer-view .ab-facebook-follow strong>[lang="en"],html[lang="he"] #customer-view .ab-facebook-follow strong>[lang="he"]{display:inline}
+#customer-view .ab-instagram-follow:focus-visible{outline:2px solid #926d47;outline-offset:3px}
+@media(max-width:767px){
+#customer-view .ab-instagram-section{flex-direction:column;align-items:center;gap:12px}
+#customer-view .ab-instagram-section>.ab-instagram-follow{flex:0 0 auto;width:100%;max-width:350px;padding:14px 16px;gap:12px}
+}
+</style>
 <style id="ab-december-campaign">
 .ab-campaign{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(105deg,#302722 0%,#503827 48%,#302722 100%);color:#fff1dc;text-align:center;padding:6px 12px;font-size:12px;line-height:1.35;font-weight:600;letter-spacing:.025em;box-shadow:inset 0 -1px 0 #d5b27b80}
 .ab-campaign:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#f7d9a52b 49%,transparent 63%);transform:translateX(-110%);animation:ab-campaign-shine 5.5s ease-in-out infinite}
@@ -561,7 +575,7 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
         <section class="ab-contact-banner"><div class="ab-contact-inner"><div><span class="ab-contact-kicker">ALTIN BEAUTY</span><h2 data-i18n="hero.titleAccent"></h2><p data-biz="about"></p></div><a href="#randevu-bolumu"><i class="fa-regular fa-calendar-check"></i><span data-i18n="hero.ctaBook"></span></a></div></section>
 
         <!-- ABOUT / FOOTER -->
-        <section class="ab-instagram-section"><a data-biz="instagram" href="https://www.instagram.com/z.altinbeauty/" target="_blank" rel="noopener noreferrer" class="ab-instagram-follow"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span><strong data-i18n="social.instagram"></strong><small dir="ltr">@z.altinbeauty</small></span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></section>
+        <section class="ab-instagram-section"><a data-biz="instagram" href="https://www.instagram.com/z.altinbeauty/" target="_blank" rel="noopener noreferrer" class="ab-instagram-follow"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span><strong data-i18n="social.instagram"></strong><small dir="ltr">@z.altinbeauty</small></span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a href="https://www.facebook.com/z.altinbeauty/" target="_blank" rel="noopener noreferrer" class="ab-instagram-follow ab-facebook-follow"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i><span><strong><span lang="tr">Facebook'ta bizi takip edin</span><span lang="en">Follow us on Facebook</span><span lang="he">עקבו אחרינו בפייסבוק</span></strong><small dir="ltr">@z.altinbeauty</small></span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></section>
         <footer id="hakkimizda-bolumu" class="bg-charcoal text-cream/80 py-12">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8 text-sm">
                 <div>
@@ -580,6 +594,7 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
                         <li><i class="fa-regular fa-envelope text-roseGold me-2"></i><a data-biz="email" class="hover:text-white"></a></li>
                         <li><i class="fa-solid fa-location-dot text-roseGold me-2"></i><span data-biz="address"></span></li>
                         <li id="instagram-row" class="hidden"><i class="fa-brands fa-instagram text-roseGold me-2"></i><a data-biz="instagram" target="_blank" rel="noopener" class="hover:text-white" dir="ltr">@z.altinbeauty</a></li>
+                        <li><i class="fa-brands fa-facebook-f text-roseGold me-2" aria-hidden="true"></i><a href="https://www.facebook.com/z.altinbeauty/" target="_blank" rel="noopener noreferrer" class="hover:text-white" dir="ltr" aria-label="Facebook @z.altinbeauty">Facebook · @z.altinbeauty</a></li>
                     </ul>
                 </div>
                 
