@@ -657,6 +657,38 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
 <div class="flex items-center justify-between gap-3 mb-4"><h2 class="font-serif text-xl font-bold" data-i18n="health.title"></h2><button onclick="refreshSystemHealth()" class="px-4 py-2 rounded-xl bg-sand text-charcoal text-sm font-semibold" data-i18n="health.refresh"></button></div>
 <div id="system-health-data" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" aria-live="polite"></div></div></div>
         <div id="admin-subtab-appointments" class="admin-subtab-content space-y-4">
+            <section class="bg-white rounded-3xl p-4 sm:p-6 border border-roseGold/25 shadow-sm" aria-labelledby="manual-heading">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="shrink-0 w-10 h-10 rounded-xl bg-roseGold/10 text-roseDark flex items-center justify-center"><i class="fa-solid fa-calendar-plus" aria-hidden="true"></i></span>
+                    <div class="min-w-0"><h3 id="manual-heading" class="font-bold text-lg text-charcoal" data-i18n="manual.title"></h3><p class="text-xs text-muted" data-i18n="manual.subtitle"></p></div>
+                </div>
+                <form id="manual-form" onsubmit="submitManualAppointment(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="min-w-0"><span class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="manual.name"></span><input id="manual-name" type="text" maxlength="150" autocomplete="off" required class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40"></label>
+                        <label class="min-w-0"><span class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="manual.phone"></span><input id="manual-phone" type="tel" inputmode="tel" dir="ltr" maxlength="25" autocomplete="off" required class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40" placeholder="050 123 4567"></label>
+                    </div>
+                    <label class="block"><span class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="manual.service"></span>
+                        <select id="manual-service" required onchange="refreshManualTimes()" class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40"><option value="" data-i18n="manual.choose"></option></select>
+                    </label>
+                    <p id="manual-summary" class="hidden rounded-xl bg-cream px-3 py-2 text-sm font-medium text-roseDark" role="status"></p>
+                    <label id="manual-regions-wrap" class="hidden block"><span class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="manual.regions"></span><select id="manual-regions" onchange="refreshManualTimes()" disabled class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
+                    <div id="manual-custom-fields" class="hidden rounded-2xl border border-roseGold/20 bg-cream/60 p-3 space-y-3">
+                        <label class="block"><span class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="manual.customName"></span><input id="manual-custom-name" type="text" maxlength="120" disabled class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40"></label>
+                        <p class="text-xs text-muted" data-i18n="manual.languageNote"></p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <label class="min-w-0"><span class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="manual.price"></span><input id="manual-price" type="number" min="0" max="100000" step="0.01" inputmode="decimal" dir="ltr" disabled class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40"></label>
+                            <label class="min-w-0"><span class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="manual.duration"></span><input id="manual-duration" type="number" min="5" max="480" step="5" value="60" inputmode="numeric" dir="ltr" onchange="refreshManualTimes()" disabled class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40"></label>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="min-w-0"><span class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="manual.date"></span><input id="manual-date" type="date" dir="ltr" required onchange="refreshManualTimes()" class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40"></label>
+                        <div class="min-w-0"><label class="block text-xs font-semibold text-charcoal mb-1.5" for="manual-time" data-i18n="manual.time"></label><div class="flex gap-2"><select id="manual-time" dir="ltr" required disabled onchange="manualSetBusy()" class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40 flex-1"><option value="" data-i18n="manual.chooseFirst"></option></select><button type="button" onclick="refreshManualTimes()" class="shrink-0 rounded-xl border border-roseGold/25 px-3 text-roseDark" data-i18n-title="manual.refresh" data-i18n-aria="manual.refresh"><i class="fa-solid fa-rotate" aria-hidden="true"></i></button></div></div>
+                    </div>
+                    <label class="flex items-start gap-2 rounded-xl bg-cream p-3 text-sm text-charcoal cursor-pointer"><input id="manual-consent" type="checkbox" class="mt-0.5 rounded text-roseGold"><span data-i18n="manual.consent"></span></label>
+                    <button id="manual-submit" type="submit" disabled class="w-full sm:w-auto rounded-xl px-6 py-3 bg-charcoal text-white text-sm font-semibold shadow-sm hover:bg-roseDark transition disabled:opacity-50 disabled:cursor-not-allowed" data-i18n="manual.submit"></button>
+                    <p id="manual-status" role="status" aria-live="polite" class="text-sm font-medium"></p>
+                </form>
+            </section>
             <div class="bg-white rounded-3xl p-6 border border-roseGold/20 shadow-sm">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
                     <div>
@@ -928,10 +960,10 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
 
     <!-- App -->
     <script src="assets/js/config.js?v=20261206-series"></script>
-    <script src="assets/js/i18n.js?v=20261206-series"></script>
+    <script src="assets/js/i18n.js?v=20261207-manual"></script>
     <script src="assets/js/data.js?v=20261207-security"></script>
     <script src="assets/js/notify.js?v=20261201-1"></script>
-    <script src="assets/js/app.js?v=20261207-security-final"></script>
+    <script src="assets/js/app.js?v=20261207-manual"></script>
 
     <script>
     (() => {
