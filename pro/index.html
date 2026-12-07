@@ -276,7 +276,7 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="stylesheet" href="pro.css?v=2">
+<link rel="stylesheet" href="pro.css?v=3">
 </head>
 <body class="min-h-screen flex flex-col antialiased">
 <header class="pro-header"><div class="pro-brand"><img src="icon-192.png" alt="" width="46" height="46"><div><strong>Altin Beauty</strong><span>PRO · <span data-i18n="pro.management"></span></span></div></div><div class="pro-lang" aria-label="Language"><button type="button" class="lang-btn" data-lang="tr" onclick="setLang('tr')">TR</button><button type="button" class="lang-btn" data-lang="he" onclick="setLang('he')">עב</button><button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button></div></header>
@@ -385,9 +385,12 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
                 </div>
                 <form id="manual-form" onsubmit="submitManualAppointment(event)" class="space-y-4">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <label class="min-w-0"><span class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="manual.name"></span><input id="manual-name" type="text" maxlength="150" autocomplete="off" required class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40"></label>
-                        <label class="min-w-0"><span class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="manual.phone"></span><input id="manual-phone" type="tel" inputmode="tel" dir="ltr" maxlength="25" autocomplete="off" required class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40" placeholder="050 123 4567"></label>
+                        <label class="min-w-0"><span class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="manual.name"></span><input id="manual-name" name="customer-name" type="text" maxlength="150" autocomplete="section-booking name" required class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40"></label>
+                        <label class="min-w-0"><span class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="manual.phone"></span><input id="manual-phone" name="customer-phone" type="tel" inputmode="tel" dir="ltr" maxlength="25" autocomplete="section-booking tel" required class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40" placeholder="050 123 4567"></label>
                     </div>
+                    <div class="pro-contact-actions"><button type="button" id="pro-contact-pick"><i class="fa-regular fa-address-book" aria-hidden="true"></i><span data-contact-text="device"></span></button><button type="button" id="pro-customer-pick"><i class="fa-solid fa-users" aria-hidden="true"></i><span data-contact-text="registered"></span></button></div>
+                    <p id="pro-contact-hint" hidden role="status" class="pro-contact-hint"></p>
+                    <div id="pro-contact-results" hidden class="pro-contact-results"><div class="pro-contact-head"><strong id="pro-contact-title"></strong><button id="pro-contact-close" type="button" aria-label="Close">✕</button></div><input id="pro-contact-search" type="search" autocomplete="off" aria-label="Search" hidden><div id="pro-contact-list"></div></div>
                     <label class="block"><span class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="manual.service"></span>
                         <select id="manual-service" required onchange="refreshManualTimes()" class="w-full min-w-0 rounded-xl border border-roseGold/25 bg-white px-3 py-3 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-roseGold/40"><option value="" data-i18n="manual.choose"></option></select>
                     </label>
@@ -630,4 +633,5 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
 
     
 <script src="pro.js?v=2"></script>
+<script src="contacts.js?v=1"></script>
 </body></html>
