@@ -21,7 +21,7 @@ let initialCalendarReady = false;
 let settingsReady = false;
 let selectedServiceIds = [];
 let electrolysisRegions=1;
-function setElectrolysisRegions(n){electrolysisRegions=Number(n);selectedTime=null;renderBookingSection();}
+function setElectrolysisRegions(n){electrolysisRegions=Number(n);renderBookingSection();}
 async function setNeedlePaid(el){try{const {error}=await DB.sb.rpc('admin_set_needle_paid',{p_phone:el.dataset.phone,p_paid:el.checked});if(error)throw error;await renderAdminDashboard();}catch(e){el.checked=!el.checked;showToast(t('toast.error'),'error');}}
 async function setCustomerMarketing(el){
     const epoch=adminEpoch;
@@ -401,6 +401,21 @@ function bookingLeadAllowed(date,time,now=Date.now()){
     const candidate=date+'T'+time+':00';
     return candidate>cutoff || (candidate===cutoff&&threshold.getUTCMilliseconds()===0);
 }
+// Before a treatment is selected, show times that fit at least one offered treatment.
+function bookingCalendarDuration(){
+    const selected=selectedBookingService();
+    if(selected)return Number(selected.duration)||0;
+    const durations=CFG.services.filter(s=>s.active!==false&&s.id!=='__manual__').map(s=>Number(s.duration)).filter(d=>Number.isFinite(d)&&d>0);
+    return durations.length?Math.min(...durations):0;
+}
+function bookingTimeFits(timeStr,duration=bookingCalendarDuration(),now=Date.now()){
+    if(!duration||!/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(timeStr))return false;
+    if(availabilityDate!==selectedDate||availabilityLoading)return false;
+    const day=parseISODate(selectedDate).getDay();
+    const hours=dailyHours(day);
+    const [h,m]=timeStr.split(':').map(Number),start=h*60+m;
+    return settings.openDays.includes(day)&&start>=hours.start&&start+duration<=hours.end&&bookingLeadAllowed(selectedDate,timeStr,now)&&!bookedSlots.some(t=>{const [bh,bm]=t.split(':').map(Number);const b=bh*60+bm;return b>=start&&b<start+duration+15;});
+}
 function renderTimeSlots() {
     const slotsGrid = document.getElementById('time-slots-grid');
     if (!initialCalendarReady) { slotsGrid.innerHTML = ''; return; }
@@ -423,36 +438,26 @@ function renderTimeSlots() {
     const step = settings.slotMinutes || 60;
     const hours = dailyHours(dayOfWeek);
 
+    const duration=bookingCalendarDuration();
+    if(selectedTime&&!bookingTimeFits(selectedTime,duration,now))selectedTime=null;
     let html = '';
     let previousAvailable = false, hiddenCount = 0;
     for (let m = hours.start; m < hours.end; m += step) {
         const timeStr = hhmm(m);
-        const duration = selectedBookingService()?.duration || 0;
-        if(!duration)continue;
-        const isBooked = m + duration > hours.end || bookedSlots.some(t => { const [h,min] = t.split(':').map(Number); const b = h*60+min; return b >= m && b < m+duration+15; });
-        const isPast = !bookingLeadAllowed(selectedDate,timeStr,now);
         const isSelected = selectedTime === timeStr;
-
-        const available = !isBooked && !isPast;
+        const available = bookingTimeFits(timeStr,duration,now);
         const firstAvailable = available && !previousAvailable;
         previousAvailable = available;
         if (!available) continue;
         if (!showAllBookingTimes && m % 30 !== 0 && !firstAvailable && !isSelected) { hiddenCount++; continue; }
-        if (isBooked || isPast) {
-            html += `
-                <button type="button" disabled class="py-2.5 px-2 rounded-xl ${isBooked ? 'bg-rose-50 border-rose-200 text-rose-400' : 'bg-gray-50 border-gray-200 text-gray-400'} border text-xs font-semibold cursor-not-allowed flex flex-col items-center">
-                    <span class="line-through" dir="ltr">${timeStr}</span>
-                    <span class="text-[10px] font-bold">${esc(isBooked ? t('slot.booked') : t('slot.past'))}</span>
-                </button>`;
-        } else {
             html += `
                 <button type="button" onclick="selectTime('${timeStr}')" class="py-2.5 px-2 rounded-xl border text-xs font-bold transition flex flex-col items-center ${isSelected ? 'bg-roseGold text-white border-roseGold shadow-sm' : 'bg-emerald-50/60 border-emerald-300 text-emerald-900 hover:bg-emerald-100'}">
                     <span dir="ltr">${timeStr}</span>
                     <span class="text-[10px] font-medium ${isSelected ? 'text-white' : 'text-emerald-700'}">${esc(t('slot.available'))}</span>
                 </button>`;
-        }
     }
     if (!html) html = '<p class="col-span-full text-sm text-muted">' + esc(t('slot.none')) + '</p>';
+    else if(!selectedServiceIds.length)html='<p class="col-span-full text-xs text-muted" role="note">'+esc(t('slot.previewNote'))+'</p>'+html;
     if (hiddenCount || showAllBookingTimes) html += '<button type="button" class="col-span-full py-3 rounded-xl border border-roseGold/30 text-sm font-semibold text-roseDark" onclick="toggleBookingTimes()">' + esc(t(showAllBookingTimes ? 'slot.less' : 'slot.more')) + '</button>';
     slotsGrid.innerHTML = html;
 }
@@ -463,7 +468,7 @@ function selectService(id) {
     if(!CFG.services.some(x=>x.id===id))return;
     if(selectedServiceIds.includes(id))selectedServiceIds=selectedServiceIds.filter(x=>x!==id);
     else selectedServiceIds.push(id);
-    selectedTime=null;renderBookingSection();
+    renderBookingSection();
 }
 async function selectDate(dateStr) {
     if (!initialCalendarReady) return;
@@ -474,7 +479,7 @@ async function selectDate(dateStr) {
     await refreshBookedSlots();
     renderBookingSection();
 }
-function selectTime(timeStr) { if (availabilityDate !== selectedDate || availabilityLoading || bookedSlots.includes(timeStr)) return; if(!bookingLeadAllowed(selectedDate,timeStr)){selectedTime=null;renderTimeSlots();updateBookingSummary();showToast(t('toast.bookingLeadTime'),'error');return;} selectedTime = timeStr; renderTimeSlots(); updateBookingSummary(); }
+function selectTime(timeStr) { if (availabilityDate !== selectedDate || availabilityLoading) return; if(!bookingTimeFits(timeStr)){selectedTime=null;renderTimeSlots();updateBookingSummary();showToast(t(bookingLeadAllowed(selectedDate,timeStr)?'toast.slotTaken':'toast.bookingLeadTime'),'error');return;} selectedTime=timeStr;renderTimeSlots();updateBookingSummary(); }
 
 function updateBookingSummary() {
     const srv = selectedBookingService();
@@ -492,7 +497,8 @@ async function handleBookingSubmit(e) {
 
     if(!bookingLeadAllowed(selectedDate,selectedTime)){selectedTime=null;renderTimeSlots();updateBookingSummary();showToast(t('toast.bookingLeadTime'),'error');return;}
     const srv = selectedBookingService();
-    if(!srv){showToast(t('toast.pickTime'),'error');return;}
+    if(!srv){showToast(t('toast.pickService'),'error');return;}
+    if(!bookingTimeFits(selectedTime,srv.duration)){selectedTime=null;renderTimeSlots();updateBookingSummary();showToast(t('toast.slotTaken'),'error');return;}
     const btn = document.getElementById('booking-submit');
     btn.disabled = true;
 
