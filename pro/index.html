@@ -347,6 +347,39 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
 #admin-appointments-tbody td:last-child>div{flex-wrap:wrap}
 #admin-appointments-tbody .pc-legacy-edit{flex:1 0 100%;background:#eee0ce;color:#634529;border:1px solid #ddcbb4;border-radius:12px;font-size:13px;font-weight:700;min-height:44px}
 </style>
+<style id="pro-customer-profile-v1">
+#pro-customer-search-wrap{display:grid;gap:7px;margin:0 0 14px}
+#pro-customer-search-wrap input{border:1px solid #dfd0bc;border-radius:12px;background:#fffdf9;padding:10px 12px;color:#302722}
+#pro-customer-search-count{font-size:12px;color:#756b62}
+#admin-customers-tbody tr[hidden]{display:none!important}
+#admin-customers-tbody .pp-open{display:block;width:100%;margin:0 0 8px;text-align:start;border:0;background:transparent;color:#805b3b;font-size:16px;font-weight:750;line-height:1.35;overflow-wrap:anywhere}
+#admin-customers-tbody .pp-open span{display:block;color:#756b62;font-size:11px;font-weight:500}
+#pro-profile-dialog{position:fixed;inset:0;margin:auto;width:min(530px,calc(100% - 24px));max-width:calc(100% - 24px);max-height:calc(100% - 28px);overflow:auto;padding:18px;border:1px solid #ddcbb4;border-radius:20px;background:#fffdf9;color:#302722;box-shadow:0 20px 70px #30272266}
+#pro-profile-dialog::backdrop{background:#30272288}
+.pp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.pp-head h2{font-size:18px;font-weight:750;overflow-wrap:anywhere}
+#pro-profile-dialog button{min-height:44px;border:1px solid #e2d3bf;background:#f5eee4;color:#634529;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700}
+#pro-profile-dialog button:focus-visible,#admin-customers-tbody .pp-open:focus-visible{outline:2px solid #a17b50;outline-offset:2px}
+.pp-person{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #e6dacb;background:#f8f3ec;border-radius:16px}
+.pp-avatar{display:grid;place-items:center;width:48px;height:48px;flex:none;background:#e9d8bd;color:#805b3b;border-radius:50%;font-weight:750;font-size:18px}
+.pp-person-info{min-width:0;display:grid;gap:3px;overflow-wrap:anywhere}
+.pp-person-info strong{font-size:17px}
+.pp-muted{font-size:12px;color:#756b62;line-height:1.5;overflow-wrap:anywhere}
+.pp-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}
+.pp-metric{padding:10px 6px;border:1px solid #e6dacb;background:white;border-radius:12px;text-align:center}
+.pp-metric strong{display:block;font-size:20px;color:#493725}
+.pp-metric span{font-size:11px;color:#756b62;overflow-wrap:anywhere}
+.pp-section{display:grid;gap:8px;margin-top:16px}
+.pp-section h3{font-size:15px;font-weight:750}
+.pp-record{border:1px solid #e6dacb;border-radius:12px;background:white;padding:10px;display:grid;gap:4px;overflow-wrap:anywhere}
+.pp-record-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;font-size:12px;color:#756b62}
+.pp-record strong{font-size:14px}
+.pp-record-status{font-weight:650;color:#805b3b}
+.pp-record[data-status=cancelled] .pp-record-status,.pp-record[data-status=no_show] .pp-record-status{color:#a32638}
+.pp-record[data-status=done] .pp-record-status{color:#236b47}
+.pp-error{font-size:13px;color:#a32638}
+.pp-more{width:100%;margin-top:10px}
+</style>
 </head>
 <body class="min-h-screen flex flex-col antialiased">
 <div id="pro-startup" role="status" aria-live="polite">
@@ -899,6 +932,107 @@ function decorateLegacy(){
  new MutationObserver(safeRender).observe(panel,{attributes:true,attributeFilter:['hidden','class','data-screen']});
  new MutationObserver(safeRender).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  safeRender();
+}
+document.addEventListener('DOMContentLoaded',install,{once:true});
+})();
+</script>
+<script id="pro-customer-profile-v1-script">
+(function(){
+'use strict';
+const words={
+tr:{profile:'Müşteri profili',view:'Profili aç',search:'İsim veya telefon ile ara',count:n=>n+' müşteri',close:'Kapat',loading:'Randevu geçmişi yükleniyor…',empty:'Kayıtlı randevu bulunamadı.',error:'Müşteri geçmişi yüklenemedi. Tekrar deneyin.',retry:'Tekrar dene',total:'Randevu kaydı',upcoming:'Yaklaşan',cancelled:'İptal',upcomingTitle:'Yaklaşan randevular',historyTitle:'Geçmiş ve iptal edilen randevular',confirmed:'Randevu onaylı',past:'Geçmiş randevu · tamamlanma kaydı yok',done:'Tamamlandı',no_show:'Gelmedi',cancelledStatus:'İptal edildi',price:'Randevu fiyatı',note:'Randevu notu',minutes:'dk',marketing:'Kampanya izni',yes:'Var',no:'Yok',more:'Daha fazla göster',shown:(n,t)=>n+' / '+t+' kayıt gösteriliyor',partial:'Sayaçlar yüklenen kayıtları gösterir.',newBooking:'Yeni randevu'},
+en:{profile:'Client profile',view:'Open profile',search:'Search name or phone',count:n=>n+' clients',close:'Close',loading:'Loading appointment history…',empty:'No recorded appointments.',error:'Could not load the client history. Try again.',retry:'Try again',total:'Appointments',upcoming:'Upcoming',cancelled:'Cancelled',upcomingTitle:'Upcoming appointments',historyTitle:'Past and cancelled appointments',confirmed:'Booking confirmed',past:'Past appointment · completion not recorded',done:'Completed',no_show:'No-show',cancelledStatus:'Cancelled',price:'Appointment price',note:'Appointment note',minutes:'min',marketing:'Marketing consent',yes:'Yes',no:'No',more:'Show more',shown:(n,t)=>n+' / '+t+' records shown',partial:'Counters reflect loaded records.',newBooking:'New appointment'},
+he:{profile:'פרופיל לקוח',view:'פתיחת פרופיל',search:'חיפוש לפי שם או טלפון',count:n=>n+' לקוחות',close:'סגירה',loading:'טוען היסטוריית תורים…',empty:'אין תורים רשומים.',error:'לא ניתן לטעון את היסטוריית התורים. נסו שוב.',retry:'ניסיון נוסף',total:'תורים רשומים',upcoming:'תורים קרובים',cancelled:'ביטולים',upcomingTitle:'תורים קרובים',historyTitle:'תורים קודמים וביטולים',confirmed:'התור מאושר',past:'תור קודם · לא נרשם סיום טיפול',done:'הושלם',no_show:'לא הגיע',cancelledStatus:'בוטל',price:'מחיר התור',note:'הערת תור',minutes:'דק׳',marketing:'אישור שיווקי',yes:'יש',no:'אין',more:'הצגת עוד',shown:(n,t)=>n+' / '+t+' רשומות מוצגות',partial:'המונים מתייחסים לרשומות שנטענו.',newBooking:'קביעת תור חדש'}
+};
+const normalize=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f\u0591-\u05c7]/g,'').toLocaleLowerCase('tr').replace(/ı/g,'i');
+const digits=s=>String(s||'').replace(/\D/g,'');
+function matches(c,q){const value=normalize(q.trim()),d=digits(q),p=digits(c.phone);if(!value)return true;return normalize(c.name).includes(value)||normalize(c.phone).includes(value)||(/^[+0-9()\s-]+$/.test(q)&&d.length>0&&(p.includes(d)||p.replace(/^972/,'0').includes(d)))}
+function isUpcoming(a,now){return a.status==='confirmed'&&(a.date>now.date||(a.date===now.date&&Number(a.time.slice(0,2))*60+Number(a.time.slice(3,5))>=now.minutes))}
+function partition(records,now){const up=records.filter(a=>isUpcoming(a,now)).sort((a,b)=>(a.date+a.time+a.id).localeCompare(b.date+b.time+b.id));const history=records.filter(a=>!isUpcoming(a,now)).sort((a,b)=>(b.date+b.time+b.id).localeCompare(a.date+a.time+a.id));return {up,history,cancelled:records.filter(a=>a.status==='cancelled').length}}
+function install(){
+ const panel=document.getElementById('admin-view'),table=document.getElementById('admin-customers-tbody'),container=document.getElementById('pro-customer-card');
+ if(!panel||!table||!container)return;
+ const wrapper=document.createElement('div');wrapper.id='pro-customer-search-wrap';
+ const search=document.createElement('input');search.type='search';search.autocomplete='off';
+ const count=document.createElement('p');count.id='pro-customer-search-count';count.setAttribute('aria-live','polite');wrapper.append(search,count);
+ const tableWrap=table.closest('.overflow-x-auto');if(!tableWrap)return;tableWrap.before(wrapper);
+ let dialog=null,generation=0;
+ const w=()=>words[document.documentElement.lang]||words.tr;
+ const authenticated=()=>currentView==='admin'&&!panel.hidden&&!panel.classList.contains('hidden');
+ const active=()=>authenticated()&&panel.dataset.screen==='customers';
+ function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=String(txt);return e}
+ function button(txt,fn,cls=''){const b=el('button',cls,txt);b.type='button';b.addEventListener('click',fn);return b}
+ function closeProfile(){generation++;if(dialog){const d=dialog;dialog=null;if(d.open)d.close();d.remove()}}
+ function decorate(){
+  if(!authenticated()){closeProfile();search.value='';count.textContent='';return}
+  if(!active()){closeProfile();return}
+  const l=w();search.placeholder=l.search;search.setAttribute('aria-label',l.search);
+  let n=0;
+  const customers=new Map((adminData.customers||[]).map(c=>[c.phone,c]));
+  for(const row of table.querySelectorAll('tr')){
+   const source=row.querySelector('input[data-phone]'),c=source&&customers.get(source.dataset.phone);
+   if(!c){row.hidden=false;continue}
+   let b=row.querySelector('.pp-open');
+   if(!b){
+    const cell=row.cells[0];b=button(c.name,()=>openProfile(c.phone),'pp-open');const hint=el('span','',l.view+' ›');b.append(hint);
+    const first=cell.firstChild;if(first?.nodeType===3)first.remove();cell.prepend(b);
+   }else{b.firstChild.textContent=c.name;b.querySelector('span').textContent=l.view+' ›'}
+   row.hidden=!matches(c,search.value);if(!row.hidden)n++
+  }
+  count.textContent=l.count(n)
+ }
+ async function openProfile(phone){
+  if(!active()||dialog)return;
+  const existing=(adminData.customers||[]).find(c=>c.phone===phone);if(!existing)return;
+  const epoch=adminEpoch,l=w(),lng=document.documentElement.lang;
+  const d=el('dialog','');d.id='pro-profile-dialog';d.lang=lng;d.dir=lng==='he'?'rtl':'ltr';d.setAttribute('aria-labelledby','pp-heading');dialog=d;
+  const head=el('div','pp-head'),title=el('h2','',''+l.profile);title.id='pp-heading';
+  const close=button(l.close,closeProfile);close.autofocus=true;head.append(title,close);
+  const body=el('div',''),person=el('div','pp-person'),avatar=el('div','pp-avatar',Array.from(existing.name.trim())[0]?.toUpperCase()||'•'),info=el('div','pp-person-info');
+  const name=el('strong','',existing.name),number=el('span','pp-muted',existing.phone);number.dir='ltr';info.append(name,number);
+  if(existing.email)info.append(el('span','pp-muted',existing.email));info.append(el('span','pp-muted',l.marketing+': '+(existing.consentMarketing?l.yes:l.no)));
+  person.append(avatar,info);const recordsRoot=el('div','');recordsRoot.setAttribute('aria-live','polite');
+  body.append(person,recordsRoot);d.append(head,body);document.body.append(d);
+  d.addEventListener('close',()=>{if(dialog===d)closeProfile();else d.remove()},{once:true});
+  try{d.showModal();close.focus({preventScroll:true})}catch{closeProfile();return}
+  let limit=50,customerId=null;
+  const still=()=>dialog===d&&d.open&&active()&&epoch===adminEpoch;
+  function showRecord(a){
+   const now=manualLocalNow(),up=isUpcoming(a,now),status=a.status==='cancelled'?l.cancelledStatus:a.status==='done'?l.done:a.status==='no_show'?l.no_show:up?l.confirmed:l.past;
+   const card=el('article','pp-record');card.dataset.status=a.status;
+   const top=el('div','pp-record-top'),dt=el('span','',fmtDate(a.date,{day:'numeric',month:'short',year:'numeric'})+' · '+a.time),label=el('span','pp-record-status',status);top.append(dt,label);card.append(top);
+   const svc=serviceById(a.service_id),name=a.service_ids?.length>1||a.service_id==='electrolysis'?a.service_name:svc?L(svc.name):a.service_name;
+   card.append(el('strong','',name||'—'));
+   const meta=[];if(a.duration_minutes)meta.push(a.duration_minutes+' '+l.minutes);if(a.price!=null)meta.push(l.price+': '+money(Number(a.price)));if(meta.length)card.append(el('p','pp-muted',meta.join(' · ')));
+   if(a.note)card.append(el('p','pp-muted',l.note+': '+a.note));
+   return card
+  }
+  async function load(){
+   const g=++generation;recordsRoot.replaceChildren(el('p','pp-muted',l.loading));
+   try{
+    if(!(await DB.isAdmin())||!still()||g!==generation)return;
+    if(!customerId){const {data,error}=await DB.sb.from('customers').select('id').eq('phone',phone).maybeSingle();if(!still()||g!==generation)return;if(error||!data?.id)throw Error('CUSTOMER_NOT_FOUND');customerId=data.id}
+    const fields='id,date,time,service_id,service_ids,service_name,status,price,duration_minutes,note';
+    const base=()=>DB.sb.from('appointments').select(fields,{count:'exact'}).order('date',{ascending:false}).order('time',{ascending:false}).order('id').limit(limit);
+    const [linked,legacy]=await Promise.all([base().eq('customer_id',customerId),base().is('customer_id',null).eq('phone',phone)]);
+    if(!still()||g!==generation)return;if(linked.error||legacy.error)throw Error('HISTORY_ERROR');
+    const records=[...new Map([...(linked.data||[]),...(legacy.data||[])].map(a=>[a.id,a])).values()],total=(linked.count??linked.data?.length??0)+(legacy.count??legacy.data?.length??0);
+    const {up,history,cancelled}=partition(records,manualLocalNow());
+    const metrics=el('div','pp-metrics');
+    for(const [n,label] of [[total,l.total],[up.length,l.upcoming],[cancelled,l.cancelled]]){const m=el('div','pp-metric');m.append(el('strong','',n),el('span','',label));metrics.append(m)}
+    recordsRoot.replaceChildren(metrics);
+    if(records.length<total)recordsRoot.append(el('p','pp-muted',l.shown(records.length,total)+' · '+l.partial));
+    for(const [list,heading] of [[up,l.upcomingTitle],[history,l.historyTitle]]){const section=el('section','pp-section');section.append(el('h3','',heading));if(!list.length)section.append(el('p','pp-muted',l.empty));else for(const a of list)section.append(showRecord(a));recordsRoot.append(section)}
+    if(records.length<total&&limit<1000)recordsRoot.append(button(l.more,()=>{limit=Math.min(1000,limit+50);void load()},'pp-more'));
+   }catch{if(still()&&g===generation)recordsRoot.replaceChildren(el('p','pp-error',l.error),button(l.retry,load))}
+  }
+  void load()
+ }
+ search.addEventListener('input',decorate);
+ new MutationObserver(decorate).observe(table,{childList:true});
+ new MutationObserver(decorate).observe(panel,{attributes:true,attributeFilter:['hidden','class','data-screen']});
+ new MutationObserver(()=>{closeProfile();decorate()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ decorate()
 }
 document.addEventListener('DOMContentLoaded',install,{once:true});
 })();
