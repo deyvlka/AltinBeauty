@@ -393,6 +393,14 @@ function renderBookingSection() {
 }
 
 function dailyHours(day) { return settings.dailyHours?.[day] || {start:settings.startHour*60,end:settings.endHour*60}; }
+function bookingLeadAllowed(date,time,now=Date.now()){
+    const threshold=new Date(now+60*60*1000);
+    const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(threshold);
+    const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));
+    const cutoff=p.year+'-'+p.month+'-'+p.day+'T'+p.hour+':'+p.minute+':'+p.second;
+    const candidate=date+'T'+time+':00';
+    return candidate>cutoff || (candidate===cutoff&&threshold.getUTCMilliseconds()===0);
+}
 function renderTimeSlots() {
     const slotsGrid = document.getElementById('time-slots-grid');
     if (!initialCalendarReady) { slotsGrid.innerHTML = ''; return; }
@@ -411,9 +419,7 @@ function renderTimeSlots() {
         slotsGrid.innerHTML = availabilityLoading ? '<p class="col-span-full text-sm text-muted" role="status">' + esc(t('calendar.loading')) + '</p>' : '<button type="button" class="col-span-full p-3 rounded-xl border border-roseGold/30" onclick="selectDate(selectedDate)">' + esc(t('calendar.retry')) + '</button>';
         return;
     }
-    const now = new Date();
-    const isToday = selectedDate === toISODate(now);
-    const nowMins = now.getHours() * 60 + now.getMinutes();
+    const now = Date.now();
     const step = settings.slotMinutes || 60;
     const hours = dailyHours(dayOfWeek);
 
@@ -423,8 +429,8 @@ function renderTimeSlots() {
         const timeStr = hhmm(m);
         const duration = selectedBookingService()?.duration || 0;
         if(!duration)continue;
-        const isBooked = m + duration > hours.end || bookedSlots.some(t => { const [h,min] = t.split(':').map(Number); const b = h*60+min; return b >= m && b < m+duration+5; });
-        const isPast = isToday && m <= nowMins;
+        const isBooked = m + duration > hours.end || bookedSlots.some(t => { const [h,min] = t.split(':').map(Number); const b = h*60+min; return b >= m && b < m+duration+15; });
+        const isPast = !bookingLeadAllowed(selectedDate,timeStr,now);
         const isSelected = selectedTime === timeStr;
 
         const available = !isBooked && !isPast;
@@ -468,7 +474,7 @@ async function selectDate(dateStr) {
     await refreshBookedSlots();
     renderBookingSection();
 }
-function selectTime(timeStr) { if (availabilityDate !== selectedDate || availabilityLoading || bookedSlots.includes(timeStr)) return; selectedTime = timeStr; renderTimeSlots(); updateBookingSummary(); }
+function selectTime(timeStr) { if (availabilityDate !== selectedDate || availabilityLoading || bookedSlots.includes(timeStr)) return; if(!bookingLeadAllowed(selectedDate,timeStr)){selectedTime=null;renderTimeSlots();updateBookingSummary();showToast(t('toast.bookingLeadTime'),'error');return;} selectedTime = timeStr; renderTimeSlots(); updateBookingSummary(); }
 
 function updateBookingSummary() {
     const srv = selectedBookingService();
@@ -484,6 +490,7 @@ async function handleBookingSubmit(e) {
     e.preventDefault();
     if (availabilityDate !== selectedDate || availabilityLoading || !selectedTime) { showToast(t('toast.pickTime'), 'error'); return; }
 
+    if(!bookingLeadAllowed(selectedDate,selectedTime)){selectedTime=null;renderTimeSlots();updateBookingSummary();showToast(t('toast.bookingLeadTime'),'error');return;}
     const srv = selectedBookingService();
     if(!srv){showToast(t('toast.pickTime'),'error');return;}
     const btn = document.getElementById('booking-submit');
@@ -512,6 +519,11 @@ async function handleBookingSubmit(e) {
         btn.disabled = false;
         if (isRateLimited(err)) {
             showToast(rateLimitMessage(), 'error');
+        } else if (/ACTIVE_BOOKING_EXISTS/.test(String(err?.message||''))) {
+            showToast(t('toast.activeBookingExists'),'error');
+        } else if (/BOOKING_LEAD_TIME/.test(String(err?.message||''))) {
+            showToast(t('toast.bookingLeadTime'),'error');
+            selectedTime=null;await refreshBookedSlots();renderBookingSection();
         } else if (err.code === 'SLOT_TAKEN') {
             showToast(t('toast.slotTaken'), 'error');
             selectedTime = null;
@@ -788,7 +800,7 @@ async function refreshManualTimes(){
         if(freshSettings.openDays.includes(day)&&date>=now.date){
             for(let m=Math.ceil(Number(hours.start)/5)*5;m+duration<=Number(hours.end);m+=5){
                 if(date===now.date&&m<=now.minutes)continue;
-                if(busy.some(b=>b>=m&&b<m+duration+5))continue;
+                if(busy.some(b=>b>=m&&b<m+duration+15))continue;
                 available.push(hhmm(m));
             }
         }
