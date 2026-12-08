@@ -834,7 +834,12 @@ function editAppointment(id){
      else{statusText(w.error,true);time.disabled=true;update()}
    }
  });
- try{dialog.showModal();void refresh()}catch{editDialog=null;dialog.remove();showToast(w.error,'error')}
+ try{
+   // Focus a non-picker control first. Mobile Safari can open the native date picker if the date input receives dialog autofocus.
+   date.disabled=true;time.disabled=true;save.disabled=true;close.autofocus=true;
+   dialog.showModal();close.focus({preventScroll:true});
+   void refresh();
+ }catch{editDialog=null;dialog.remove();showToast(w.error,'error')}
 }
 function decorateLegacy(){
  const w=editWords[document.documentElement.lang]||editWords.tr;
