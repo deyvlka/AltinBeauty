@@ -280,6 +280,12 @@ html[lang="tr"] #customer-view .ab-google-label>[lang="tr"],html[lang="en"] #cus
 @media(min-width:640px) and (max-width:900px){#customer-view #service-selection-grid>.ab-treatment-card{grid-template-columns:28px minmax(0,1fr) auto;gap:6px;padding:10px 8px}#customer-view .ab-treatment-icon{width:28px;height:28px}}
 @media(prefers-reduced-motion:reduce){#customer-view #service-selection-grid>.ab-treatment-card,#customer-view .ab-treatment-indicator{transition:none}}
 </style>
+<style id="ab-treatment-emblems">
+#customer-view .ab-treatment-icon{background:linear-gradient(145deg,#fffaf0 0%,#f4e6ce 100%);border:1px solid #c4a473;border-radius:11px;color:#90652b;box-shadow:inset 0 1px 1px #fff9ed,0 2px 5px #805b3b15}
+#customer-view .ab-treatment-icon svg{width:27px;height:27px;display:block;flex-shrink:0;filter:drop-shadow(0 1px 0 #fff4d9)}
+#customer-view .ab-treatment-card[aria-pressed="true"] .ab-treatment-icon{background:linear-gradient(145deg,#f8ebd2,#e5c99d);border-color:#ab8450;color:#79501c}
+@media(min-width:640px) and (max-width:900px){#customer-view .ab-treatment-icon svg{width:23px;height:23px}}
+</style>
 <style id="ab-december-campaign">
 .ab-campaign{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(105deg,#302722 0%,#503827 48%,#302722 100%);color:#fff1dc;text-align:center;padding:6px 12px;font-size:12px;line-height:1.35;font-weight:600;letter-spacing:.025em;box-shadow:inset 0 -1px 0 #d5b27b80}
 .ab-campaign:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#f7d9a52b 49%,transparent 63%);transform:translateX(-110%);animation:ab-campaign-shine 5.5s ease-in-out infinite}

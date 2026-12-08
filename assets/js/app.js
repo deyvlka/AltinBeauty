@@ -341,6 +341,30 @@ async function refreshBookedSlots() {
     }
 }
 
+// Hand-authored, service-specific vector emblems. No external image requests.
+const AB_TREATMENT_EMBLEMS=Object.freeze({
+  "classic": "<path d=\"M19 4c-7 2-11 8-11 15 0 8 5 13 12 16M20 4c5 4 9 7 9 12l3 6-5 1-1 5c-1 4-5 5-9 4\"/><path d=\"M17 17q4 3 8 0M22 26q2 1 4 0\"/><path d=\"M34 5l1.3 3.7L39 10l-3.7 1.3L34 15l-1.3-3.7L29 10l3.7-1.3Z\" fill=\"currentColor\" stroke=\"none\"/>",
+  "plasma": "<path d=\"M8 32 26 14l5 5-18 18z\" fill=\"currentColor\" fill-opacity=\".16\"/><path d=\"m23 17 5 5M29 10l4-4m0 10 5-1m-9-9 1-4M12 7v8M8 11h8\"/><path d=\"m34 23 2 4 4 2-4 2-2 4-2-4-4-2 4-2Z\" fill=\"currentColor\" stroke=\"none\"/>",
+  "acupuncture": "<path d=\"M6 32q14-8 32 0M9 36q12-6 26 0M14 7l-2 22M23 5v22M32 7l2 22M12 8l4 .4M21 6h4M30 8l4-.4\"/><path d=\"M11 10l3 .3m7-2h4m6 2 3-.3\" stroke-width=\"3\"/>",
+  "mesotherapy": "<path d=\"m11 31 15-15m-9 17 15-15-9-9L8 24zM22 8l5-5 12 12-5 5M30 6l5 5M8 24l-3 8 4 4 8-3M7 35l-4 5m18-26 4 4m-9 1 4 4\"/><path d=\"M32 30q-6 7-6 9a6 6 0 0 0 12 0q0-2-6-9Z\" fill=\"currentColor\" fill-opacity=\".24\"/>",
+  "skin-tags": "<path d=\"M3 30q8-4 14 0t24 0M3 36q8-4 14 0t24 0M18 29c-4-3-2-6 0-7 5-4 11 3 5 7M36 5 24 20m8-17 5 4\"/><circle cx=\"23\" cy=\"21\" r=\"2\" fill=\"currentColor\"/><path d=\"M13 12v6m-3-3h6\"/>",
+  "massage": "<ellipse cx=\"22\" cy=\"32\" rx=\"17\" ry=\"6\" fill=\"currentColor\" fill-opacity=\".18\"/><ellipse cx=\"22\" cy=\"23\" rx=\"12\" ry=\"5\" fill=\"currentColor\" fill-opacity=\".12\"/><ellipse cx=\"22\" cy=\"15\" rx=\"8\" ry=\"4\"/><path d=\"M9 6q-3 3 0 6M22 2q-3 3 0 6M35 6q-3 3 0 6\"/>",
+  "brows": "<path d=\"M4 23Q14 6 38 17Q18 9 4 23Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M8 25q14-8 28-5M6 32q15-10 31-5\" stroke-dasharray=\"2 3\"/><path d=\"M22 4v6m-3-3h6\"/>",
+  "brows-lip": "<path d=\"M5 15Q14 2 37 11Q18 6 5 15Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M7 30q9-11 15-4 6-7 15 4-15 15-30 0Z\" fill=\"currentColor\" fill-opacity=\".18\"/><path d=\"M7 30q15 4 30 0M34 17v6m-3-3h6\"/>",
+  "nose-ears": "<path d=\"M12 6 9 18l-5 7 9 2q4 2 5-2M12 31q5 3 8-1M29 7c-9 0-10 9-6 15 3 4 1 10 6 12 6 2 9-4 9-10V15c0-5-4-8-9-8Z\"/><path d=\"M28 14c5-4 8 3 3 6-4 2-1 5-3 7\"/>",
+  "threading": "<path d=\"M5 7 38 35M39 7 6 35M5 7q19 24 34 0M6 35q18-24 32 0\"/><circle cx=\"22\" cy=\"21\" r=\"3\" fill=\"currentColor\"/><path d=\"M13 39q9-5 18 0\"/>",
+  "electrolysis": "<path d=\"m10 28 15-18 8 6-15 18z\" fill=\"currentColor\" fill-opacity=\".18\"/><path d=\"m24 11 5-7 8 6-5 7M14 30l-8 10M19 22l4 3\"/><path d=\"m31 23-4 8h6l-4 9 10-12h-6l3-5Z\" fill=\"currentColor\" stroke=\"none\"/>",
+  "wax-legs": "<path d=\"M12 4h19l-4 14-1 9 6 12h-9l-5-11-1-9-3 10-1 10H5l3-16z\" fill=\"currentColor\" fill-opacity=\".13\"/><path d=\"m31 24 5 2m-4 4 6 2M7 10l-3 2\"/>",
+  "wax-arms": "<path d=\"M8 4q8 0 11 8l3 12 13 4 5 6-4 5-16-6q-4-1-6-5L5 9Z\" fill=\"currentColor\" fill-opacity=\".15\"/><path d=\"m16 14 8-3m-6 8 8-3M32 10v8m-4-4h8\"/>",
+  "wax-bikini": "<path d=\"M5 8q17 8 34 0l-3 13q-10 4-14 17-4-13-14-17z\" fill=\"currentColor\" fill-opacity=\".18\"/><path d=\"M6 12q16 9 32 0M13 21l9 11 9-11\"/>",
+  "wax-back": "<path d=\"M13 5 8 10l-3 12 6 4 4-7v20h14V19l4 7 6-4-3-12-5-5-4 5H17Z\" fill=\"currentColor\" fill-opacity=\".12\"/><path d=\"M22 13v21m-7-18 5 3m9-3-5 3M17 28l3-2m7 2-3-2\"/>",
+  "wax-chest": "<path d=\"M15 5q0 8-7 12l4 10-2 12h24l-2-12 4-10q-7-4-7-12M12 17q5 7 10 2 5 5 10-2M16 28q6 4 12 0\"/><circle cx=\"22\" cy=\"34\" r=\"1.4\" fill=\"currentColor\"/><path d=\"M38 4v8m-4-4h8\"/>",
+  "cellulite": "<path d=\"M6 27q7-7 14-1t18 0M6 35q7-7 14-1t18 0\"/><rect x=\"8\" y=\"5\" width=\"12\" height=\"15\" rx=\"4\" fill=\"currentColor\" fill-opacity=\".18\"/><rect x=\"25\" y=\"5\" width=\"12\" height=\"15\" rx=\"4\" fill=\"currentColor\" fill-opacity=\".18\"/><path d=\"m23 17-4 7h5l-3 7 8-10h-5l3-4Z\" fill=\"currentColor\" stroke=\"none\"/>"
+});
+function treatmentEmblem(id){
+    const artwork=Object.prototype.hasOwnProperty.call(AB_TREATMENT_EMBLEMS,id)?AB_TREATMENT_EMBLEMS[id]:'<path d="M22 5q-12 10 0 20 12-10 0-20ZM6 18q0 15 16 16 16-1 16-16-12 1-16 10-4-9-16-10Z"/>';
+    return '<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+artwork+'</svg>';
+}
 function renderBookingSection() {
     document.getElementById('hero-working-hours').textContent = !settingsReady ? '' : `${hhmm(dailyHours(parseISODate(selectedDate).getDay()).start)} - ${hhmm(dailyHours(parseISODate(selectedDate).getDay()).end)}`;
 
@@ -349,7 +373,7 @@ function renderBookingSection() {
         const isSelected = selectedServiceIds.includes(srv.id);
         if(PUBLIC_MODE)return `
             <button type="button" aria-pressed="${isSelected}" onclick="selectService(this.dataset.serviceId)" data-service-id="${esc(srv.id)}" class="ab-treatment-card">
-                <span class="ab-treatment-icon" aria-hidden="true"><i class="fa-solid ${esc(srv.icon)}"></i></span>
+                <span class="ab-treatment-icon" aria-hidden="true">${treatmentEmblem(srv.id)}</span>
                 <span class="ab-treatment-details">
                     <span class="ab-treatment-name">${esc(L(srv.name))}</span>
                     <span class="ab-treatment-duration">${esc(t('service.minutes',{n:srv.duration}))}</span>${srv.sessions ? `<span class="ab-treatment-duration">${esc(t('service.series',{n:srv.sessions}))}</span>` : ''}
