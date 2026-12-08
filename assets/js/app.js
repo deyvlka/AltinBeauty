@@ -62,6 +62,8 @@ let adminEpoch = 0, adminRenderGeneration = 0;
 function clearAdminData() {
     adminEpoch++;
     adminRenderGeneration++;
+    const cancelDialog=document.getElementById('appointment-cancel-dialog');
+    if(cancelDialog?.open)cancelDialog.close();
     adminData = { appointments: [], customers: [], orders: [] };
     campaignDraftPreview = null;
     manualReset();
@@ -1017,7 +1019,7 @@ async function renderAdminDashboard() {
                             <button onclick="triggerReminderWhatsApp(this.dataset.id)" data-id="${esc(apt.id)}" class="px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-whatsapp hover:text-white text-xs font-bold transition" title="${esc(t('apt.remindTitle'))}">
                                 <i class="fa-brands fa-whatsapp me-1"></i> ${esc(t('apt.remind'))}
                             </button>
-                            <button onclick="cancelAppointment(this.dataset.id)" data-id="${esc(apt.id)}" class="px-2.5 py-1.5 rounded-full bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white text-xs font-semibold transition" title="${esc(t('apt.cancelTitle'))}">
+                            <button type="button" aria-label="${esc(t('apt.cancelTitle'))}" onclick="cancelAppointment(this.dataset.id)" data-id="${esc(apt.id)}" class="px-2.5 py-1.5 rounded-full bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white text-xs font-semibold transition" title="${esc(t('apt.cancelTitle'))}">
                                 <i class="fa-solid fa-xmark"></i>
                             </button>
                         </div>
@@ -1123,14 +1125,82 @@ async function triggerReminderWhatsApp(aptId) {
     });
 }
 
+// Explicit in-app confirmation: native browser dialogs may be suppressed in installed PWAs.
+let appointmentCancelPending = false;
+function confirmAppointmentCancellation(apt) {
+    const words = ({
+        tr: {title:'Randevu iptal edilsin mi?', no:'Hayır, vazgeç', yes:'Evet, iptal et', note:'Onaylarsanız randevu iptal edilir ve saati yeniden müsait olur.'},
+        en: {title:'Cancel this appointment?', no:'No, keep appointment', yes:'Yes, cancel appointment', note:'If you confirm, the appointment will be cancelled and its time will become available again.'},
+        he: {title:'לבטל את התור?', no:'לא, להשאיר את התור', yes:'כן, לבטל את התור', note:'לאחר האישור התור יבוטל והשעה תתפנה שוב.'}
+    })[lang] || {title:'Cancel this appointment?',no:'No, keep appointment',yes:'Yes, cancel appointment',note:'Confirm only if you want to cancel the appointment.'};
+    return new Promise(resolve => {
+        const dialog = document.createElement('dialog');
+        dialog.id = 'appointment-cancel-dialog';
+        dialog.setAttribute('aria-labelledby','appointment-cancel-heading');
+        dialog.setAttribute('aria-describedby','appointment-cancel-details appointment-cancel-note');
+        dialog.dir = lang === 'he' ? 'rtl' : 'ltr';
+        dialog.lang = lang;
+        dialog.style.cssText = 'position:fixed;inset:0;margin:auto;width:min(420px,calc(100% - 32px));max-width:calc(100% - 32px);max-height:calc(100% - 32px);overflow:auto;padding:22px;border:1px solid #ddcbb4;border-radius:20px;background:#fffdf9;color:#302722;box-shadow:0 20px 70px #30272266;box-sizing:border-box;';
+        const style = document.createElement('style');
+        style.textContent = '#appointment-cancel-dialog::backdrop{background:rgba(48,39,34,.58)} #appointment-cancel-dialog button:focus-visible{outline:3px solid #a17b50;outline-offset:3px}';
+        const heading = document.createElement('h2');
+        heading.id = 'appointment-cancel-heading';
+        heading.style.cssText = 'font-size:20px;font-weight:700;line-height:1.4;margin:0 0 12px;';
+        heading.textContent = words.title;
+        const details = document.createElement('p');
+        details.id = 'appointment-cancel-details';
+        details.style.cssText = 'font-size:16px;font-weight:700;line-height:1.5;overflow-wrap:anywhere;margin:0 0 10px;';
+        details.textContent = apt.customerName + ' • ' + fmtDate(apt.date,{day:'numeric',month:'long',year:'numeric'}) + ' • ' + apt.time;
+        const note = document.createElement('p');
+        note.id = 'appointment-cancel-note';
+        note.style.cssText = 'font-size:14px;line-height:1.5;margin:0 0 20px;';
+        note.textContent = words.note;
+        const actions = document.createElement('div');
+        actions.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;';
+        const no = document.createElement('button'), yes = document.createElement('button');
+        for (const button of [no,yes]) {
+            button.type='button';
+            button.style.cssText='flex:1 1 140px;min-height:48px;padding:12px;border-radius:12px;font-size:14px;font-weight:700;line-height:1.4;';
+        }
+        no.textContent=words.no;
+        no.style.cssText+='background:#f4ece2;color:#493725;border:1px solid #d6c1a8;';
+        no.autofocus=true;
+        yes.textContent=words.yes;
+        yes.style.cssText+='background:#a32638;color:white;border:1px solid #a32638;';
+        let approved=false, finished=false;
+        const finish=()=>{if(finished)return;finished=true;dialog.remove();resolve(approved);};
+        no.addEventListener('click',()=>{approved=false;dialog.close();});
+        yes.addEventListener('click',()=>{approved=true;dialog.close();});
+        dialog.addEventListener('cancel',event=>{event.preventDefault();approved=false;dialog.close();});
+        dialog.addEventListener('close',finish,{once:true});
+        actions.append(no,yes);
+        dialog.append(style,heading,details,note,actions);
+        document.body.append(dialog);
+        try {
+            if(typeof dialog.showModal!=='function')throw Error('DIALOG_UNAVAILABLE');
+            dialog.showModal();
+            no.focus();
+        } catch { approved=false;finish(); }
+    });
+}
 async function cancelAppointment(aptId) {
-    const apt = adminData.appointments.find(a => a.id === aptId);
-    if (apt && !confirm(t('apt.confirmCancel', { name: apt.customerName }))) return;
+    if(appointmentCancelPending || currentView!=='admin')return;
+    const apt = adminData.appointments.find(a => String(a.id) === String(aptId));
+    if(!apt)return;
+    const epoch=adminEpoch;
+    appointmentCancelPending=true;
     try {
-        await DB.cancelAppointment(aptId);
+        if(!(await confirmAppointmentCancellation(apt)))return;
+        if(epoch!==adminEpoch||currentView!=='admin')return;
+        if(!adminData.appointments.some(a=>String(a.id)===String(aptId)))return;
+        if(DB.mode==='supabase'&&!(await DB.isAdmin()))return;
+        if(epoch!==adminEpoch||currentView!=='admin')return;
+        await DB.cancelAppointment(apt.id);
+        if(epoch!==adminEpoch||currentView!=='admin')return;
         showToast(t('toast.cancelled'));
         await renderAdminDashboard();
-    } catch (e) { console.error(e); showToast(t('toast.error'), 'error'); }
+    } catch (e) { console.error(e); if(epoch===adminEpoch&&currentView==='admin')showToast(t('toast.error'), 'error'); }
+    finally { appointmentCancelPending=false; }
 }
 
 async function saveScheduleSettings() {
