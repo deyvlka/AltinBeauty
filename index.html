@@ -88,6 +88,14 @@
 @media(max-width:639px){#randevu-bolumu #time-slots-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;} #randevu-bolumu .ab-date-nav{gap:6px;} #randevu-bolumu .ab-date-nav > button{flex-basis:28px;} }
 
 [dir="rtl"] .ab-date-arrow { transform:rotate(180deg); }
+
+/* Keep the optional electrolysis region control out of the horizontal date strip. */
+#randevu-bolumu #electrolysis-options[hidden] { display:none !important; }
+#randevu-bolumu #electrolysis-options:not([hidden]) { display:block; min-width:0; width:100%; max-width:100%; padding:10px 12px; border:1px solid #dfcfb9; border-radius:12px; background:#fffaf4; overflow-wrap:anywhere; }
+#randevu-bolumu #electrolysis-options > label { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; min-width:0; }
+#randevu-bolumu #electrolysis-options select { flex:0 0 auto; min-width:64px; max-width:100%; min-height:42px; background:#fff; }
+@media(max-width:767px){#randevu-bolumu #electrolysis-options select{font-size:16px;}}
+
 </style>
 
 <style id="product-motion-v17">
@@ -552,7 +560,8 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
                             </div>
                         </div>
 
-                        <div class="ab-date-nav"><button type="button" aria-label="‹" onclick="const e=document.getElementById('date-pills-container');e.scrollBy({left:-1*(getComputedStyle(e).direction==='rtl'?-1:1)*Math.max(160,e.clientWidth*.75),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})"><span aria-hidden="true" style="display:inline-block" class="ab-date-arrow">‹</span></button><div id="electrolysis-options" hidden class="mb-3"></div><div id="date-pills-container" class="flex gap-2.5 overflow-x-auto pb-3 mb-5"></div><button type="button" aria-label="›" onclick="const e=document.getElementById('date-pills-container');e.scrollBy({left:1*(getComputedStyle(e).direction==='rtl'?-1:1)*Math.max(160,e.clientWidth*.75),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})"><span aria-hidden="true" style="display:inline-block" class="ab-date-arrow">›</span></button></div>
+                        <div id="electrolysis-options" hidden class="mb-3"></div>
+                        <div class="ab-date-nav"><button type="button" aria-label="‹" onclick="const e=document.getElementById('date-pills-container');e.scrollBy({left:-1*(getComputedStyle(e).direction==='rtl'?-1:1)*Math.max(160,e.clientWidth*.75),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})"><span aria-hidden="true" style="display:inline-block" class="ab-date-arrow">‹</span></button><div id="date-pills-container" class="flex gap-2.5 overflow-x-auto pb-3 mb-5"></div><button type="button" aria-label="›" onclick="const e=document.getElementById('date-pills-container');e.scrollBy({left:1*(getComputedStyle(e).direction==='rtl'?-1:1)*Math.max(160,e.clientWidth*.75),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})"><span aria-hidden="true" style="display:inline-block" class="ab-date-arrow">›</span></button></div>
 
                         <div id="closed-day-banner" class="hidden bg-amber-50 border border-amber-200 text-amber-800 rounded-2xl p-4 text-sm text-center">
                             <i class="fa-solid fa-calendar-xmark me-1.5"></i> <span data-i18n="booking.closedDay"></span>
