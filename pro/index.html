@@ -380,6 +380,118 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
 .pp-error{font-size:13px;color:#a32638}
 .pp-more{width:100%;margin-top:10px}
 </style>
+<style id="pro-premium-v1">
+/* Pro-only champagne and espresso design system. All actions and state remain unchanged. */
+html[data-app=pro]{--paper:#f5f1eb;--ink:#2f2925;--gold:#8b673f;--line:#e6dbcf;--pro-white:#fffefa;--pro-muted:#6c6055;--pro-espresso:#352b25;--pro-champagne:#ead6b6;--pro-shadow:0 7px 24px rgba(73,52,32,.07);--pro-serif:"Cormorant Garamond",Georgia,serif;--pro-sans:"Plus Jakarta Sans",system-ui,sans-serif}
+html[data-app=pro][lang=he]{--pro-serif:"Frank Ruhl Libre",Georgia,serif;--pro-sans:Heebo,system-ui,sans-serif}
+html[data-app=pro] body{font-family:var(--pro-sans);font-size:14px;line-height:1.5;background:radial-gradient(ellipse at 50% 0,#eadccd 0,transparent 360px),var(--paper);color:var(--ink)}
+html[data-app=pro] .pro-header{background:#fffdf9;border-bottom:1px solid #e6dbcf;box-shadow:0 4px 18px #382b2010;padding-block:calc(12px + env(safe-area-inset-top,0px)) 12px;gap:10px}
+html[data-app=pro] .pro-brand{gap:10px}
+html[data-app=pro] .pro-brand img{width:44px;height:44px;border-radius:14px;border:1px solid #dcc6a6;box-shadow:0 4px 12px #805b3b16}
+html[data-app=pro] .pro-brand strong{font-family:var(--pro-serif);font-size:25px;font-weight:700;line-height:1.05;letter-spacing:-.4px;color:#332820}
+html[data-app=pro] .pro-brand>div>span{font-size:10px;letter-spacing:1.6px;color:#795633;font-weight:750}
+html[data-app=pro] .pro-lang{background:#f2e9dd;border:1px solid #e4d5c0;border-radius:14px;gap:2px}
+html[data-app=pro] .pro-lang button{font-size:11px;min-height:40px;min-width:34px;border-radius:10px;font-weight:750;color:#634b35}
+html[data-app=pro] .pro-lang button.active{background:#352b25;color:#fffaf4;box-shadow:0 2px 5px #30272220}
+html[data-app=pro] #admin-view{max-width:760px;padding-top:18px;padding-bottom:calc(112px + env(safe-area-inset-bottom,0px));}
+html[data-app=pro] #pro-welcome{position:relative;overflow:hidden;display:block;padding:23px 19px 19px!important;margin:0 0 16px!important;background:linear-gradient(125deg,#2e2520,#49372a 75%,#55402d)!important;border:1px solid #71583b!important;border-radius:25px!important;box-shadow:0 10px 26px #352b2529!important;color:#fffaf0}
+#pro-welcome::before,#pro-welcome::after{content:"";position:absolute;pointer-events:none;border:1px solid #e7ca9750;border-radius:50%;width:220px;height:220px;inset-inline-end:-97px;top:-118px}
+#pro-welcome::after{width:180px;height:180px;inset-inline-end:-75px;top:-98px;border-color:#e7ca9725}
+#pro-welcome>div:first-child{position:relative;z-index:1;min-width:0}
+html[data-app=pro] #pro-welcome>div:first-child>div{display:inline-flex!important;background:#ead6b617;color:#f1dfc0;border:1px solid #ead6b64a;font-size:11px;font-weight:650;line-height:1.3;padding:6px 10px;margin-bottom:12px}
+html[data-app=pro] #admin-welcome{font-family:var(--pro-serif);font-size:clamp(27px,7vw,36px);font-weight:700;line-height:1.15;color:#fff9ed;margin:0 0 16px;overflow-wrap:anywhere}
+html[data-app=pro] #pro-welcome .pro-primary{background:linear-gradient(110deg,#f3e4cd,#e2c398);color:#35291e;border:1px solid #eddbbf;min-height:52px;border-radius:15px;margin:0;font-size:15px;font-weight:800;box-shadow:0 4px 14px #21170e24}
+html[data-app=pro] #pro-stats{gap:10px!important;margin-bottom:24px!important}
+html[data-app=pro] #pro-stats>div{position:relative;padding:15px 13px!important;min-height:126px;border-radius:19px!important;background:var(--pro-white);border:1px solid var(--line);box-shadow:var(--pro-shadow);overflow:hidden}
+html[data-app=pro] #pro-stats>div>span:first-child{padding-inline-end:30px;min-height:33px;line-height:1.35;font-size:12px;font-weight:650;color:var(--pro-muted)}
+html[data-app=pro] #pro-stats>div>div{font-size:clamp(23px,6vw,29px);font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.8px;color:#33291f;line-height:1.25;overflow-wrap:anywhere}
+html[data-app=pro] #pro-stats>div>span:last-of-type{font-size:11px;line-height:1.35;display:block;margin-top:5px}
+.pro-stat-icon{position:absolute;inset-inline-end:10px;top:12px;display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:#f0e4d4;color:#805b3b;font-size:14px}
+html[data-app=pro] #pro-stats>div:nth-child(4){background:#f3e7d5;border-color:#dec7a7}
+html[data-app=pro] #pro-stats>div:nth-child(4) .pro-stat-icon{background:#e8d4b7}
+html[data-app=pro] .pro-section-head{gap:12px;margin:5px 0 15px}
+html[data-app=pro] .pro-section-head h2{font-family:var(--pro-serif);font-size:27px;font-weight:700;line-height:1.15;overflow-wrap:anywhere}
+html[data-app=pro] .pro-eyebrow{font-size:11px;font-weight:800;color:#805b3b;letter-spacing:1.5px}
+html[data-app=pro] .pro-icon-btn{border:1px solid #decdb8;background:var(--pro-white);color:#805b3b;width:46px;height:46px;border-radius:15px;flex:none;box-shadow:var(--pro-shadow)}
+html[data-app=pro] .pro-small{border:1px solid #806044;background:#352b25;color:#fff8ed;min-height:46px;border-radius:14px;padding:10px 16px;font-size:13px}
+html[data-app=pro] .pro-quick-grid{gap:10px;grid-template-columns:minmax(0,1fr)}
+html[data-app=pro] .pro-quick-grid>button,html[data-app=pro] .pro-quick-grid>a{min-height:65px;border:1px solid var(--line);background:var(--pro-white);padding:11px 14px;border-radius:17px;font-size:14px;font-weight:700;box-shadow:var(--pro-shadow);overflow-wrap:anywhere}
+html[data-app=pro] .pro-quick-grid>button>i:first-child,html[data-app=pro] .pro-quick-grid>a>i:first-child{width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#f5eadb,#ebd9bd);color:#805b3b;font-size:17px}
+html[data-app=pro] .pro-chevron{font-size:13px;color:#927450}
+html[data-app=pro][dir=rtl] .pro-chevron{transform:rotate(180deg)}
+html[data-app=pro] #pro-signout{min-height:53px;border-radius:15px;border:1px solid #e5c7c8;font-size:14px;background:#fff7f5}
+html[data-app=pro] #pro-bottom-nav{background:#fffdf9;border-top:1px solid #ded1c0;box-shadow:0 -7px 24px #352b2510;gap:2px;padding-top:7px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+html[data-app=pro] #pro-bottom-nav button{min-height:60px;font-size:11px;line-height:1.2;color:#64594e;gap:4px;border-radius:12px;padding:2px 1px}
+html[data-app=pro] #pro-bottom-nav i{display:grid;place-items:center;width:44px;height:30px;padding:0;font-size:19px;border-radius:12px}
+html[data-app=pro] #pro-bottom-nav button[aria-pressed=true]{color:#53391f;font-weight:800}
+html[data-app=pro] #pro-bottom-nav button[aria-pressed=true] i{background:linear-gradient(135deg,#eddcc4,#e0c29b);color:#53391f}
+html[data-app=pro] #admin-view .admin-subtab-content .rounded-3xl{background:var(--pro-white);border-color:var(--line);border-radius:21px!important;padding:17px!important;box-shadow:var(--pro-shadow)!important}
+html[data-app=pro] #admin-view h3{font-size:18px;font-weight:750;color:#33291f;line-height:1.35}
+html[data-app=pro] #admin-view .text-muted{color:var(--pro-muted)}
+html[data-app=pro] #admin-view .text-xs{line-height:1.5}
+html[data-app=pro] #admin-view input:not([type=checkbox]):not([type=radio]),html[data-app=pro] #admin-view select,html[data-app=pro] #admin-view textarea,html[data-app=pro] .pro-login input{background:#fffdf9;border:1px solid #dcccba;border-radius:13px;min-height:49px;color:#352b25;padding:11px 12px;font-size:16px}
+html[data-app=pro] #admin-view input[type=checkbox]{accent-color:#805b3b}
+html[data-app=pro] #admin-view button.bg-charcoal,html[data-app=pro] #pro-login-submit{background:#352b25;color:#fffaf1;border:1px solid #5b4331;border-radius:14px;font-weight:750;min-height:49px}
+html[data-app=pro] #admin-view button.bg-sand{background:#f3e8d8;color:#664725;border:1px solid #e4d2b9;border-radius:12px}
+html[data-app=pro] #manual-service-list{gap:7px}
+html[data-app=pro] #manual-service-list label{min-height:51px;border:1px solid #e1d4c4;border-radius:13px;background:#fffdf9;padding:11px;font-size:14px;font-weight:600;line-height:1.4}
+html[data-app=pro] #manual-service-list label:has(input:checked){background:#f0e2ce;border-color:#a47b4e;color:#55391e}
+html[data-app=pro] #manual-service-list input{width:20px;height:20px;flex:none}
+html[data-app=pro] .pro-contact-actions button{background:#f2e6d4;border-color:#e0cbb1;border-radius:13px;min-height:48px;font-size:13px}
+html[data-app=pro] #manual-submit{width:100%;min-height:52px;font-size:15px}
+html[data-app=pro] #admin-view button:disabled,html[data-app=pro] #pro-login-submit:disabled{opacity:.52;cursor:not-allowed}
+html[data-app=pro] #pro-calendar-root{gap:15px}
+html[data-app=pro] .pc-modes{background:#f2e9dc;border-color:#e3d4c0;border-radius:15px}
+html[data-app=pro] .pc-modes button{font-size:13px;min-height:44px;border-radius:11px}
+html[data-app=pro] .pc-modes button[aria-pressed=true]{background:#fffdf9;color:#6b492a;box-shadow:0 2px 8px #30272216}
+html[data-app=pro] .pc-head strong{font-size:18px;font-weight:750}
+html[data-app=pro] .pc-head button{border-radius:13px;background:#f6eee3;border-color:#e2d3bf}
+html[data-app=pro] .pc-weekday{font-size:11px;color:#6b5a4a;font-weight:700}
+html[data-app=pro] .pc-day{min-height:52px!important;border-radius:12px;background:#f4ede3;color:#3c3025}
+html[data-app=pro] .pc-day[data-outside=true]{background:#faf7f2;color:#8d8275}
+html[data-app=pro] .pc-day[aria-pressed=true]{background:#795735;color:white;border-color:#795735;box-shadow:0 3px 10px #79573530}
+html[data-app=pro] .pc-agenda-head strong{font-size:15px}
+html[data-app=pro] .pc-booking{background:#fffefa;border-color:#e5dace;border-radius:16px;box-shadow:0 3px 10px #352b2506}
+html[data-app=pro] .pc-booking summary{padding:13px 10px;min-height:76px;gap:9px}
+html[data-app=pro] .pc-time{font-size:14px;color:#45352a}
+html[data-app=pro] .pc-name{font-size:16px;font-weight:750}
+html[data-app=pro] .pc-service{font-size:13px;color:#584c40}
+html[data-app=pro] .pc-status{font-size:12px}
+html[data-app=pro] .pc-details{font-size:13px}
+html[data-app=pro] .pc-actions button{min-height:46px;border-radius:12px;font-size:13px}
+html[data-app=pro] .pc-edit{background:#ead9c1;color:#563c25;border-color:#dbc2a2}
+html[data-app=pro] #admin-customers-tbody tr,html[data-app=pro] #admin-appointments-tbody tr{background:#fffdf9;border:1px solid #e4d8c8;border-radius:17px;padding:15px;box-shadow:0 3px 10px #352b2506}
+html[data-app=pro] #admin-customers-tbody .pp-open{color:#53391f;font-size:17px}
+html[data-app=pro] #admin-customers-tbody .pp-open span{font-size:12px;color:#805b3b;font-weight:650}
+html[data-app=pro] #pro-customer-search-count{font-size:13px}
+html[data-app=pro] #pro-profile-dialog,html[data-app=pro] #pro-reschedule-dialog{background:#fffdf9;border-color:#ddcbb4;border-radius:25px;padding:20px;box-shadow:0 24px 70px #30272255}
+html[data-app=pro] #appointment-cancel-dialog{border-radius:25px!important}
+html[data-app=pro] #pro-profile-dialog::backdrop,html[data-app=pro] #pro-reschedule-dialog::backdrop{background:#30272299}
+html[data-app=pro] .pp-head h2,html[data-app=pro] #pr-heading{font-family:var(--pro-serif);font-size:25px;font-weight:700}
+html[data-app=pro] .pp-person{background:linear-gradient(130deg,#f4e8d7,#faf5ed);border-radius:18px;padding:15px;border-color:#e1cfb7}
+html[data-app=pro] .pp-avatar{background:#e4cba7;width:55px;height:55px;font-size:22px;color:#5d4127}
+html[data-app=pro] .pp-person-info strong{font-size:19px}
+html[data-app=pro] .pp-muted{font-size:13px;color:#6c6055}
+html[data-app=pro] .pp-metric{background:#fffaf3;border-color:#e2d3bf;padding:12px 5px;border-radius:14px}
+html[data-app=pro] .pp-metric strong{font-size:24px;font-weight:750}
+html[data-app=pro] .pp-metric span{font-size:12px}
+html[data-app=pro] .pp-record{padding:13px;border-color:#e5dace;border-radius:15px}
+html[data-app=pro] .pp-record strong{font-size:15px}
+html[data-app=pro] .pp-record-top{font-size:13px}
+html[data-app=pro] #pro-reschedule-dialog button[type=submit]{background:#352b25;border-color:#352b25;color:white}
+html[data-app=pro] #pro-reschedule-dialog input[type=date],html[data-app=pro] #pro-reschedule-dialog select{background:#fffefa;min-height:50px;border-radius:14px}
+html[data-app=pro] #pro-reschedule-dialog .pr-notice{background:#f8efe1;border-radius:14px}
+html[data-app=pro] #pro-login-submit{width:100%;min-height:53px;font-size:15px}
+html[data-app=pro] .pro-login form{border-radius:27px;border:1px solid #decbb4;background:#fffefa;padding:27px 22px;box-shadow:0 16px 48px #352b2518}
+html[data-app=pro] .pro-login h3{font-family:var(--pro-serif);font-size:29px;font-weight:700}
+html[data-app=pro] .pro-login label{font-size:13px;color:#564636}
+html[data-app=pro] .pro-photo-section,html[data-app=pro] .pro-contact-results{border-color:#e3d4c1;border-radius:17px;background:#faf5ed}
+html[data-app=pro] .pro-photo-actions button,html[data-app=pro] .pro-photo-options button{border-radius:13px;min-height:49px}
+html[data-app=pro] #admin-view button:focus-visible,html[data-app=pro] #admin-view a:focus-visible,html[data-app=pro] #pro-bottom-nav button:focus-visible,html[data-app=pro] .pro-lang button:focus-visible,html[data-app=pro] .pro-login input:focus-visible,html[data-app=pro] #admin-view input:focus-visible,html[data-app=pro] #admin-view select:focus-visible{outline:2px solid #946b3f;outline-offset:2px}
+@media(min-width:600px){html[data-app=pro] #pro-quick-grid,html[data-app=pro] #pro-home .pro-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}html[data-app=pro] #pro-stats{grid-template-columns:repeat(4,minmax(0,1fr))!important}html[data-app=pro] #pro-welcome{padding:27px!important}html[data-app=pro] #pro-welcome .pro-primary{max-width:310px}}
+@media(max-width:360px){html[data-app=pro] .pro-brand strong{font-size:20px}html[data-app=pro] .pro-brand img{width:36px;height:36px}html[data-app=pro] .pro-lang button{min-width:29px;min-height:38px}html[data-app=pro] .pro-brand>div>span{font-size:9px;letter-spacing:.8px}html[data-app=pro] #admin-view{padding-inline:10px}html[data-app=pro] #pro-stats>div{padding:12px 10px!important}html[data-app=pro] #pro-stats>div>span:first-child{padding-inline-end:23px;font-size:11px}html[data-app=pro] .pro-stat-icon{width:24px;height:24px;inset-inline-end:8px;top:10px;font-size:12px}html[data-app=pro] #pro-bottom-nav button{font-size:10px}html[data-app=pro] #admin-view .admin-subtab-content .rounded-3xl{padding:13px!important}html[data-app=pro] .pc-modes button{font-size:11px}html[data-app=pro] .pc-booking summary{padding:10px 7px;gap:6px}html[data-app=pro] .pc-name{font-size:15px}}
+@media(prefers-reduced-motion:no-preference){html[data-app=pro] .pro-quick-grid>button,html[data-app=pro] .pro-quick-grid>a,html[data-app=pro] .pc-day,html[data-app=pro] .pro-primary,html[data-app=pro] #pro-bottom-nav button{transition:background .15s ease,box-shadow .15s ease,transform .12s ease}html[data-app=pro] .pro-primary:active,html[data-app=pro] .pro-quick-grid>button:active,html[data-app=pro] .pc-day:active{transform:scale(.985)}}
+</style>
 </head>
 <body class="min-h-screen flex flex-col antialiased">
 <div id="pro-startup" role="status" aria-live="polite">
@@ -443,6 +555,7 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
                 </div>
                 <h1 class="font-serif text-3xl font-bold text-charcoal" id="admin-welcome"></h1>
                 <p class="text-sm text-muted" data-i18n="admin.subtitle"></p>
+                <button type="button" class="pro-primary" data-open="new"><i class="fa-solid fa-plus"></i><span data-pro-text="new"></span></button>
             </div>
             <div class="flex flex-wrap gap-2">
                 <button id="btn-reset-demo" onclick="resetDemoData()" class="hidden px-4 py-2 rounded-xl bg-sand text-muted hover:text-charcoal text-xs font-semibold transition">
@@ -459,27 +572,27 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
         <div id="pro-stats" class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
             <div class="bg-white p-5 rounded-2xl border border-roseGold/20 shadow-sm">
                 <span class="text-xs text-muted font-medium" data-i18n="stat.appointments"></span>
-                <div class="text-2xl font-bold text-charcoal mt-1" id="stat-appointments">0</div>
+                <div class="text-2xl font-bold text-charcoal mt-1" id="stat-appointments">0</div><i class="fa-solid fa-calendar-check pro-stat-icon" aria-hidden="true"></i>
                 <span class="text-[11px] text-emerald-600 font-semibold"><i class="fa-brands fa-whatsapp"></i> <span data-i18n="stat.appointmentsSub"></span></span>
             </div>
             <div class="bg-white p-5 rounded-2xl border border-roseGold/20 shadow-sm">
                 <span class="text-xs text-muted font-medium" data-i18n="stat.customers"></span>
-                <div class="text-2xl font-bold text-charcoal mt-1" id="stat-customers">0</div>
+                <div class="text-2xl font-bold text-charcoal mt-1" id="stat-customers">0</div><i class="fa-solid fa-users pro-stat-icon" aria-hidden="true"></i>
                 <span class="text-[11px] text-roseDark font-semibold" id="stat-customers-sub"></span>
             </div>
             <div class="bg-white p-5 rounded-2xl border border-roseGold/20 shadow-sm">
                 <span class="text-xs text-muted font-medium" data-i18n="stat.orders"></span>
-                <div class="text-2xl font-bold text-charcoal mt-1" id="stat-orders">0</div>
+                <div class="text-2xl font-bold text-charcoal mt-1" id="stat-orders">0</div><i class="fa-solid fa-bag-shopping pro-stat-icon" aria-hidden="true"></i>
                 <span class="text-[11px] text-muted" data-i18n="stat.ordersSub"></span>
             </div>
             <div class="bg-white p-5 rounded-2xl border border-roseGold/20 shadow-sm">
                 <span class="text-xs text-muted font-medium" data-i18n="stat.revenue"></span>
-                <div class="text-2xl font-bold text-roseDark mt-1" id="stat-revenue">0</div>
+                <div class="text-2xl font-bold text-roseDark mt-1" id="stat-revenue">0</div><i class="fa-solid fa-chart-line pro-stat-icon" aria-hidden="true"></i>
                 <span class="text-[11px] text-muted" data-i18n="stat.revenueSub"></span>
             </div>
         </div>
 
-        <section id="pro-home" class="pro-page"><div class="pro-section-head"><div><span class="pro-eyebrow" data-pro-text="overview"></span><h2 data-pro-text="quick"></h2></div><button type="button" id="pro-refresh" class="pro-icon-btn" aria-label="Refresh"><i class="fa-solid fa-arrows-rotate"></i></button></div><button type="button" class="pro-primary" data-open="new"><i class="fa-solid fa-plus"></i><span data-pro-text="new"></span></button><div class="pro-quick-grid"><button type="button" data-open="appointments"><i class="fa-solid fa-calendar-check"></i><span data-pro-text="appointments"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="customers"><i class="fa-solid fa-users"></i><span data-pro-text="customers"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="campaign"><i class="fa-solid fa-bullhorn"></i><span data-pro-text="campaign"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="schedule"><i class="fa-solid fa-clock"></i><span data-pro-text="schedule"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="products"><i class="fa-solid fa-box"></i><span data-pro-text="products"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="health"><i class="fa-solid fa-heart-pulse"></i><span data-pro-text="health"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button></div></section><section id="pro-more" class="pro-page" hidden><div class="pro-section-head"><h2 data-pro-text="more"></h2></div><div class="pro-quick-grid"><button type="button" data-open="schedule"><i class="fa-solid fa-clock"></i><span data-pro-text="schedule"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="products"><i class="fa-solid fa-box"></i><span data-pro-text="products"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="health"><i class="fa-solid fa-heart-pulse"></i><span data-pro-text="health"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><a href="../admin/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-desktop"></i><span data-pro-text="classic"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></a></div><button type="button" id="pro-signout" class="pro-secondary"><i class="fa-solid fa-right-from-bracket"></i><span data-pro-text="logout"></span></button></section><div id="pro-page-heading" hidden class="pro-section-head"><h2 id="pro-current-title"></h2><button type="button" data-open="new" id="pro-add-appointment" class="pro-small"><i class="fa-solid fa-plus"></i> <span data-pro-text="newShort"></span></button></div>
+        <section id="pro-home" class="pro-page"><div class="pro-section-head"><div><span class="pro-eyebrow" data-pro-text="overview"></span><h2 data-pro-text="quick"></h2></div><button type="button" id="pro-refresh" class="pro-icon-btn" aria-label="Refresh"><i class="fa-solid fa-arrows-rotate"></i></button></div><div class="pro-quick-grid"><button type="button" data-open="appointments"><i class="fa-solid fa-calendar-check"></i><span data-pro-text="appointments"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="customers"><i class="fa-solid fa-users"></i><span data-pro-text="customers"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="campaign"><i class="fa-solid fa-bullhorn"></i><span data-pro-text="campaign"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="schedule"><i class="fa-solid fa-clock"></i><span data-pro-text="schedule"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="products"><i class="fa-solid fa-box"></i><span data-pro-text="products"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="health"><i class="fa-solid fa-heart-pulse"></i><span data-pro-text="health"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button></div></section><section id="pro-more" class="pro-page" hidden><div class="pro-section-head"><h2 data-pro-text="more"></h2></div><div class="pro-quick-grid"><button type="button" data-open="schedule"><i class="fa-solid fa-clock"></i><span data-pro-text="schedule"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="products"><i class="fa-solid fa-box"></i><span data-pro-text="products"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="health"><i class="fa-solid fa-heart-pulse"></i><span data-pro-text="health"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><a href="../admin/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-desktop"></i><span data-pro-text="classic"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></a></div><button type="button" id="pro-signout" class="pro-secondary"><i class="fa-solid fa-right-from-bracket"></i><span data-pro-text="logout"></span></button></section><div id="pro-page-heading" hidden class="pro-section-head"><h2 id="pro-current-title"></h2><button type="button" data-open="new" id="pro-add-appointment" class="pro-small"><i class="fa-solid fa-plus"></i> <span data-pro-text="newShort"></span></button></div>
 <!-- Admin sub tabs -->
         <div id="pro-legacy-tabs" class="flex gap-2 overflow-x-auto pb-2 mb-6 border-b border-roseGold/20">
             <button onclick="switchAdminSubTab('appointments')" id="subtab-btn-appointments" class="admin-subtab-btn px-5 py-2.5 rounded-t-xl font-semibold text-sm bg-charcoal text-white transition whitespace-nowrap">
