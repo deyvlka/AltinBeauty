@@ -492,6 +492,111 @@ html[data-app=pro] #admin-view button:focus-visible,html[data-app=pro] #admin-vi
 @media(max-width:360px){html[data-app=pro] .pro-brand strong{font-size:20px}html[data-app=pro] .pro-brand img{width:36px;height:36px}html[data-app=pro] .pro-lang button{min-width:29px;min-height:38px}html[data-app=pro] .pro-brand>div>span{font-size:9px;letter-spacing:.8px}html[data-app=pro] #admin-view{padding-inline:10px}html[data-app=pro] #pro-stats>div{padding:12px 10px!important}html[data-app=pro] #pro-stats>div>span:first-child{padding-inline-end:23px;font-size:11px}html[data-app=pro] .pro-stat-icon{width:24px;height:24px;inset-inline-end:8px;top:10px;font-size:12px}html[data-app=pro] #pro-bottom-nav button{font-size:10px}html[data-app=pro] #admin-view .admin-subtab-content .rounded-3xl{padding:13px!important}html[data-app=pro] .pc-modes button{font-size:11px}html[data-app=pro] .pc-booking summary{padding:10px 7px;gap:6px}html[data-app=pro] .pc-name{font-size:15px}}
 @media(prefers-reduced-motion:no-preference){html[data-app=pro] .pro-quick-grid>button,html[data-app=pro] .pro-quick-grid>a,html[data-app=pro] .pc-day,html[data-app=pro] .pro-primary,html[data-app=pro] #pro-bottom-nav button{transition:background .15s ease,box-shadow .15s ease,transform .12s ease}html[data-app=pro] .pro-primary:active,html[data-app=pro] .pro-quick-grid>button:active,html[data-app=pro] .pc-day:active{transform:scale(.985)}}
 </style>
+<style id="pro-workspace-v2">
+html[data-app=pro] #admin-view:not([data-screen=home]){padding-top:9px;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+html[data-app=pro] body.pro-authenticated:has(#admin-view:not([data-screen=home])) .pro-header{padding-block:calc(5px + env(safe-area-inset-top,0px)) 5px}
+html[data-app=pro] body.pro-authenticated:has(#admin-view:not([data-screen=home])) .pro-brand img{width:34px;height:34px;border-radius:10px}
+html[data-app=pro] body.pro-authenticated:has(#admin-view:not([data-screen=home])) .pro-brand strong{font-size:21px}
+html[data-app=pro] body.pro-authenticated:has(#admin-view:not([data-screen=home])) .pro-brand>div>span{margin-top:1px;font-size:9px;letter-spacing:.7px}
+html[data-app=pro] body.pro-authenticated:has(#admin-view:not([data-screen=home])) .pro-lang button{min-height:34px}
+html[data-app=pro] #pro-page-heading{min-height:44px;margin:0 1px 9px;gap:8px}
+html[data-app=pro] #pro-page-heading h2{font-size:25px;line-height:1.12}
+html[data-app=pro] #pro-page-heading .pro-small{min-height:44px;padding:8px 13px}
+html[data-app=pro] #admin-view[data-screen=appointments] #pro-appointment-list,html[data-app=pro] #admin-view[data-screen=customers] #pro-customer-card{padding:12px!important;border-radius:19px!important}
+#pro-appointment-list:has(#pro-calendar-root:not([hidden]))>.pc-original-head{display:none!important}
+#pro-calendar-root .pc-toolbar{display:flex;align-items:center;gap:5px;min-width:0}
+#pro-calendar-root .pc-toolbar .pc-modes{flex:1;min-width:0}
+#pro-calendar-root .pc-refresh{flex:none;width:42px;min-height:44px;border-radius:12px;background:#f4ecdf;color:#765331;border:1px solid #e1d2bc;font-size:20px}
+html[data-app=pro] #pro-calendar-root{gap:9px}
+html[data-app=pro] .pc-modes{gap:2px;padding:3px;border-radius:12px}
+html[data-app=pro] .pc-modes button{font-size:12px;min-height:44px;padding:3px 0}
+html[data-app=pro] .pc-head{gap:6px}
+html[data-app=pro] .pc-head strong{font-size:15px}
+html[data-app=pro] .pc-head button{flex-basis:44px;min-height:44px;font-size:23px}
+html[data-app=pro] .pc-days{gap:3px}
+html[data-app=pro] .pc-weekday{font-size:10px;padding:0 0 3px}
+html[data-app=pro] .pc-day{gap:2px;min-height:48px!important;border-radius:10px;padding:3px 0;font-size:14px}
+.pc-day-count{font-size:10px;font-weight:750;line-height:1.2;color:#805b3b;background:#e8d8c1;border-radius:20px;min-width:16px;padding:1px 3px;text-align:center}
+.pc-day-count[data-empty=true]{visibility:hidden}
+.pc-day[aria-pressed=true] .pc-day-count{color:#553b22;background:#f2e3cd}
+html[data-app=pro] .pc-agenda-head{padding-top:9px;gap:6px}
+html[data-app=pro] .pc-agenda-head strong{font-size:14px;line-height:1.4}
+html[data-app=pro] .pc-agenda{gap:7px}
+html[data-app=pro] .pc-booking{border-radius:14px}
+html[data-app=pro] .pc-booking summary{grid-template-columns:53px 3px minmax(0,1fr) 12px;min-height:70px;padding:9px 8px;gap:7px}
+html[data-app=pro] .pc-time{display:grid;gap:2px;align-self:center;font-size:17px;font-weight:800;color:#352b25;letter-spacing:-.5px}
+.pc-duration{font-size:10px;letter-spacing:0;font-weight:600;color:#73614f}
+html[data-app=pro] .pc-name{font-size:16px;font-weight:750;line-height:1.3}
+html[data-app=pro] .pc-service{font-size:13px;line-height:1.35}
+html[data-app=pro] .pc-status{font-size:11px;line-height:1.3}
+.pc-reminder-note{font-size:11px;color:#6c6055;border-top:1px solid #e8ded1;padding-top:6px}
+.pc-reminder-note summary{cursor:pointer;min-height:36px;display:flex;align-items:center;gap:5px;color:#6a5540}
+.pc-reminder-note p{padding:3px 0 6px;line-height:1.5}
+html[data-app=pro] #pro-manual-card:has(.pm-section){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+#pro-manual-card:has(.pm-section)>.pm-original-head{display:none}
+html[data-app=pro] #manual-form:has(.pm-section){display:grid;gap:10px}
+html[data-app=pro] #manual-form:has(.pm-section)>*{margin-top:0!important}
+.pm-section{min-width:0;display:grid;gap:10px;background:#fffefa;border:1px solid #e5d9c9;border-radius:18px;padding:14px;box-shadow:0 4px 14px #352b2507}
+.pm-heading{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:750;color:#493725;margin:0}
+.pm-number{display:grid;place-items:center;flex:none;width:27px;height:27px;border-radius:9px;background:#ead9c1;color:#654828;font-size:12px;font-weight:800}
+.pm-section label>span:first-child,.pm-section>div>span:first-child{font-size:13px}
+.pm-service-fold{border:1px solid #e0d1bc;border-radius:13px;background:#faf5ed;min-width:0;margin-bottom:8px}
+.pm-service-fold>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:49px;padding:10px 12px;color:#634529;font-size:14px;font-weight:750}
+.pm-service-fold>summary::-webkit-details-marker{display:none}
+.pm-service-fold>summary::after{content:"⌄";font-size:20px;flex:none}
+.pm-service-fold[open]>summary::after{transform:rotate(180deg)}
+.pm-service-inner{padding:0 9px 10px}
+html[data-app=pro] #manual-service-list{grid-template-columns:minmax(0,1fr);gap:5px;margin-bottom:8px}
+html[data-app=pro] #manual-service-list label{min-height:46px;padding:8px 10px;border-radius:10px;font-size:13px}
+.pm-finish{width:100%;min-height:44px;background:#eadbc6;color:#56391f;border:1px solid #dfc8a7;border-radius:11px;font-weight:750;font-size:13px}
+.pm-section #manual-summary{background:#f1e4d1;color:#5d4227;font-size:14px;border:1px solid #e3cdb0;border-radius:12px;padding:10px 12px}
+.pm-submit-area{display:grid;gap:7px;padding:12px;background:#fffefa;border:1px solid #e5d9c9;border-radius:16px}
+.pm-submit-area #manual-status:empty{display:none}
+#pro-customer-card>.pp-original-head{margin-bottom:10px}
+#pro-customer-card>.pp-original-head>div>p{display:none}
+#pro-customer-card>.pp-original-head>div>h3{font-size:15px}
+html[data-app=pro] #pro-customer-search-wrap{margin-bottom:10px;gap:4px;position:relative}
+#pro-customer-search-wrap input{padding-inline-start:37px!important}
+#pro-customer-search-wrap .pp-search-icon{position:absolute;inset-inline-start:13px;top:16px;color:#805b3b;pointer-events:none}
+html[data-app=pro] #admin-customers-tbody{gap:7px}
+html[data-app=pro] #admin-customers-tbody tr.pp-compact-row{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:12px;border-radius:14px}
+#admin-customers-tbody tr.pp-compact-row td:first-child{grid-column:1/-1}
+#admin-customers-tbody tr.pp-compact-row td:nth-child(2),#admin-customers-tbody tr.pp-compact-row td:nth-child(3){grid-column:1/-1;padding-inline-start:49px!important;color:#625448;font-size:13px}
+#admin-customers-tbody tr.pp-compact-row td:nth-child(3)[hidden]{display:none!important}
+#admin-customers-tbody tr.pp-compact-row td:nth-child(4){grid-column:1/2}
+#admin-customers-tbody tr.pp-compact-row td:nth-child(5){grid-column:2/3;text-align:end!important}
+#admin-customers-tbody tr.pp-compact-row td:last-child{display:grid;grid-column:1/-1;gap:7px;border-top:1px solid #eee3d4;padding-top:7px!important}
+html[data-app=pro] #admin-customers-tbody .pp-open{display:grid;grid-template-columns:40px minmax(0,1fr) 15px;align-items:center;gap:9px;min-height:44px;margin:0;font-size:16px;color:#352b25;line-height:1.25}
+#admin-customers-tbody .pp-open::after{content:"›";font-size:24px;color:#91734f;justify-self:center}
+html[dir=rtl] #admin-customers-tbody .pp-open::after{transform:rotate(180deg)}
+#admin-customers-tbody .pp-open .pp-row-avatar{display:grid;place-items:center;width:40px;height:40px;background:#eddfcb;border-radius:13px;color:#715032;font-size:17px;font-weight:800}
+#admin-customers-tbody .pp-open .pp-row-text{display:grid;gap:3px;min-width:0;font-size:16px;font-weight:750;color:#352b25;overflow-wrap:anywhere}
+#admin-customers-tbody .pp-open .pp-row-text small{font-size:11px;color:#805b3b;font-weight:600}
+#admin-customers-tbody .pp-settings{grid-column:1/-1;background:#f8f2e9;border-radius:11px;padding:0 10px;font-size:12px}
+#admin-customers-tbody .pp-settings summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;cursor:pointer;font-weight:700;color:#634529;list-style:none}
+#admin-customers-tbody .pp-settings summary::-webkit-details-marker{display:none}
+#admin-customers-tbody .pp-settings summary::after{content:"⌄";font-size:17px}
+#admin-customers-tbody .pp-settings[open] summary::after{transform:rotate(180deg)}
+#admin-customers-tbody .pp-settings label{display:flex;align-items:center;gap:8px;min-height:44px;line-height:1.4;margin:0;font-size:13px}
+#admin-customers-tbody .pp-settings button{width:100%;text-align:start;font-size:13px;min-height:44px}
+html[data-app=pro] #pro-profile-dialog{padding:14px 16px;border-radius:20px;max-height:calc(100% - 20px)}
+#pro-profile-dialog .pp-head{position:sticky;top:-14px;z-index:2;background:#fffdf9;padding:8px 0;margin-bottom:8px;border-bottom:1px solid #e8ded1}
+html[data-app=pro] #pro-profile-dialog .pp-head h2{font-size:23px}
+html[data-app=pro] #pro-profile-dialog .pp-person{padding:11px}
+html[data-app=pro] #pro-profile-dialog .pp-metric{padding:9px 4px}
+html[data-app=pro] #pro-profile-dialog .pp-record{padding:10px}
+html[data-app=pro] #admin-subtab-schedule #admin-days-checkboxes{gap:7px}
+html[data-app=pro] #admin-days-checkboxes>div{border-color:#e0d0bc;background:#fbf7f0;border-radius:13px;padding:9px}
+html[data-app=pro] #admin-days-checkboxes select{padding:8px 5px!important;min-height:44px}
+html[data-app=pro] #admin-subtab-schedule button.bg-charcoal{width:100%;min-height:49px}
+html[data-app=pro] #admin-subtab-products .rounded-3xl,html[data-app=pro] #admin-subtab-health .rounded-3xl,html[data-app=pro] #pro-campaign-card{padding:14px!important}
+html[data-app=pro] #pro-campaign-card button,html[data-app=pro] #pro-product-form button{min-height:46px}
+html[data-app=pro] #pro-bottom-nav{padding-top:4px;padding-bottom:calc(5px + env(safe-area-inset-bottom,0px))}
+html[data-app=pro] #pro-bottom-nav button{min-height:52px;gap:3px}
+@media(min-width:390px){.pm-date-grid,.pm-contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(min-width:600px){html[data-app=pro] #manual-service-list{grid-template-columns:repeat(2,minmax(0,1fr))}html[data-app=pro] #admin-customers-tbody{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){html[data-app=pro] #pro-page-heading h2{font-size:22px}html[data-app=pro] #admin-view[data-screen=appointments] #pro-appointment-list{padding:9px!important}html[data-app=pro] .pc-booking summary{grid-template-columns:48px 3px minmax(0,1fr) 10px;gap:5px;padding:8px 6px}html[data-app=pro] .pc-time{font-size:15px}html[data-app=pro] .pc-name{font-size:15px}html[data-app=pro] .pc-service{font-size:12px}html[data-app=pro] .pc-modes button{font-size:11px}html[data-app=pro] body.pro-authenticated:has(#admin-view:not([data-screen=home])) .pro-brand strong{font-size:19px}.pm-section{padding:11px}}
+</style>
 </head>
 <body class="min-h-screen flex flex-col antialiased">
 <div id="pro-startup" role="status" aria-live="polite">
@@ -617,7 +722,7 @@ html[data-app=pro] #admin-view button:focus-visible,html[data-app=pro] #admin-vi
 <div id="system-health-data" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" aria-live="polite"></div></div></div>
         <div id="admin-subtab-appointments" class="admin-subtab-content space-y-4">
             <section id="pro-manual-card" class="bg-white rounded-3xl p-4 sm:p-6 border border-roseGold/25 shadow-sm" aria-labelledby="manual-heading">
-                <div class="flex items-center gap-3 mb-4">
+                <div class="pm-original-head flex items-center gap-3 mb-4">
                     <span class="shrink-0 w-10 h-10 rounded-xl bg-roseGold/10 text-roseDark flex items-center justify-center"><i class="fa-solid fa-calendar-plus" aria-hidden="true"></i></span>
                     <div class="min-w-0"><h3 id="manual-heading" class="font-bold text-lg text-charcoal" data-i18n="manual.title"></h3><p class="text-xs text-muted" data-i18n="manual.subtitle"></p></div>
                 </div>
@@ -652,7 +757,7 @@ html[data-app=pro] #admin-view button:focus-visible,html[data-app=pro] #admin-vi
                 </form>
             </section>
             <div id="pro-appointment-list" class="bg-white rounded-3xl p-6 border border-roseGold/20 shadow-sm">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                <div class="pc-original-head flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
                     <div>
                         <h3 class="font-bold text-lg text-charcoal" data-i18n="apt.title"></h3>
                         <p class="text-xs text-muted" data-i18n="apt.subtitle"></p>
@@ -754,7 +859,7 @@ html[data-app=pro] #admin-view button:focus-visible,html[data-app=pro] #admin-vi
                 </div>
 
                 <div id="pro-customer-card" class="lg:col-span-7 bg-white rounded-3xl p-6 border border-roseGold/20 shadow-sm">
-                    <div class="flex items-center justify-between gap-3 mb-4">
+                    <div class="pp-original-head flex items-center justify-between gap-3 mb-4">
                         <div>
                             <h3 class="font-bold text-lg text-charcoal" data-i18n="crm.dbTitle"></h3>
                             <p class="text-xs text-muted" data-i18n="crm.dbText"></p>
@@ -1007,7 +1112,7 @@ function decorateLegacy(){
   const today=todayKey(), group=groupAppointments(adminData.appointments||[]);
   root.hidden=false;root.replaceChildren();legacy.hidden=mode!=='list';
   const modes=el('div','pc-modes');modes.setAttribute('role','group');
-  for(const m of ['day','week','month','list']){const b=btn('',w[m],()=>{mode=m;openId=null;render()});b.setAttribute('aria-pressed',String(mode===m));modes.append(b)}root.append(modes);
+  for(const m of ['day','week','month','list']){const b=btn('',w[m],()=>{mode=m;openId=null;render()});b.setAttribute('aria-pressed',String(mode===m));modes.append(b)}const toolbar=el('div','pc-toolbar'),refresh=btn('pc-refresh','↻',()=>{void renderAdminDashboard()});refresh.setAttribute('aria-label',w.refresh);toolbar.append(modes,refresh);root.append(toolbar);
   if(mode==='list'){decorateLegacy();return;}
   const head=el('div','pc-head'),rtl=lng==='he';
   const move=n=>{selected=mode==='month'?monthShift(selected,n):shift(selected,n*(mode==='week'?7:1));openId=null;render()};
@@ -1019,7 +1124,7 @@ function decorateLegacy(){
    for(const key of days){
     const count=(group.get(key)||[]).length,b=btn('pc-day',String(Number(key.slice(-2))),()=>{selected=key;openId=null;render()});
     b.setAttribute('aria-pressed',String(key===selected));b.setAttribute('aria-label',fmt(key,{weekday:'long',day:'numeric',month:'long'})+', '+w.count(count));if(key===today)b.setAttribute('aria-current','date');if(mode==='month'&&key.slice(0,7)!==selected.slice(0,7))b.dataset.outside='true';
-    const dot=el('span','pc-dot');dot.dataset.empty=String(!count);dot.setAttribute('aria-hidden','true');b.append(dot);grid.append(b)
+    const dot=el('span','pc-day-count',count?String(count):'0');dot.dataset.empty=String(!count);dot.setAttribute('aria-hidden','true');b.append(dot);grid.append(b)
    }root.append(grid)
   }
   const appointments=group.get(selected)||[],agendaHead=el('div','pc-agenda-head');
@@ -1033,12 +1138,13 @@ function decorateLegacy(){
    const sum=el('summary',''),info=el('div','pc-booking-info'),svc=serviceById(a.serviceId),service=(a.serviceIds?.length>1||a.serviceId==='electrolysis')?a.serviceName:svc?L(svc.name):a.serviceName;
    info.append(el('strong','pc-name',a.customerName),el('span','pc-service',service||''),el('span','pc-status',t('attendance.'+status)));
    const arrow=el('span','pc-chevron',rtl?'‹':'›');arrow.setAttribute('aria-hidden','true');
-   sum.append(el('span','pc-time',String(a.time).slice(0,5)),el('span','pc-accent'),info,arrow);card.append(sum);
+   const timeBox=el('span','pc-time',String(a.time).slice(0,5));if(a.durationMinutes>0)timeBox.append(el('span','pc-duration',a.durationMinutes+' '+({tr:'dk',en:'min',he:'דק׳'}[lng]||'min')));sum.append(timeBox,el('span','pc-accent'),info,arrow);card.append(sum);
    card.addEventListener('toggle',()=>{if(card.open){openId=a.id;for(const other of agenda.querySelectorAll('details[open]'))if(other!==card)other.open=false}else if(openId===a.id)openId=null});
    const detail=el('div','pc-details');if(a.phone)detail.append(el('p','',w.phone+': '+a.phone));if(a.price!=null)detail.append(el('p','',w.price+': '+money(a.price)));if(a.note)detail.append(el('p','',w.note+': '+a.note));
    const actions=el('div','pc-actions');const reminder=btn('',t('apt.remind'),()=>triggerReminderWhatsApp(a.id));const cancel=btn('pc-cancel',t('apt.cancelTitle'),()=>cancelAppointment(a.id));if(canEdit(a))actions.append(btn('pc-edit',(editWords[lng]||editWords.tr).edit,()=>editAppointment(a.id)));actions.append(reminder,cancel);detail.append(actions);card.append(detail);agenda.append(card)
   }
   root.append(agenda);
+  const reminderInfo=el('details','pc-reminder-note'),reminderTitle=el('summary','',({tr:'Otomatik hatırlatma bilgisi',en:'Automatic reminder information',he:'מידע על תזכורות אוטומטיות'}[lng]||'Reminder information')),reminderText=el('p','',document.getElementById('auto-reminder-label')?.textContent||'');reminderInfo.append(reminderTitle,reminderText);root.append(reminderInfo);
  }
  function safeRender(){try{render()}catch(e){console.error('Calendar display fallback',e);root.hidden=true;root.replaceChildren();legacy.hidden=false}}
  const observer=new MutationObserver(()=>{if(currentView==='admin'&&table.children.length)loaded=true;safeRender()});observer.observe(table,{childList:true});
@@ -1067,7 +1173,7 @@ function install(){
  if(!panel||!table||!container)return;
  const wrapper=document.createElement('div');wrapper.id='pro-customer-search-wrap';
  const search=document.createElement('input');search.type='search';search.autocomplete='off';
- const count=document.createElement('p');count.id='pro-customer-search-count';count.setAttribute('aria-live','polite');wrapper.append(search,count);
+ const count=document.createElement('p');count.id='pro-customer-search-count';count.setAttribute('aria-live','polite');const searchIcon=document.createElement('i');searchIcon.className='fa-solid fa-magnifying-glass pp-search-icon';searchIcon.setAttribute('aria-hidden','true');wrapper.append(searchIcon,search,count);
  const tableWrap=table.closest('.overflow-x-auto');if(!tableWrap)return;tableWrap.before(wrapper);
  let dialog=null,generation=0;
  const w=()=>words[document.documentElement.lang]||words.tr;
@@ -1087,9 +1193,11 @@ function install(){
    if(!c){row.hidden=false;continue}
    let b=row.querySelector('.pp-open');
    if(!b){
-    const cell=row.cells[0];b=button(c.name,()=>openProfile(c.phone),'pp-open');const hint=el('span','',l.view+' ›');b.append(hint);
+    const cell=row.cells[0];b=button('',()=>openProfile(c.phone),'pp-open');const avatar=el('span','pp-row-avatar',Array.from(String(c.name||'').trim())[0]?.toUpperCase()||'•'),nameBox=el('span','pp-row-text'),nameText=el('strong','',c.name),hint=el('small','',l.view);nameBox.append(nameText,hint);b.append(avatar,nameBox);
     const first=cell.firstChild;if(first?.nodeType===3)first.remove();cell.prepend(b);
-   }else{b.firstChild.textContent=c.name;b.querySelector('span').textContent=l.view+' ›'}
+    const settings=el('details','pp-settings'),summary=el('summary','',({tr:'Müşteri ayarları',en:'Client settings',he:'הגדרות לקוח'}[document.documentElement.lang]||'Client settings')),last=row.cells[5],needle=source.closest('label'),marketing=last?.querySelector('button');
+    if(last){settings.append(summary);if(needle)settings.append(needle);if(marketing)settings.append(marketing);last.append(settings)}row.classList.add('pp-compact-row');if(row.cells[2])row.cells[2].hidden=!c.email;
+   }else{b.querySelector('.pp-row-text strong').textContent=c.name;b.querySelector('.pp-row-text small').textContent=l.view;const summary=row.querySelector('.pp-settings summary');if(summary)summary.textContent=({tr:'Müşteri ayarları',en:'Client settings',he:'הגדרות לקוח'}[document.documentElement.lang]||'Client settings')}
    row.hidden=!matches(c,search.value);if(!row.hidden)n++
   }
   count.textContent=l.count(n)
@@ -1146,6 +1254,37 @@ function install(){
  new MutationObserver(decorate).observe(panel,{attributes:true,attributeFilter:['hidden','class','data-screen']});
  new MutationObserver(()=>{closeProfile();decorate()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  decorate()
+}
+document.addEventListener('DOMContentLoaded',install,{once:true});
+})();
+</script>
+<script id="pro-workspace-v2-script">
+(function(){
+'use strict';
+const labels={tr:{contact:'Müşteri bilgileri',service:'Hizmet seçimi',date:'Tarih ve saat',choose:'Hizmetleri seç',selected:n=>n+' hizmet seçildi',custom:'Özel hizmet seçildi',done:'Tamam'},en:{contact:'Client details',service:'Choose services',date:'Date and time',choose:'Select services',selected:n=>n+' services selected',custom:'Custom service selected',done:'Done'},he:{contact:'פרטי לקוח',service:'בחירת טיפולים',date:'תאריך ושעה',choose:'בחירת טיפולים',selected:n=>n+' טיפולים נבחרו',custom:'טיפול מותאם נבחר',done:'סיום'}};
+function install(){
+ const form=document.getElementById('manual-form');if(!form)return;
+ const nodes=Array.from(form.children),list=document.getElementById('manual-service-list'),select=document.getElementById('manual-service'),summary=document.getElementById('manual-summary'),regions=document.getElementById('manual-regions-wrap'),custom=document.getElementById('manual-custom-fields'),submit=document.getElementById('manual-submit'),status=document.getElementById('manual-status');
+ const serviceBlock=list?.parentElement,dateGrid=document.getElementById('manual-date')?.parentElement?.parentElement,contactGrid=document.getElementById('manual-name')?.parentElement?.parentElement;
+ const consent=nodes.find(n=>n.querySelector('[data-i18n="manual.consent"]'));
+ const contactActions=document.getElementById('pro-contact-pick')?.parentElement,hint=document.getElementById('pro-contact-hint'),results=document.getElementById('pro-contact-results');
+ if(![list,select,summary,regions,custom,submit,status,serviceBlock,dateGrid,contactGrid,consent,contactActions,hint,results].every(Boolean)||![serviceBlock,dateGrid,contactGrid].every(n=>nodes.includes(n)))return;
+ const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
+ const headings=[];
+ function section(key,num){const e=el('section','pm-section'),h=el('h3','pm-heading'),n=el('span','pm-number',String(num)),t=el('span','');h.append(n,t);e.append(h);headings.push([t,key]);return e}
+ const contact=section('contact',1),services=section('service',2),dates=section('date',3),footer=el('div','pm-submit-area');
+ contactGrid.classList.add('pm-contact-grid');dateGrid.classList.add('pm-date-grid');
+ const fold=el('details','pm-service-fold'),foldTitle=el('summary',''),inner=el('div','pm-service-inner'),finish=el('button','pm-finish');finish.type='button';
+ const oldLabel=serviceBlock.firstElementChild;if(oldLabel)oldLabel.hidden=true;
+ inner.append(list,finish);fold.append(foldTitle,inner);serviceBlock.append(fold,select);services.append(serviceBlock,summary,regions,custom);
+ contact.append(contactGrid,contactActions,hint,results);
+ dates.append(dateGrid);footer.append(consent,submit,status);form.replaceChildren(contact,services,dates,footer);
+ function translate(){const w=labels[document.documentElement.lang]||labels.tr;for(const [node,key] of headings)node.textContent=w[key];const n=list.querySelectorAll('input:checked').length;foldTitle.textContent=n?w.selected(n):select.value==='__manual__'?w.custom:w.choose;finish.textContent=w.done}
+ finish.addEventListener('click',()=>{fold.open=false;foldTitle.focus({preventScroll:true})});
+ select.addEventListener('change',()=>{if(select.value==='__manual__')fold.open=false;translate()});
+ form.addEventListener('change',translate);form.addEventListener('reset',()=>queueMicrotask(()=>{fold.open=false;translate()}));
+ new MutationObserver(translate).observe(list,{childList:true});new MutationObserver(translate).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ translate();
 }
 document.addEventListener('DOMContentLoaded',install,{once:true});
 })();
