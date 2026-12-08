@@ -286,6 +286,34 @@ html[lang="tr"] #customer-view .ab-google-label>[lang="tr"],html[lang="en"] #cus
 #customer-view .ab-treatment-card[aria-pressed="true"] .ab-treatment-icon{background:linear-gradient(145deg,#e9cda1,#d9b77e);border-color:#9c713c;color:#664018}
 @media(min-width:640px) and (max-width:900px){#customer-view .ab-treatment-icon svg{width:23px;height:23px}}
 </style>
+<style id="ab-mobile-compact-booking">
+.ab-mobile-booking-only{display:none}
+#ab-mobile-booking-bar{display:none}
+@media(max-width:767px){
+html[data-app="customer"] #customer-view #randevu-bolumu .ab-book-main{gap:0}
+html[data-app="customer"] #customer-view #randevu-bolumu .ab-book-main>div+div{margin-block-start:12px}
+html[data-app="customer"] #customer-view #randevu-bolumu>.grid{gap:12px}
+html[data-app="customer"] #customer-view #service-selection-grid:not(.ab-show-all)>button:nth-child(n+5):not([aria-pressed="true"]){display:none}
+html[data-app="customer"] #customer-view #service-selection-grid{gap:6px}
+html[data-app="customer"] #customer-view #service-selection-grid>.ab-treatment-card{min-height:58px;padding:7px 9px;gap:8px;border-radius:12px}
+html[data-app="customer"] #customer-view .ab-treatment-end{gap:3px}
+html[data-app="customer"] #customer-view .ab-treatment-details{gap:2px}
+html[data-app="customer"] #customer-view .ab-treatment-instructions{margin-bottom:8px}
+html[data-app="customer"] #customer-view .ab-mobile-booking-only{display:flex}
+html[data-app="customer"] #customer-view .ab-mobile-booking-actions{gap:8px;margin-top:10px;flex-wrap:wrap}
+html[data-app="customer"] #customer-view .ab-mobile-booking-actions button{flex:1 1 140px;min-height:42px;border:1px solid #d4bd9d;border-radius:11px;padding:8px 10px;color:#79532f;background:#fffdf9;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;gap:7px;line-height:1.4}
+html[data-app="customer"] #customer-view .ab-mobile-booking-actions .ab-mobile-next{background:#79532f;color:#fffdf9;border-color:#79532f}
+html[data-app="customer"] #customer-view .ab-mobile-booking-actions button:focus-visible,#ab-mobile-booking-bar button:focus-visible{outline:2px solid #a17b50;outline-offset:3px}
+html[data-app="customer"] #customer-view #ab-mobile-service-section,html[data-app="customer"] #customer-view #ab-mobile-calendar-section,html[data-app="customer"] #customer-view #booking-form{scroll-margin-top:calc(var(--ab-booking-header-height,110px) + 12px)}
+html[data-app="customer"] #ab-mobile-booking-bar.ab-booking-bar-visible{display:flex;position:fixed;z-index:39;inset-inline:0;bottom:0;align-items:center;gap:10px;padding:9px 14px calc(9px + env(safe-area-inset-bottom,0px));background:#fffdf9f7;border-top:1px solid #d6bd9b;box-shadow:0 -5px 24px #30272215}
+#ab-mobile-booking-bar .ab-mobile-summary{display:flex;flex-direction:column;flex:1;min-width:0;gap:2px;color:#79532f}
+#ab-mobile-booking-bar #ab-mobile-booking-count{font-size:11px;color:#746456}
+#ab-mobile-booking-bar #ab-mobile-booking-price{font-size:15px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+#ab-mobile-booking-bar button{flex:0 1 auto;min-height:43px;padding:8px 14px;border-radius:12px;background:#79532f;color:#fffdf9;font-size:12px;font-weight:700;line-height:1.4;display:flex;align-items:center;justify-content:center;gap:7px;max-width:58%}
+html[data-app="customer"] body.ab-mobile-booking-active #ab-floating-whatsapp{bottom:calc(var(--ab-booking-bar-height,72px) + 12px)!important}
+html[data-app="customer"] body.ab-mobile-booking-active{scroll-padding-bottom:var(--ab-booking-bar-height,72px)}
+}
+</style>
 <style id="ab-december-campaign">
 .ab-campaign{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(105deg,#302722 0%,#503827 48%,#302722 100%);color:#fff1dc;text-align:center;padding:6px 12px;font-size:12px;line-height:1.35;font-weight:600;letter-spacing:.025em;box-shadow:inset 0 -1px 0 #d5b27b80}
 .ab-campaign:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#f7d9a52b 49%,transparent 63%);transform:translateX(-110%);animation:ab-campaign-shine 5.5s ease-in-out infinite}
@@ -498,17 +526,21 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
                 <div class="ab-book-main lg:col-span-7 space-y-6">
 
                     <!-- Step 1: service -->
-                    <div class="ab-book-services bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-roseGold/20">
+                    <div id="ab-mobile-service-section" class="ab-book-services bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-roseGold/20">
                         <h3 class="font-bold text-base text-charcoal flex items-center gap-2 mb-4">
                             <span class="w-6 h-6 rounded-full bg-roseGold text-white text-xs flex items-center justify-center">1</span>
                             <span data-i18n="booking.step1"></span>
                         </h3>
                         <div class="ab-treatment-instructions"><p data-i18n="service.multiHint"></p><span id="ab-treatment-count" role="status" aria-live="polite" aria-atomic="true"></span></div>
                         <div id="service-selection-grid" class="grid sm:grid-cols-2 gap-3"></div>
+                        <div class="ab-mobile-booking-only ab-mobile-booking-actions">
+                            <button type="button" id="ab-mobile-services-toggle" aria-expanded="false" aria-controls="service-selection-grid" onclick="toggleMobileServices()"><span id="ab-mobile-services-toggle-label"></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                            <button type="button" class="ab-mobile-next" onclick="jumpMobileBooking('calendar')"><span data-i18n="booking.jumpCalendar"></span><i class="fa-solid fa-calendar-days" aria-hidden="true"></i></button>
+                        </div>
                     </div>
 
                     <!-- Step 2: date & time -->
-                    <div class="ab-book-calendar bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-roseGold/20">
+                    <div id="ab-mobile-calendar-section" class="ab-book-calendar bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-roseGold/20">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                             <h3 class="font-bold text-base text-charcoal flex items-center gap-2">
                                 <span class="w-6 h-6 rounded-full bg-roseGold text-white text-xs flex items-center justify-center">2</span>
@@ -528,6 +560,7 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
 
                         <p class="text-xs text-muted mb-3" data-i18n="booking.rulesNote"></p>
                         <div id="time-slots-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2.5"></div>
+                        <div class="ab-mobile-booking-only ab-mobile-booking-actions"><button type="button" class="ab-mobile-next" onclick="jumpMobileBooking('details')"><span data-i18n="booking.jumpDetails"></span><i class="fa-regular fa-address-card" aria-hidden="true"></i></button></div>
                     </div>
                 </div>
 
@@ -593,6 +626,11 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
                 </div>
             </div>
         </section>
+
+<div id="ab-mobile-booking-bar" role="region" data-i18n-aria="booking.mobileSummary">
+                    <div class="ab-mobile-summary"><span id="ab-mobile-booking-count"></span><span id="ab-mobile-booking-price"></span></div>
+                    <button type="button" onclick="jumpMobileBookingNext()"><span id="ab-mobile-booking-next-label"></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                </div>
 
         <!-- PRODUCT STORE -->
         <section id="urunler-bolumu" class="py-16 bg-sand/60 border-t border-roseGold/15">
@@ -745,10 +783,10 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
 
     <!-- App -->
     <script src="assets/js/config.js?v=20261206-series"></script>
-    <script src="assets/js/i18n.js?v=20261208-treatment-ui"></script>
+    <script src="assets/js/i18n.js?v=20261208-mobile-compact"></script>
     <script src="assets/js/data.js?v=20261207-optional-price"></script>
     <script src="assets/js/notify.js?v=20261201-1"></script>
-    <script src="assets/js/app.js?v=20261208-treatment-ui"></script>
+    <script src="assets/js/app.js?v=20261208-mobile-compact"></script>
 
     <script>
     (() => {

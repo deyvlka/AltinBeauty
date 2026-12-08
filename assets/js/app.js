@@ -365,6 +365,58 @@ function treatmentEmblem(id){
     const artwork=Object.prototype.hasOwnProperty.call(AB_TREATMENT_EMBLEMS,id)?AB_TREATMENT_EMBLEMS[id]:'<path d="M22 5q-12 10 0 20 12-10 0-20ZM6 18q0 15 16 16 16-1 16-16-12 1-16 10-4-9-16-10Z"/>';
     return '<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+artwork+'</svg>';
 }
+// Compact mobile catalogue; selected services always stay visible when collapsed.
+let mobileServicesExpanded=false;
+function mobileBookingTarget(hasService,hasTime){return !hasTime?'calendar':!hasService?'services':'details';}
+function updateMobileServiceList(){
+    if(!PUBLIC_MODE)return;
+    const grid=document.getElementById('service-selection-grid'),btn=document.getElementById('ab-mobile-services-toggle'),label=document.getElementById('ab-mobile-services-toggle-label');
+    if(!grid||!btn||!label)return;
+    grid.classList.toggle('ab-show-all',mobileServicesExpanded);
+    btn.setAttribute('aria-expanded',String(mobileServicesExpanded));
+    label.textContent=t(mobileServicesExpanded?'booking.fewerServices':'booking.allServices',{n:CFG.services.length});
+    const icon=btn.querySelector('i');if(icon)icon.className='fa-solid '+(mobileServicesExpanded?'fa-chevron-up':'fa-chevron-down');
+}
+function toggleMobileServices(){if(!PUBLIC_MODE)return;mobileServicesExpanded=!mobileServicesExpanded;updateMobileServiceList();}
+function jumpMobileBooking(part){
+    if(!PUBLIC_MODE)return;
+    const id=({services:'ab-mobile-service-section',calendar:'ab-mobile-calendar-section',details:'booking-form'})[part];
+    const node=id&&document.getElementById(id);if(!node)return;
+    const header=document.querySelector('.glass-nav');if(header)document.documentElement.style.setProperty('--ab-booking-header-height',Math.ceil(header.getBoundingClientRect().height)+'px');
+    node.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+function jumpMobileBookingNext(){jumpMobileBooking(mobileBookingTarget(selectedServiceIds.length>0,!!selectedTime));}
+function updateMobileBookingSummary(){
+    if(!PUBLIC_MODE)return;
+    const count=document.getElementById('ab-mobile-booking-count'),price=document.getElementById('ab-mobile-booking-price'),next=document.getElementById('ab-mobile-booking-next-label');
+    if(!count||!price||!next)return;
+    const srv=selectedBookingService();
+    count.textContent=t('service.selectedCount',{n:selectedServiceIds.length});
+    price.textContent=srv?money(srv.price)+(srv.hasElectrolysis?' + '+t('needle.extra'):'')+(srv.sessions?' / '+t('service.perSession'):''):'—';
+    next.textContent=t(({calendar:'booking.jumpCalendar',services:'booking.jumpServices',details:'booking.jumpDetails'})[mobileBookingTarget(!!srv,!!selectedTime)]);
+    updateMobileBookingBar();
+}
+function updateMobileBookingBar(){
+    if(!PUBLIC_MODE)return;
+    const bar=document.getElementById('ab-mobile-booking-bar'),section=document.getElementById('randevu-bolumu');
+    if(!bar||!section)return;
+    const header=document.querySelector('.glass-nav'),top=header?header.getBoundingClientRect().bottom:0,rect=section.getBoundingClientRect();
+    const active=document.activeElement,editing=active&&(/^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName)||active.isContentEditable);
+    const modal=['cart-modal','whatsapp-preview-modal'].some(id=>{const el=document.getElementById(id);return el&&!el.classList.contains('hidden');});
+    const visible=matchMedia('(max-width:767px)').matches&&rect.top<=top+40&&rect.bottom>top+110&&!editing&&!modal&&(!window.visualViewport||window.visualViewport.height>=window.innerHeight*.75);
+    bar.classList.toggle('ab-booking-bar-visible',visible);
+    document.body.classList.toggle('ab-mobile-booking-active',visible);
+    if(visible)document.documentElement.style.setProperty('--ab-booking-bar-height',Math.ceil(bar.getBoundingClientRect().height)+'px');
+}
+function initMobileBookingCompact(){
+    if(!PUBLIC_MODE)return;
+    let queued=false;const refresh=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;updateMobileBookingBar();});};
+    window.addEventListener('scroll',refresh,{passive:true});window.addEventListener('resize',refresh,{passive:true});document.addEventListener('focusin',refresh);document.addEventListener('focusout',refresh);
+    window.visualViewport?.addEventListener('resize',refresh);
+    const observer=new MutationObserver(refresh);for(const id of ['cart-modal','whatsapp-preview-modal']){const el=document.getElementById(id);if(el)observer.observe(el,{attributes:true,attributeFilter:['class']});}
+    if(typeof ResizeObserver!=='undefined'){const section=document.getElementById('randevu-bolumu');if(section)new ResizeObserver(refresh).observe(section);}
+    refresh();
+}
 function renderBookingSection() {
     document.getElementById('hero-working-hours').textContent = !settingsReady ? '' : `${hhmm(dailyHours(parseISODate(selectedDate).getDay()).start)} - ${hhmm(dailyHours(parseISODate(selectedDate).getDay()).end)}`;
 
@@ -398,6 +450,7 @@ function renderBookingSection() {
             </button>`;
     }).join('');
 
+    updateMobileServiceList();
     const countLabel=document.getElementById('ab-treatment-count');
     if(countLabel)countLabel.textContent=t('service.selectedCount',{n:selectedServiceIds.length});
     const regionBox=document.getElementById('electrolysis-options');
@@ -529,6 +582,7 @@ function updateBookingSummary() {
     document.getElementById('summary-datetime').textContent = selectedTime
         ? t('summary.dateTime', { date: formattedDate, time: selectedTime })
         : t('summary.dateNoTime', { date: formattedDate });
+    updateMobileBookingSummary();
 }
 
 async function handleBookingSubmit(e) {
@@ -1278,6 +1332,7 @@ function closeWhatsAppModal() { document.getElementById('whatsapp-preview-modal'
 
 /* ------------------------------ START -------------------------------- */
 window.addEventListener('DOMContentLoaded', async () => {
+    initMobileBookingCompact();
     products = [];
     applyStaticTranslations();
     if(PRO_MODE){
