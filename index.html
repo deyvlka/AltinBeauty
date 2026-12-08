@@ -256,6 +256,30 @@ html[lang="tr"] #customer-view .ab-google-label>[lang="tr"],html[lang="en"] #cus
 @media(max-width:767px){#customer-view .ab-google-review-btn{width:100%;max-width:350px}#customer-view .ab-google-review-cta{margin-top:20px}}
 @media(prefers-reduced-motion:reduce){#customer-view .ab-google-review-btn{transition:none;transform:none!important}}
 </style>
+<style id="ab-treatment-selection-v1">
+#customer-view .ab-treatment-instructions{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin:-3px 0 12px;font-size:12px;color:#746456;line-height:1.5}
+#customer-view .ab-treatment-instructions p{flex:1 1 180px;margin:0}
+#customer-view #ab-treatment-count{font-size:11px;font-weight:700;color:#79532f;border:1px solid #ddcbb4;background:#faf3e9;border-radius:999px;padding:3px 9px;white-space:nowrap}
+#customer-view #service-selection-grid{gap:10px}
+#customer-view #service-selection-grid>.ab-treatment-card{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:9px;min-height:76px;min-width:0;width:100%;padding:11px 10px;border:1px solid #e4d8c8;border-radius:15px;background:#fffdf9;color:#302722;text-align:start;box-shadow:0 2px 8px #30272206;transition:background .18s,border-color .18s,box-shadow .18s;cursor:pointer}
+#customer-view .ab-treatment-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#f8efe3;color:#9a754c;font-size:14px;border:1px solid #e6d6c0}
+#customer-view .ab-treatment-details,#customer-view .ab-treatment-end{display:flex;flex-direction:column;gap:4px;min-width:0}
+#customer-view .ab-treatment-name{font-size:13px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+#customer-view .ab-treatment-duration{display:block;color:#746456;font-size:11px;font-weight:400;line-height:1.4}
+#customer-view .ab-treatment-end{align-items:flex-end;gap:7px}
+#customer-view .ab-treatment-price{font-size:13px;font-weight:700;color:#805b3b;white-space:nowrap;font-variant-numeric:tabular-nums}
+#customer-view .ab-treatment-choice{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+#customer-view .ab-treatment-indicator{display:inline-grid;place-items:center;flex:0 0 24px;width:24px;height:24px;border:1.5px solid #c7aa85;border-radius:8px;background:#fffdf9;color:#8c663e;font-size:11px;transition:background .18s,border-color .18s,color .18s}
+#customer-view .ab-treatment-choice-label{font-size:11px;font-weight:700;color:#805b3b}
+#customer-view #service-selection-grid>.ab-treatment-card[aria-pressed="true"]{border-color:#a17b50;background:#f7eee2;box-shadow:inset 0 0 0 1px #a17b50}
+#customer-view .ab-treatment-card[aria-pressed="true"] .ab-treatment-indicator{background:#79532f;border-color:#79532f;color:white}
+#customer-view .ab-treatment-card[aria-pressed="true"] .ab-treatment-icon{background:#ead9bf;border-color:#d2b58c;color:#79532f}
+#customer-view .ab-treatment-card:focus-visible{outline:2px solid #79532f;outline-offset:3px}
+@media(hover:hover){#customer-view #service-selection-grid>.ab-treatment-card:hover{border-color:#a17b50;box-shadow:0 4px 12px #79532f16}}
+@media(max-width:639px){#customer-view #service-selection-grid>.ab-treatment-card{grid-template-columns:34px minmax(0,1fr) auto;padding:10px;gap:8px;min-height:72px}#customer-view .ab-treatment-name{font-size:13px}#customer-view .ab-treatment-instructions{margin-bottom:10px}}
+@media(min-width:640px) and (max-width:900px){#customer-view #service-selection-grid>.ab-treatment-card{grid-template-columns:28px minmax(0,1fr) auto;gap:6px;padding:10px 8px}#customer-view .ab-treatment-icon{width:28px;height:28px}}
+@media(prefers-reduced-motion:reduce){#customer-view #service-selection-grid>.ab-treatment-card,#customer-view .ab-treatment-indicator{transition:none}}
+</style>
 <style id="ab-december-campaign">
 .ab-campaign{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(105deg,#302722 0%,#503827 48%,#302722 100%);color:#fff1dc;text-align:center;padding:6px 12px;font-size:12px;line-height:1.35;font-weight:600;letter-spacing:.025em;box-shadow:inset 0 -1px 0 #d5b27b80}
 .ab-campaign:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#f7d9a52b 49%,transparent 63%);transform:translateX(-110%);animation:ab-campaign-shine 5.5s ease-in-out infinite}
@@ -473,6 +497,7 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
                             <span class="w-6 h-6 rounded-full bg-roseGold text-white text-xs flex items-center justify-center">1</span>
                             <span data-i18n="booking.step1"></span>
                         </h3>
+                        <div class="ab-treatment-instructions"><p data-i18n="service.multiHint"></p><span id="ab-treatment-count" role="status" aria-live="polite" aria-atomic="true"></span></div>
                         <div id="service-selection-grid" class="grid sm:grid-cols-2 gap-3"></div>
                     </div>
 
@@ -714,10 +739,10 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
 
     <!-- App -->
     <script src="assets/js/config.js?v=20261206-series"></script>
-    <script src="assets/js/i18n.js?v=20261208-availability-preview"></script>
+    <script src="assets/js/i18n.js?v=20261208-treatment-ui"></script>
     <script src="assets/js/data.js?v=20261207-optional-price"></script>
     <script src="assets/js/notify.js?v=20261201-1"></script>
-    <script src="assets/js/app.js?v=20261208-availability-preview"></script>
+    <script src="assets/js/app.js?v=20261208-treatment-ui"></script>
 
     <script>
     (() => {

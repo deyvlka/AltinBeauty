@@ -347,6 +347,18 @@ function renderBookingSection() {
     // Services
     document.getElementById('service-selection-grid').innerHTML = CFG.services.map(srv => {
         const isSelected = selectedServiceIds.includes(srv.id);
+        if(PUBLIC_MODE)return `
+            <button type="button" aria-pressed="${isSelected}" onclick="selectService(this.dataset.serviceId)" data-service-id="${esc(srv.id)}" class="ab-treatment-card">
+                <span class="ab-treatment-icon" aria-hidden="true"><i class="fa-solid ${esc(srv.icon)}"></i></span>
+                <span class="ab-treatment-details">
+                    <span class="ab-treatment-name">${esc(L(srv.name))}</span>
+                    <span class="ab-treatment-duration">${esc(t('service.minutes',{n:srv.duration}))}</span>${srv.sessions ? `<span class="ab-treatment-duration">${esc(t('service.series',{n:srv.sessions}))}</span>` : ''}
+                </span>
+                <span class="ab-treatment-end">
+                    <span class="ab-treatment-price">${money(srv.price)}${srv.sessions ? `<span class="ab-treatment-duration">${esc(t('service.perSession'))}</span>` : ''}</span>
+                    <span class="ab-treatment-choice" aria-hidden="true"><span class="ab-treatment-indicator"><i class="fa-solid ${isSelected?'fa-check':'fa-plus'}"></i></span><span class="ab-treatment-choice-label">${esc(t(isSelected?'service.selected':'service.select'))}</span></span>
+                </span>
+            </button>`;
         return `
             <button type="button" aria-pressed="${isSelected}" onclick="selectService(this.dataset.serviceId)" data-service-id="${esc(srv.id)}" class="cursor-pointer p-4 rounded-2xl border transition flex items-center justify-between ${isSelected ? 'bg-roseGold/10 border-roseGold shadow-xs' : 'bg-cream/60 border-roseGold/15 hover:border-roseGold/50'}">
                 <div class="flex items-center gap-3">
@@ -362,6 +374,8 @@ function renderBookingSection() {
             </button>`;
     }).join('');
 
+    const countLabel=document.getElementById('ab-treatment-count');
+    if(countLabel)countLabel.textContent=t('service.selectedCount',{n:selectedServiceIds.length});
     const regionBox=document.getElementById('electrolysis-options');
     regionBox.hidden=!selectedServiceIds.includes('electrolysis');
     regionBox.innerHTML=regionBox.hidden?'':`<label class="text-sm font-semibold">${esc(t('needle.regions'))} <select class="p-2 rounded-xl border" onchange="setElectrolysisRegions(this.value)">${Array.from({length:10},(_,i)=>`<option value="${i+1}" ${electrolysisRegions===i+1?'selected':''}>${i+1}</option>`).join('')}</select></label><p class="text-xs text-muted mt-2">${esc(t('needle.fee'))}</p>`;
@@ -468,7 +482,9 @@ function selectService(id) {
     if(!CFG.services.some(x=>x.id===id))return;
     if(selectedServiceIds.includes(id))selectedServiceIds=selectedServiceIds.filter(x=>x!==id);
     else selectedServiceIds.push(id);
+    const restoreFocus=PUBLIC_MODE&&document.activeElement?.dataset?.serviceId===id;
     renderBookingSection();
+    if(restoreFocus)Array.from(document.querySelectorAll('#service-selection-grid [data-service-id]')).find(el=>el.dataset.serviceId===id)?.focus({preventScroll:true});
 }
 async function selectDate(dateStr) {
     if (!initialCalendarReady) return;
