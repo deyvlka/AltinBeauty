@@ -22,7 +22,7 @@
     
     
     <meta name="description" content="Altin Beauty Pro – private management">
-<meta name="pro-release" content="20261209-live-ui-v6">
+<meta name="pro-release" content="20261209-welcome-date-v9">
     <style>
     /* Critical first-paint shell, independent of external styles and scripts. */
     /* Permit normal one-finger scrolling without pinch-to-zoom. */
@@ -399,7 +399,14 @@ html[data-app=pro] #pro-welcome{position:relative;overflow:hidden;display:block;
 #pro-welcome::before,#pro-welcome::after{content:"";position:absolute;pointer-events:none;border:1px solid #e7ca9750;border-radius:50%;width:220px;height:220px;inset-inline-end:-97px;top:-118px}
 #pro-welcome::after{width:180px;height:180px;inset-inline-end:-75px;top:-98px;border-color:#e7ca9725}
 #pro-welcome>div:first-child{position:relative;z-index:1;min-width:0}
-html[data-app=pro] #pro-welcome>div:first-child>div{display:inline-flex!important;background:#ead6b617;color:#f1dfc0;border:1px solid #ead6b64a;font-size:11px;font-weight:650;line-height:1.3;padding:6px 10px;margin-bottom:12px}
+html[data-app=pro] #pro-welcome .pro-welcome-top{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:29px;margin:0 0 12px;direction:ltr}
+html[data-app=pro] #pro-welcome .pro-welcome-badge{display:inline-flex;align-items:center;gap:5px;min-width:0;max-width:calc(100% - 81px);background:#ead6b617;color:#f1dfc0;border:1px solid #ead6b64a;border-radius:999px;font-size:10px;font-weight:650;line-height:1.25;padding:5px 7px;margin:0}
+#pro-welcome .pro-welcome-badge i{flex:none}
+#pro-welcome .pro-welcome-badge span{min-width:0;overflow-wrap:normal}
+#pro-welcome-date{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:1px;white-space:nowrap;font-family:var(--pro-sans);font-variant-numeric:tabular-nums;line-height:1.15;color:#fff2d9}
+#pro-welcome-date .pro-date-number{font-size:12px;font-weight:750;letter-spacing:.25px;direction:ltr}
+#pro-welcome-date .pro-date-day{font-size:11px;font-weight:600;color:#ead0a6}
+@media(max-width:360px){html[data-app=pro] #pro-welcome .pro-welcome-badge{font-size:9px;padding:4px 5px;gap:4px}#pro-welcome-date .pro-date-number{font-size:11px}#pro-welcome-date .pro-date-day{font-size:10px}}
 html[data-app=pro] #admin-welcome{font-family:var(--pro-serif);font-size:clamp(27px,7vw,36px);font-weight:700;line-height:1.15;color:#fff9ed;margin:0 0 16px;overflow-wrap:anywhere}
 html[data-app=pro] #pro-welcome .pro-primary{background:linear-gradient(110deg,#f3e4cd,#e2c398);color:#35291e;border:1px solid #eddbbf;min-height:52px;border-radius:15px;margin:0;font-size:15px;font-weight:800;box-shadow:0 4px 14px #21170e24}
 html[data-app=pro] #pro-stats{gap:10px!important;margin-bottom:24px!important}
@@ -934,9 +941,12 @@ html[data-app=pro] #pro-services .sv-head h3{font-size:19px!important;font-weigh
 
         <div id="pro-welcome" class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 bg-white p-6 rounded-3xl border border-roseGold/20 shadow-sm">
             <div>
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-roseGold/15 text-roseDark text-xs font-bold mb-2">
-                    <i class="fa-solid fa-shield-halved"></i>
-                    <span data-i18n="admin.badge"></span>
+                <div class="pro-welcome-top">
+                    <div class="pro-welcome-badge">
+                        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                        <span data-i18n="admin.badge" dir="auto"></span>
+                    </div>
+                    <time id="pro-welcome-date"><span class="pro-date-number" dir="ltr"></span><span class="pro-date-day" dir="auto"></span></time>
                 </div>
                 <h1 class="font-serif text-3xl font-bold text-charcoal" id="admin-welcome"></h1>
                 <p class="text-sm text-muted" data-i18n="admin.subtitle"></p>
@@ -977,7 +987,7 @@ html[data-app=pro] #pro-services .sv-head h3{font-size:19px!important;font-weigh
             </div>
         </div>
 
-        <section id="pro-home" class="pro-page"><div class="pro-section-head"><div><span class="pro-eyebrow" data-pro-text="overview"></span><h2 data-pro-text="quick"></h2><span id="pro-live-test-marker" style="margin-top:5px;color:#805b3b;font-size:11px;font-weight:700;letter-spacing:.7px">LIVE TEST · V6</span></div><button type="button" id="pro-refresh" class="pro-icon-btn" aria-label="Refresh"><i class="fa-solid fa-arrows-rotate"></i></button></div><div class="pro-quick-grid"><button type="button" data-open="appointments"><i class="fa-solid fa-calendar-check"></i><span data-pro-text="appointments"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="customers"><i class="fa-solid fa-users"></i><span data-pro-text="customers"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="campaign"><i class="fa-solid fa-bullhorn"></i><span data-pro-text="campaign"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="services"><i class="fa-solid fa-spa"></i><span data-pro-text="services"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="packages"><i class="fa-solid fa-layer-group"></i><span data-pro-text="packages"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="finance"><i class="fa-solid fa-wallet"></i><span data-pro-text="finance"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="schedule"><i class="fa-solid fa-clock"></i><span data-pro-text="schedule"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="products"><i class="fa-solid fa-box"></i><span data-pro-text="products"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="health"><i class="fa-solid fa-heart-pulse"></i><span data-pro-text="health"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button></div></section><section id="pro-more" class="pro-page" hidden><div class="pro-section-head"><h2 data-pro-text="more"></h2></div><div class="pro-quick-grid"><button type="button" data-open="services"><i class="fa-solid fa-spa"></i><span data-pro-text="services"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="packages"><i class="fa-solid fa-layer-group"></i><span data-pro-text="packages"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="finance"><i class="fa-solid fa-wallet"></i><span data-pro-text="finance"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="schedule"><i class="fa-solid fa-clock"></i><span data-pro-text="schedule"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="products"><i class="fa-solid fa-box"></i><span data-pro-text="products"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="health"><i class="fa-solid fa-heart-pulse"></i><span data-pro-text="health"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><a href="../admin/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-desktop"></i><span data-pro-text="classic"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></a></div><button type="button" id="pro-signout" class="pro-secondary"><i class="fa-solid fa-right-from-bracket"></i><span data-pro-text="logout"></span></button></section><div id="pro-page-heading" hidden class="pro-section-head"><h2 id="pro-current-title"></h2><button type="button" data-open="new" id="pro-add-appointment" class="pro-small"><i class="fa-solid fa-plus"></i> <span data-pro-text="newShort"></span></button></div>
+        <section id="pro-home" class="pro-page"><div class="pro-section-head"><div><span class="pro-eyebrow" data-pro-text="overview"></span><h2 data-pro-text="quick"></h2><span id="pro-live-test-marker" hidden style="margin-top:5px;color:#805b3b;font-size:11px;font-weight:700;letter-spacing:.7px"></span></div><button type="button" id="pro-refresh" class="pro-icon-btn" aria-label="Refresh"><i class="fa-solid fa-arrows-rotate"></i></button></div><div class="pro-quick-grid"><button type="button" data-open="appointments"><i class="fa-solid fa-calendar-check"></i><span data-pro-text="appointments"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="customers"><i class="fa-solid fa-users"></i><span data-pro-text="customers"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="campaign"><i class="fa-solid fa-bullhorn"></i><span data-pro-text="campaign"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="services"><i class="fa-solid fa-spa"></i><span data-pro-text="services"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="packages"><i class="fa-solid fa-layer-group"></i><span data-pro-text="packages"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="finance"><i class="fa-solid fa-wallet"></i><span data-pro-text="finance"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="schedule"><i class="fa-solid fa-clock"></i><span data-pro-text="schedule"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="products"><i class="fa-solid fa-box"></i><span data-pro-text="products"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="health"><i class="fa-solid fa-heart-pulse"></i><span data-pro-text="health"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button></div></section><section id="pro-more" class="pro-page" hidden><div class="pro-section-head"><h2 data-pro-text="more"></h2></div><div class="pro-quick-grid"><button type="button" data-open="services"><i class="fa-solid fa-spa"></i><span data-pro-text="services"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="packages"><i class="fa-solid fa-layer-group"></i><span data-pro-text="packages"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="finance"><i class="fa-solid fa-wallet"></i><span data-pro-text="finance"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="schedule"><i class="fa-solid fa-clock"></i><span data-pro-text="schedule"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="products"><i class="fa-solid fa-box"></i><span data-pro-text="products"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="health"><i class="fa-solid fa-heart-pulse"></i><span data-pro-text="health"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><a href="../admin/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-desktop"></i><span data-pro-text="classic"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></a></div><button type="button" id="pro-signout" class="pro-secondary"><i class="fa-solid fa-right-from-bracket"></i><span data-pro-text="logout"></span></button></section><div id="pro-page-heading" hidden class="pro-section-head"><h2 id="pro-current-title"></h2><button type="button" data-open="new" id="pro-add-appointment" class="pro-small"><i class="fa-solid fa-plus"></i> <span data-pro-text="newShort"></span></button></div>
 <!-- Admin sub tabs -->
         <div id="pro-legacy-tabs" class="flex gap-2 overflow-x-auto pb-2 mb-6 border-b border-roseGold/20">
             <button onclick="switchAdminSubTab('appointments')" id="subtab-btn-appointments" class="admin-subtab-btn px-5 py-2.5 rounded-t-xl font-semibold text-sm bg-charcoal text-white transition whitespace-nowrap">
@@ -1321,6 +1331,30 @@ function install(){signature=staticSignature(document);notice=document.createEle
 }
 window.ProLive={safeData,onScreen,reset,markClean,hasDirty:name=>dirty.has(name)};
 document.addEventListener('DOMContentLoaded',install,{once:true});
+})();
+</script>
+<script id="pro-welcome-date-v1">
+(function(){'use strict';
+ const zone='Asia/Jerusalem';
+ const locales={tr:'tr-TR',he:'he-IL',en:'en-GB'};
+ const numeric=new Intl.DateTimeFormat('en-GB',{timeZone:zone,day:'2-digit',month:'2-digit',year:'numeric',calendar:'gregory',numberingSystem:'latn'});
+ function dateValues(now,lang){
+  const parts=Object.fromEntries(numeric.formatToParts(now).map(p=>[p.type,p.value]));
+  const weekday=new Intl.DateTimeFormat(locales[lang]||locales.tr,{timeZone:zone,weekday:'long'}).format(now);
+  return {iso:parts.year+'-'+parts.month+'-'+parts.day,date:parts.day+'.'+parts.month+'.'+parts.year,weekday};
+ }
+ function render(){
+  const node=document.getElementById('pro-welcome-date');if(!node)return;
+  const v=dateValues(new Date(),document.documentElement.lang),d=node.querySelector('.pro-date-number'),w=node.querySelector('.pro-date-day');
+  if(node.getAttribute('datetime')!==v.iso)node.setAttribute('datetime',v.iso);
+  if(d.textContent!==v.date)d.textContent=v.date;
+  if(w.textContent!==v.weekday)w.textContent=v.weekday;
+ }
+ render();
+ setInterval(()=>{if(!document.hidden)render()},10000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+ window.addEventListener('pageshow',render);
+ new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
 </script>
 <script id="pro-live-ui-v1">
