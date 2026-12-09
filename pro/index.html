@@ -703,6 +703,43 @@ html[data-app=pro] #pro-blocks-card{padding:14px!important;margin-bottom:12px;bo
 #pro-blocks-card .pb-empty{padding:10px;font-size:13px;color:#6c6055}
 @media(min-width:390px){#pro-blocks-card .pb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<style id="pro-finance-v1-css">
+#pro-finance{display:grid;gap:12px;color:#352b25}
+#pro-finance .pf-summary{background:linear-gradient(145deg,#352b25,#594331);color:#fff9ed;border-radius:20px;padding:16px;display:grid;gap:12px}
+#pro-finance .pf-net{font-size:30px;font-weight:750;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#pro-finance .pf-net-label{font-size:12px;color:#ead6b6}
+#pro-finance .pf-period{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;border-radius:12px;background:#fffefa20;padding:4px}
+#pro-finance .pf-period button{min-height:44px;border-radius:9px;color:#fff9ed;font-size:13px;font-weight:650}
+#pro-finance .pf-period button[aria-pressed=true]{background:#fff9ed;color:#493725}
+#pro-finance .pf-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#pro-finance .pf-tile{border-radius:13px;padding:10px;background:#fffefa16;display:grid;gap:3px;font-size:12px;color:#ead6b6}
+#pro-finance .pf-tile strong{font-size:19px;color:white;overflow-wrap:anywhere}
+#pro-finance .pf-card{background:#fffefa;border:1px solid #e5d8c8;border-radius:18px;padding:13px;display:grid;gap:10px;box-shadow:0 3px 12px #352b2508}
+#pro-finance h3{font-size:16px!important;margin:0}
+#pro-finance .pf-muted{font-size:12px;color:#6c6055;line-height:1.5}
+#pro-finance .pf-form{display:grid;gap:9px}
+#pro-finance label{display:grid;gap:4px;color:#493725;font-size:13px;font-weight:650;min-width:0}
+#pro-finance input,#pro-finance select,#pro-finance textarea{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+#pro-finance .pf-grid{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+#pro-finance .pf-primary{min-height:49px;background:#352b25;color:#fff9ed;border-radius:12px;font-size:14px;font-weight:750}
+#pro-finance .pf-secondary{min-height:44px;border:1px solid #e0d0bb;background:#f8f2e8;color:#634529;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:650}
+#pro-finance button:disabled{opacity:.5}
+#pro-finance .pf-row{border:1px solid #e6dacb;border-radius:13px;padding:10px;display:grid;gap:6px}
+#pro-finance .pf-row-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#pro-finance .pf-row-title{font-size:14px;font-weight:750;overflow-wrap:anywhere;min-width:0}
+#pro-finance .pf-chip{font-size:11px;font-weight:700;padding:4px 7px;border-radius:8px;background:#f0e6d8;color:#795735}
+#pro-finance .pf-chip[data-status=paid]{background:#e9f3e9;color:#236b47}
+#pro-finance .pf-chip[data-status=partial]{background:#fff0d8;color:#805411}
+#pro-finance .pf-status{font-size:13px;color:#236b47;line-height:1.5}
+#pro-finance .pf-status[data-error=true]{color:#a32638}
+#pro-finance .pf-list{display:grid;gap:7px}
+#pro-finance .pf-row[data-void=true]{opacity:.65}
+#pro-finance .pf-row[data-void=true] .pf-amount{text-decoration:line-through}
+#pro-finance .pf-amount{font-weight:750;font-variant-numeric:tabular-nums;flex:none}
+#pro-finance .pf-remove[data-confirm=true]{background:#a32638;color:#fff}
+#pro-finance [hidden]{display:none!important}
+@media(min-width:430px){#pro-finance .pf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body class="min-h-screen flex flex-col antialiased">
 <div id="pro-startup" role="status" aria-live="polite">
@@ -803,7 +840,7 @@ html[data-app=pro] #pro-blocks-card{padding:14px!important;margin-bottom:12px;bo
             </div>
         </div>
 
-        <section id="pro-home" class="pro-page"><div class="pro-section-head"><div><span class="pro-eyebrow" data-pro-text="overview"></span><h2 data-pro-text="quick"></h2></div><button type="button" id="pro-refresh" class="pro-icon-btn" aria-label="Refresh"><i class="fa-solid fa-arrows-rotate"></i></button></div><div class="pro-quick-grid"><button type="button" data-open="appointments"><i class="fa-solid fa-calendar-check"></i><span data-pro-text="appointments"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="customers"><i class="fa-solid fa-users"></i><span data-pro-text="customers"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="campaign"><i class="fa-solid fa-bullhorn"></i><span data-pro-text="campaign"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="schedule"><i class="fa-solid fa-clock"></i><span data-pro-text="schedule"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="products"><i class="fa-solid fa-box"></i><span data-pro-text="products"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="health"><i class="fa-solid fa-heart-pulse"></i><span data-pro-text="health"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button></div></section><section id="pro-more" class="pro-page" hidden><div class="pro-section-head"><h2 data-pro-text="more"></h2></div><div class="pro-quick-grid"><button type="button" data-open="schedule"><i class="fa-solid fa-clock"></i><span data-pro-text="schedule"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="products"><i class="fa-solid fa-box"></i><span data-pro-text="products"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="health"><i class="fa-solid fa-heart-pulse"></i><span data-pro-text="health"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><a href="../admin/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-desktop"></i><span data-pro-text="classic"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></a></div><button type="button" id="pro-signout" class="pro-secondary"><i class="fa-solid fa-right-from-bracket"></i><span data-pro-text="logout"></span></button></section><div id="pro-page-heading" hidden class="pro-section-head"><h2 id="pro-current-title"></h2><button type="button" data-open="new" id="pro-add-appointment" class="pro-small"><i class="fa-solid fa-plus"></i> <span data-pro-text="newShort"></span></button></div>
+        <section id="pro-home" class="pro-page"><div class="pro-section-head"><div><span class="pro-eyebrow" data-pro-text="overview"></span><h2 data-pro-text="quick"></h2></div><button type="button" id="pro-refresh" class="pro-icon-btn" aria-label="Refresh"><i class="fa-solid fa-arrows-rotate"></i></button></div><div class="pro-quick-grid"><button type="button" data-open="appointments"><i class="fa-solid fa-calendar-check"></i><span data-pro-text="appointments"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="customers"><i class="fa-solid fa-users"></i><span data-pro-text="customers"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="campaign"><i class="fa-solid fa-bullhorn"></i><span data-pro-text="campaign"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="finance"><i class="fa-solid fa-wallet"></i><span data-pro-text="finance"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="schedule"><i class="fa-solid fa-clock"></i><span data-pro-text="schedule"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="products"><i class="fa-solid fa-box"></i><span data-pro-text="products"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="health"><i class="fa-solid fa-heart-pulse"></i><span data-pro-text="health"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button></div></section><section id="pro-more" class="pro-page" hidden><div class="pro-section-head"><h2 data-pro-text="more"></h2></div><div class="pro-quick-grid"><button type="button" data-open="finance"><i class="fa-solid fa-wallet"></i><span data-pro-text="finance"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="schedule"><i class="fa-solid fa-clock"></i><span data-pro-text="schedule"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="products"><i class="fa-solid fa-box"></i><span data-pro-text="products"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><button type="button" data-open="health"><i class="fa-solid fa-heart-pulse"></i><span data-pro-text="health"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></button><a href="../admin/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-desktop"></i><span data-pro-text="classic"></span><i class="fa-solid fa-chevron-right pro-chevron"></i></a></div><button type="button" id="pro-signout" class="pro-secondary"><i class="fa-solid fa-right-from-bracket"></i><span data-pro-text="logout"></span></button></section><div id="pro-page-heading" hidden class="pro-section-head"><h2 id="pro-current-title"></h2><button type="button" data-open="new" id="pro-add-appointment" class="pro-small"><i class="fa-solid fa-plus"></i> <span data-pro-text="newShort"></span></button></div>
 <!-- Admin sub tabs -->
         <div id="pro-legacy-tabs" class="flex gap-2 overflow-x-auto pb-2 mb-6 border-b border-roseGold/20">
             <button onclick="switchAdminSubTab('appointments')" id="subtab-btn-appointments" class="admin-subtab-btn px-5 py-2.5 rounded-t-xl font-semibold text-sm bg-charcoal text-white transition whitespace-nowrap">
@@ -818,10 +855,11 @@ html[data-app=pro] #pro-blocks-card{padding:14px!important;margin-bottom:12px;bo
             <button onclick="switchAdminSubTab('products')" id="subtab-btn-products" class="admin-subtab-btn px-5 py-2.5 rounded-t-xl font-semibold text-sm bg-white text-muted hover:text-charcoal transition whitespace-nowrap">
                 <i class="fa-solid fa-box-open me-1.5"></i><span data-i18n="tab.products"></span>
             </button>
-            <button onclick="switchAdminSubTab('health')" id="subtab-btn-health" class="admin-subtab-btn px-5 py-2.5 rounded-t-xl font-semibold text-sm bg-white text-muted hover:text-charcoal transition whitespace-nowrap"><i class="fa-solid fa-heart-pulse me-1"></i><span data-i18n="health.title"></span></button>
+            <button type="button" id="subtab-btn-finance" class="admin-subtab-btn" data-open="finance" data-pro-text="finance"></button><button onclick="switchAdminSubTab('health')" id="subtab-btn-health" class="admin-subtab-btn px-5 py-2.5 rounded-t-xl font-semibold text-sm bg-white text-muted hover:text-charcoal transition whitespace-nowrap"><i class="fa-solid fa-heart-pulse me-1"></i><span data-i18n="health.title"></span></button>
         </div>
 
         <!-- SUB TAB 1: APPOINTMENTS -->
+        <div id="admin-subtab-finance" class="admin-subtab-content hidden"><section id="pro-finance" aria-label="Finance"></section></div>
         <div id="admin-subtab-health" class="admin-subtab-content hidden space-y-4">
 <div class="bg-white rounded-3xl p-5 border border-roseGold/20">
 <div class="flex items-center justify-between gap-3 mb-4"><h2 class="font-serif text-xl font-bold" data-i18n="health.title"></h2><button onclick="refreshSystemHealth()" class="px-4 py-2 rounded-xl bg-sand text-charcoal text-sm font-semibold" data-i18n="health.refresh"></button></div>
@@ -1104,7 +1142,7 @@ html[data-app=pro] #pro-blocks-card{padding:14px!important;margin-bottom:12px;bo
     
 <script defer src="startup.js?v=2"></script>
 <script defer src="zoom-lock.js?v=1"></script>
-<script defer src="pro.js?v=2"></script>
+<script defer src="pro.js?v=3-finance"></script>
 <script defer src="contacts.js?v=2"></script>
 <script defer src="product-photo.js?v=5"></script>
 <script id="pro-calendar-v1-script">
@@ -1473,6 +1511,79 @@ function install(){
  full.addEventListener('change',()=>{bounds();sync()});first.n.addEventListener('change',()=>{bounds();sync()});refresh.addEventListener('click',()=>{msg('');void load()});
  function checkScreen(){const a=active();if(a&&!visible){visible=true;bounds();msg('');void load()}else if(!a&&visible){visible=false;generation++;rows=[];armed=null;loading=false;status.textContent='';first.n.value=last.n.value='';full.checked=true;sync();paint()}}
  new MutationObserver(checkScreen).observe(panel,{attributes:true,attributeFilter:['class','hidden','data-screen']});new MutationObserver(()=>{sync();paint()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});sync();checkScreen();
+}
+document.addEventListener('DOMContentLoaded',install,{once:true});
+})();
+</script>
+<script id="pro-finance-v1-script">
+(function(){
+'use strict';
+const words={
+tr:{day:'Bugün',week:'Bu hafta',month:'Bu ay',net:'Net nakit sonucu',income:'Tahsil edilen',expense:'Giderler',explain:'Yalnızca kaydedilen gerçek para hareketleri. Randevu fiyatları otomatik gelir sayılmaz.',add:'Para hareketi ekle',type:'İşlem türü',payment:'Randevu tahsilatı',otherIncome:'Diğer gelir / ürün satışı',out:'İşletme gideri',appointmentDate:'Randevu tarihi',appointment:'Randevu seç',choose:'Randevu seçiniz',date:'Ödeme / gider tarihi',amount:'Tutar (₪)',method:'Ödeme yöntemi',description:'Açıklama',save:'Kaydet',cash:'Nakit',card:'Kredi kartı',bit:'Bit',paybox:'PayBox',transfer:'Banka havalesi',other:'Diğer',appointments:'Randevu ödeme durumları',paid:'Ödendi',partial:'Kısmi ödeme',unpaid:'Ödeme kaydı yok',unknown:'Fiyat belirlenmemiş',price:'Randevu fiyatı',received:'Alınan',balance:'Kalan',record:'Ödeme ekle',history:'Para hareketleri',none:'Kayıt yok.',loading:'Yükleniyor…',refresh:'Yenile',void:'Hatalı kaydı geçersiz kıl',confirm:'Geçersiz kılmayı onayla',voided:'Geçersiz kayıt',saved:'Kayıt eklendi.',removed:'Kayıt geçersiz kılındı.',error:'İşlem doğrulanamadı. Yenileyip kontrol edin.',invalid:'Tutarı, tarihi ve gerekli bilgileri kontrol edin.',excess:'Tutar randevunun kalan fiyatını aşıyor.',unavailable:'Randevu artık tahsilata uygun değil.',retry:'Son kayıt doğrulanamadı; aynı kayıt kimliğiyle yeniden deneyin veya yenileyin.',private:'Yalnızca yöneticiye özel iç takip. Banka bağlantısı, ödeme alma veya resmî makbuz değildir. Geçersiz kılma yalnızca kayıt hatasını düzeltir; iade işlemi değildir.'},
+en:{day:'Today',week:'This week',month:'This month',net:'Net cash result',income:'Received',expense:'Expenses',explain:'Recorded cash movements only. Booking prices are not counted as income automatically.',add:'Add transaction',type:'Transaction type',payment:'Appointment payment',otherIncome:'Other income / product sale',out:'Business expense',appointmentDate:'Appointment date',appointment:'Select appointment',choose:'Choose an appointment',date:'Payment / expense date',amount:'Amount (₪)',method:'Payment method',description:'Description',save:'Save',cash:'Cash',card:'Card',bit:'Bit',paybox:'PayBox',transfer:'Bank transfer',other:'Other',appointments:'Appointment payment status',paid:'Paid',partial:'Partially paid',unpaid:'No payment recorded',unknown:'Price not set',price:'Booking price',received:'Received',balance:'Remaining',record:'Add payment',history:'Transactions',none:'No records.',loading:'Loading…',refresh:'Refresh',void:'Void incorrect entry',confirm:'Confirm void',voided:'Voided entry',saved:'Entry saved.',removed:'Entry voided.',error:'Could not verify the operation. Refresh and check.',invalid:'Check amount, date and required details.',excess:'Amount exceeds the remaining booking price.',unavailable:'Appointment no longer eligible for payment.',retry:'Last entry unverified; retry with the same record ID or refresh.',private:'Private admin tracking only. Not bank integration, payment processing or an official receipt. Voiding corrects recording errors; it is not a refund.'},
+he:{day:'היום',week:'השבוע',month:'החודש',net:'תזרים נטו',income:'תקבולים',expense:'הוצאות',explain:'רק תנועות כספיות שנרשמו בפועל. מחירי תורים אינם נחשבים אוטומטית להכנסה.',add:'הוספת תנועה',type:'סוג פעולה',payment:'תשלום עבור תור',otherIncome:'הכנסה אחרת / מכירת מוצר',out:'הוצאה עסקית',appointmentDate:'תאריך התור',appointment:'בחירת תור',choose:'בחרו תור',date:'תאריך תשלום / הוצאה',amount:'סכום (₪)',method:'אמצעי תשלום',description:'תיאור',save:'שמירה',cash:'מזומן',card:'אשראי',bit:'Bit',paybox:'PayBox',transfer:'העברה בנקאית',other:'אחר',appointments:'מצב תשלום תורים',paid:'שולם',partial:'תשלום חלקי',unpaid:'לא נרשם תשלום',unknown:'לא נקבע מחיר',price:'מחיר התור',received:'התקבל',balance:'יתרה',record:'הוספת תשלום',history:'תנועות כספיות',none:'אין רשומות.',loading:'טוען…',refresh:'רענון',void:'ביטול רישום שגוי',confirm:'אישור ביטול רישום',voided:'רישום מבוטל',saved:'הרישום נשמר.',removed:'הרישום בוטל.',error:'לא ניתן לאמת את הפעולה. רעננו ובדקו.',invalid:'בדקו סכום, תאריך ופרטים נדרשים.',excess:'הסכום גבוה מיתרת מחיר התור.',unavailable:'התור אינו זמין עוד לתשלום.',retry:'הרישום האחרון לא אומת; נסו שוב עם אותו מזהה או רעננו.',private:'מעקב פנימי למנהל בלבד. אינו סליקה, חיבור לבנק או קבלה רשמית. ביטול רישום מתקן טעות ואינו החזר כספי.'}};
+const shift=(d,n)=>new Date(Date.parse(d+'T12:00:00Z')+n*86400000).toISOString().slice(0,10);
+const startFor=(d,p)=>p==='month'?d.slice(0,7)+'-01':p==='week'?shift(d,-new Date(d+'T12:00:00Z').getUTCDay()):d;
+const sum=(rows,kind)=>rows.filter(x=>x.kind===kind&&!x.voided_at).reduce((n,x)=>n+Number(x.amount_cents),0);
+function install(){
+ const root=document.getElementById('pro-finance'),panel=document.getElementById('admin-view');if(!root||!panel)return;
+ const w=()=>words[document.documentElement.lang]||words.tr;
+ const active=()=>currentView==='admin'&&!panel.hidden&&!panel.classList.contains('hidden')&&panel.dataset.screen==='finance';
+ const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
+ const labels=[];function labelNode(tag,cls,key){const n=el(tag,cls);labels.push([n,key]);return n}
+ function btn(key,cls,fn){const b=labelNode('button',cls,key);b.type='button';b.addEventListener('click',fn);return b}
+ function field(key,type,wrap){const l=el('label',''),title=labelNode('span','',key),n=el(type==='select'?'select':type==='textarea'?'textarea':'input','');if(!['select','textarea'].includes(type))n.type=type;l.append(title,n);wrap.append(l);return {l,n}}
+ const cash=n=>new Intl.NumberFormat(document.documentElement.lang==='he'?'he-IL':document.documentElement.lang==='tr'?'tr-TR':'en-IL',{style:'currency',currency:'ILS',maximumFractionDigits:2}).format(n/100);
+ const summary=el('section','pf-summary'),period=el('div','pf-period'),netLabel=labelNode('div','pf-net-label','net'),net=el('div','pf-net','—'),range=el('div','pf-net-label'),tiles=el('div','pf-tiles');
+ const inc=el('strong','','—'),exp=el('strong','','—');for(const [k,n] of [['income',inc],['expense',exp]]){const tile=el('div','pf-tile');tile.append(labelNode('span','',k),n);tiles.append(tile)}
+ const periodButtons=new Map();for(const key of ['day','week','month']){const b=btn(key,'',()=>{if(busy)return;selectedPeriod=key;armed=null;void load()});periodButtons.set(key,b);period.append(b)}
+ summary.append(period,netLabel,net,range,tiles,labelNode('p','pf-net-label','explain'));
+ const apCard=el('section','pf-card'),apHead=labelNode('h3','','appointments'),apDay=field('appointmentDate','date',apCard),apList=el('div','pf-list');apCard.prepend(apHead);apCard.append(apList);
+ const formCard=el('section','pf-card'),form=el('form','pf-form');formCard.append(labelNode('h3','','add'),form);
+ const type=field('type','select',form),appointment=field('appointment','select',form),g=el('div','pf-grid');form.append(g);const amount=field('amount','text',g),date=field('date','date',g),method=field('method','select',form),desc=field('description','textarea',form);amount.n.inputMode='decimal';amount.n.required=true;amount.n.maxLength=12;date.n.required=true;desc.n.maxLength=300;desc.n.rows=2;
+ const submit=labelNode('button','pf-primary','save');submit.type='submit';form.append(submit);
+ const status=el('p','pf-status');status.setAttribute('role','status');formCard.append(status);
+ const history=el('section','pf-card'),historyTitle=labelNode('h3','','history'),refresh=btn('refresh','pf-secondary',()=>void load()),hist=el('div','pf-list');history.append(historyTitle,refresh,hist,labelNode('p','pf-muted','private'));root.append(summary,apCard,formCard,history);
+ let selectedPeriod='month',busy=false,loading=false,visible=false,generation=0,ready=false,rows=[],appointments=[],payments=[],armed=null,pending=null;
+ const message=(m,error=false)=>{status.textContent=m;status.dataset.error=String(error)};
+ const options=(sel,items)=>{const prev=sel.value;sel.replaceChildren(...items.map(([v,label])=>{const o=el('option','',label);o.value=v;return o}));if(items.some(([v])=>v===prev))sel.value=prev};
+ function translate(){const l=w();for(const [node,k] of labels)node.textContent=l[k];options(type.n,[['payment',l.payment],['income',l.otherIncome],['expense',l.out]]);options(method.n,['cash','card','bit','paybox','transfer','other'].map(k=>[k,l[k]]));sync()}
+ function sync(){const isPayment=type.n.value==='payment';appointment.l.hidden=!isPayment;appointment.n.required=isPayment;desc.n.required=!isPayment;for(const x of [apDay.n,type.n,appointment.n,amount.n,date.n,method.n,desc.n])x.disabled=busy||loading||!!pending;appointment.n.disabled=appointment.n.disabled||!isPayment;submit.disabled=busy||loading||!ready;refresh.disabled=busy||loading;for(const [p,b] of periodButtons){b.disabled=busy||loading||!!pending;b.setAttribute('aria-pressed',String(p===selectedPeriod))}}
+ function paidFor(id){return sum(payments.filter(x=>x.appointment_id===id),'income')}
+ function paint(){
+ const l=w();const today=manualLocalNow().date;range.textContent=fmtDate(startFor(today,selectedPeriod),{day:'numeric',month:'short'})+' – '+fmtDate(today,{day:'numeric',month:'short'});
+ if(!ready){net.textContent=inc.textContent=exp.textContent='—'}else{const a=sum(rows,'income'),b=sum(rows,'expense');net.textContent=cash(a-b);inc.textContent=cash(a);exp.textContent=cash(b)}
+ options(appointment.n,[['',l.choose],...appointments.filter(a=>a.status==='confirmed').map(a=>[a.id,a.time.slice(0,5)+' · '+a.customer_name+' · '+a.service_name])]);
+ apList.replaceChildren();hist.replaceChildren();
+ if(!ready){apList.append(el('p','pf-muted',loading?l.loading:l.error));hist.append(el('p','pf-muted',loading?l.loading:l.error));sync();return}
+ if(!appointments.length)apList.append(el('p','pf-muted',l.none));
+ for(const a of appointments){const paid=paidFor(a.id),price=a.price==null?null:Math.round(Number(a.price)*100),key=price===null?'unknown':paid>=price?'paid':paid>0?'partial':'unpaid';const row=el('div','pf-row'),head=el('div','pf-row-head'),chip=el('span','pf-chip',l[key]);chip.dataset.status=key;head.append(el('strong','pf-row-title',a.time.slice(0,5)+' · '+a.customer_name),chip);row.append(head,el('p','pf-muted',a.service_name),el('p','pf-muted',(price===null?l.unknown:l.price+': '+cash(price))+' · '+l.received+': '+cash(paid)+(price===null?'':' · '+l.balance+': '+cash(Math.max(0,price-paid)))));if(a.status==='confirmed'&&(price===null||paid<price)){const b=el('button','pf-secondary',l.record);b.type='button';b.disabled=busy||!!pending;b.onclick=()=>{type.n.value='payment';appointment.n.value=a.id;amount.n.value=price===null?'':((price-paid)/100).toFixed(2);sync();formCard.scrollIntoView({block:'start',behavior:'smooth'})};row.append(b)}apList.append(row)}
+ if(!rows.length)hist.append(el('p','pf-muted',l.none));
+ for(const x of rows){const row=el('article','pf-row');row.dataset.void=String(!!x.voided_at);const h=el('div','pf-row-head');h.append(el('strong','pf-row-title',x.appointment_id?(x.appointments?.customer_name||l.payment):x.description),el('span','pf-amount',(x.kind==='expense'?'−':'+')+cash(x.amount_cents)));row.append(h,el('p','pf-muted',fmtDate(x.entry_date,{day:'numeric',month:'short',year:'numeric'})+' · '+l[x.method]+(x.voided_at?' · '+l.voided:'')));if(x.appointment_id&&x.description)row.append(el('p','pf-muted',x.description));if(!x.voided_at){const b=el('button','pf-secondary pf-remove',armed===x.id?l.confirm:l.void);b.type='button';b.dataset.confirm=String(armed===x.id);b.disabled=busy||!!pending;b.onclick=()=>{if(armed!==x.id){armed=x.id;paint();return}void voidEntry(x.id)};row.append(b)}hist.append(row)}
+ sync()
+ }
+ async function all(build){const result=[];for(let n=0;n<10000;n+=500){const {data,error}=await build().range(n,n+499);if(error)throw error;result.push(...(data||[]));if(!data||data.length<500)return result}throw Error('TOO_MANY_ROWS')}
+ const fields='id,kind,appointment_id,amount_cents,entry_date,method,description,voided_at,appointments(customer_name,service_name)';
+ async function load(){if(!active()||busy)return;const epoch=adminEpoch,g=++generation;loading=true;ready=false;rows=[];appointments=[];payments=[];sync();paint();try{
+ if(!(await DB.isAdmin())||!active()||epoch!==adminEpoch||g!==generation)return;
+ const today=manualLocalNow().date;
+ const [ledger,apps]=await Promise.all([all(()=>DB.sb.from('pro_finance_entries').select(fields).gte('entry_date',startFor(today,selectedPeriod)).lte('entry_date',today).order('entry_date',{ascending:false}).order('created_at',{ascending:false}).order('id')),all(()=>DB.sb.from('appointments').select('id,customer_name,service_name,date,time,price,status').eq('date',apDay.n.value).eq('status','confirmed').order('time').order('id'))]);
+ let p=[];if(apps.length)p=await all(()=>DB.sb.from('pro_finance_entries').select('id,appointment_id,kind,amount_cents,voided_at').in('appointment_id',apps.map(a=>a.id)).is('voided_at',null).order('id'));
+ if(!active()||epoch!==adminEpoch||g!==generation)return;
+ if(pending){const {data,error}=await DB.sb.from('pro_finance_entries').select('id').eq('id',pending.id).maybeSingle();if(error)throw error;if(data){pending=null;amount.n.value='';desc.n.value='';message(w().saved)}}
+ if(!active()||epoch!==adminEpoch||g!==generation)return;rows=ledger;appointments=apps;payments=p;ready=true;armed=null;
+ }catch{if(active()&&g===generation)message(w().error,true)}finally{if(g===generation){loading=false;paint()}}}
+ function cents(raw){const x=raw.trim().replace(',','.');if(!/^\d{1,7}(?:\.\d{1,2})?$/.test(x))return null;const [a,b='']=x.split('.');const n=Number(a)*100+Number(b.padEnd(2,'0'));return Number.isSafeInteger(n)&&n>0&&n<=100000000?n:null}
+ form.addEventListener('submit',async e=>{e.preventDefault();if(!active()||busy||loading||!ready)return;const l=w(),today=manualLocalNow().date;let payload=pending;if(!payload){if(!form.reportValidity())return;const c=cents(amount.n.value),p=type.n.value==='payment',id=p?appointment.n.value:null;if(!c||!date.n.value||date.n.value>today||date.n.value<'2000-01-01'||(p&&!appointments.some(a=>a.id===id&&a.status==='confirmed'))||(!p&&!desc.n.value.trim())){message(l.invalid,true);return}payload={id:crypto.randomUUID(),kind:type.n.value==='expense'?'expense':'income',appointment_id:id,amount_cents:c,entry_date:date.n.value,method:method.n.value,description:desc.n.value.trim()};pending=payload}
+ const epoch=adminEpoch;busy=true;sync();paint();message('');try{if(!(await DB.isAdmin())||!active()||epoch!==adminEpoch)throw Error('ADMIN_REQUIRED');const {data,error}=await DB.sb.from('pro_finance_entries').insert(payload).select('id').single();if(error){if(error.code==='23505'){const r=await DB.sb.from('pro_finance_entries').select('id').eq('id',payload.id).maybeSingle();if(r.error||!r.data)throw error}else throw error}else if(data?.id!==payload.id)throw Error('UNCONFIRMED');pending=null;amount.n.value='';desc.n.value='';if(active()&&epoch===adminEpoch)message(l.saved)}
+ catch(err){if(active()&&epoch===adminEpoch){const m=String(err?.message||'');if(m.includes('PAYMENT_EXCEEDS_PRICE')||m.includes('APPOINTMENT_UNAVAILABLE')||m.includes('INVALID_ENTRY_DATE')||err?.code==='42501'||err?.code==='23514'){pending=null;message(m.includes('PAYMENT_EXCEEDS_PRICE')?l.excess:m.includes('APPOINTMENT_UNAVAILABLE')?l.unavailable:l.invalid,true)}else message(l.retry,true)}}
+ finally{busy=false;sync();if(active()&&epoch===adminEpoch)void load()}
+ });
+ async function voidEntry(id){if(!active()||busy||!ready||armed!==id||pending)return;const epoch=adminEpoch;busy=true;armed=null;sync();paint();try{if(!(await DB.isAdmin())||!active()||epoch!==adminEpoch)throw Error('ADMIN_REQUIRED');const {data,error}=await DB.sb.from('pro_finance_entries').update({voided_at:new Date().toISOString()}).eq('id',id).is('voided_at',null).select('id');if(error||data?.length!==1)throw Error('VOID_UNCONFIRMED');if(active()&&epoch===adminEpoch)message(w().removed)}catch{if(active()&&epoch===adminEpoch)message(w().error,true)}finally{busy=false;sync();if(active()&&epoch===adminEpoch)void load()}}
+ type.n.addEventListener('change',sync);apDay.n.addEventListener('change',()=>{if(apDay.n.value)void load()});
+ function screen(){const now=active();if(now&&!visible){visible=true;const today=manualLocalNow().date;apDay.n.value=date.n.value=today;date.n.max=today;date.n.min='2000-01-01';message('');translate();void load()}else if(!now&&visible){visible=false;generation++;loading=false;ready=false;rows=[];appointments=[];payments=[];armed=null;pending=null;amount.n.value=desc.n.value='';message('');paint()}}
+ new MutationObserver(screen).observe(panel,{attributes:true,attributeFilter:['class','hidden','data-screen']});new MutationObserver(()=>{translate();if(active())paint()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ translate();screen();
 }
 document.addEventListener('DOMContentLoaded',install,{once:true});
 })();
