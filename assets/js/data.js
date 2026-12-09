@@ -132,7 +132,7 @@
     address: r.address, items: r.items || [], total: Number(r.total), status: r.status, lang: r.lang, date: (r.created_at || '').slice(0, 10)
   });
   const mapCustomer = r => ({
-    name: r.name, phone: r.phone, email: r.email, visits: r.visits, needlePaid: r.needle_paid, consentMarketing: r.consent_marketing, lang: r.lang, archivedAt: r.pro_archived_at || null
+    id: r.id, name: r.name, phone: r.phone, email: r.email, visits: r.visits, needlePaid: r.needle_paid, consentMarketing: r.consent_marketing, lang: r.lang, archivedAt: r.pro_archived_at || null
   });
   function check({ data, error }) { if (error) throw error; return data; }
 
