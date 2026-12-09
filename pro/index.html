@@ -22,7 +22,7 @@
     
     
     <meta name="description" content="Altin Beauty Pro – private management">
-<meta name="pro-release" content="20261209-calendar-ready-v14">
+<meta name="pro-release" content="20261209-auto-fetch-v15">
     <style>
     /* Critical first-paint shell, independent of external styles and scripts. */
     /* Permit normal one-finger scrolling without pinch-to-zoom. */
@@ -1295,20 +1295,19 @@ html[data-app=pro] #pro-services .sv-head h3{font-size:19px!important;font-weigh
 <script defer src="product-photo.js?v=5"></script>
 <script id="pro-live-update-v1">
 (function(){'use strict';
-const dirty=new Set();let lastAction=0,screen='home',checking=false,available=false,validator='',lastCheck=0,reloading=false;
+const dirty=new Set();let lastAction=0,screen='home',checking=false,available=false,lastCheck=0,reloading=false;
 const panel=()=>document.getElementById('admin-view');
 function active(){return typeof adminEpoch!=='undefined'&&currentView==='admin'&&!panel()?.hidden&&!panel()?.classList.contains('hidden')}
 function dialogOpen(){return !!document.querySelector('dialog[open],#appointment-cancel-dialog[open]')||['whatsapp-preview-modal','cart-modal'].some(id=>{const n=document.getElementById(id);return n&&!n.hidden&&!n.classList.contains('hidden')})}
-function focusEditing(){return !!document.activeElement?.matches('input,textarea,select,[contenteditable=true]')}
+function focusEditing(){const n=document.activeElement;return !!(n?.matches('input,textarea,select,[contenteditable=true]')&&n.getClientRects().length&&!n.closest('[hidden],.hidden'))}
 function isDraftField(n){return n.type!=='search'&&!!n.closest('form,#admin-days-checkboxes,#campaign-title,#campaign-message,#campaign-expiry,dialog')}
 function safeData(){return active()&&!document.hidden&&!dialogOpen()&&!focusEditing()&&!dirty.has(screen)&&Date.now()-lastAction>3500}
 function safeReload(){return document.documentElement.dataset.proBoot!=='pending'&&!document.hidden&&!dialogOpen()&&!focusEditing()&&dirty.size===0&&!document.getElementById('login-password')?.value&&!document.getElementById('pro-login-submit')?.disabled&&!(typeof manualSaving!=='undefined'&&manualSaving)&&!(typeof appointmentCancelPending!=='undefined'&&appointmentCancelPending)&&Date.now()-lastAction>5000&&(!active()||['home','more'].includes(screen)||(screen==='appointments'&&!document.querySelector('#pro-calendar-root details[open]')))}
 function markClean(name){dirty.delete(name)}
 function reset(){dirty.clear();lastAction=Date.now()}
 function onScreen(next){if(next!==screen&&['services','packages','finance'].includes(screen))dirty.delete(screen);screen=next;lastAction=Date.now()}
-const staticSignature=doc=>JSON.stringify([doc.querySelector('meta[name=pro-release]')?.content||'',...Array.from(doc.querySelectorAll('script[src],script[id],style[id]')).map(n=>[n.tagName,n.id,n.getAttribute('src')||'',n.hasAttribute('src')?'':n.textContent.trim()])]);
-let signature=null,releaseKey='';let localAttempt=null;
-function versionKey(value){let h=2166136261;for(let i=0;i<value.length;i++)h=Math.imul(h^value.charCodeAt(i),16777619);return (h>>>0).toString(16)}
+const readRelease=doc=>doc.querySelector('meta[name=pro-release]')?.content||'';
+let installedRelease='',releaseKey='';let localAttempt=null;
 function retryAllowed(){
  let previous=localAttempt;try{const stored=JSON.parse(sessionStorage.getItem('altin-pro-auto-retry')||'null');if(stored?.key===releaseKey)previous=stored}catch{}
  return !previous||previous.key!==releaseKey||Date.now()-previous.at>=Math.min(600000,60000*2**Math.min(previous.count,4));
@@ -1318,19 +1317,28 @@ function rememberAttempt(){
  localAttempt={key:releaseKey,at:Date.now(),count:previous?.key===releaseKey?previous.count+1:0};
  try{sessionStorage.setItem('altin-pro-auto-retry',JSON.stringify(localAttempt))}catch{}
 }
-function maybeReload(){if(available&&!reloading&&safeReload()&&retryAllowed()){rememberAttempt();reloading=true;try{sessionStorage.removeItem('altin-pro-auto-screen');if(active()&&screen==='appointments')sessionStorage.setItem('altin-pro-auto-screen','appointments')}catch{}location.reload()}}
-async function check(force=false){if(document.hidden||checking||(!force&&Date.now()-lastCheck<55000))return;checking=true;lastCheck=Date.now();try{
- const url=new URL('index.html',location.href);const head=await fetch(url,{method:'HEAD',cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(7000)});if(!head.ok)return;const tag=head.headers.get('etag')||head.headers.get('last-modified')||'';if(tag&&tag===validator){maybeReload();return}
- const r=await fetch(url,{cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(10000)});if(!r.ok)return;const doc=new DOMParser().parseFromString(await r.text(),'text/html');if(doc.documentElement.dataset.app!=='pro'||!doc.querySelector('meta[name=pro-release]'))return;
- validator=tag;const remote=staticSignature(doc);if(signature!==null&&remote!==signature){releaseKey=versionKey(remote);available=true;maybeReload()}else{available=false;}
- }catch{}finally{checking=false}}
-function install(){signature=staticSignature(document);document.getElementById('pro-live-notice')?.remove();
+function maybeReload(){if(available&&!reloading&&safeReload()&&retryAllowed()){rememberAttempt();reloading=true;try{sessionStorage.removeItem('altin-pro-auto-screen');if(active()&&screen==='appointments')sessionStorage.setItem('altin-pro-auto-screen','appointments')}catch{}const url=new URL('index.html',location.href);url.searchParams.set('v',releaseKey);url.searchParams.set('_',String(Date.now()));try{location.replace(url.href)}catch{reloading=false;}}}
+async function check(force=false){
+ if(document.hidden||checking||document.documentElement.dataset.proBoot==='pending'||(!force&&Date.now()-lastCheck<30000))return;
+ checking=true;lastCheck=Date.now();
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),10000);
+ try{
+ const url=new URL('index.html',location.href);url.searchParams.set('_',String(Date.now()));
+ const r=await fetch(url,{cache:'no-store',credentials:'same-origin',signal:controller.signal});if(!r.ok)return;
+ const doc=new DOMParser().parseFromString(await r.text(),'text/html');
+ if(doc.documentElement.dataset.app!=='pro')return;
+ const remote=readRelease(doc);if(!/^[a-zA-Z0-9._-]{1,96}$/.test(remote)||!installedRelease)return;
+ if(remote!==installedRelease){releaseKey=remote;available=true;maybeReload()}else{available=false;}
+ }catch{}finally{clearTimeout(timeout);checking=false;}
+}
+function install(){installedRelease=readRelease(document);document.getElementById('pro-live-notice')?.remove();
  document.addEventListener('input',e=>{if(!active()||!e.target?.matches('input,textarea,select,[contenteditable=true]'))return;lastAction=Date.now();if(isDraftField(e.target)&&!e.target.closest('dialog'))dirty.add(screen)},true);
  document.addEventListener('change',e=>{if(!active()||!e.target?.matches('input,textarea,select'))return;lastAction=Date.now();if(isDraftField(e.target)&&!e.target.closest('dialog'))dirty.add(screen)},true);
  document.addEventListener('submit',e=>{if(active()){if(!e.target.closest('dialog'))dirty.add(screen);lastAction=Date.now()}},true);
  document.addEventListener('click',()=>{lastAction=Date.now()},true);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){void check(true);maybeReload()}});
- window.addEventListener('pageshow',e=>{if(e.persisted)void check(true)});
+ window.addEventListener('pageshow',()=>{void check(true)});
+ new MutationObserver(()=>{if(document.documentElement.dataset.proBoot!=='pending')void check(true)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-pro-boot']});
  setTimeout(()=>void check(true),1500);setInterval(()=>void check(),15000);setInterval(maybeReload,2000)
 }
 window.ProLive={safeData,onScreen,reset,markClean,hasDirty:name=>dirty.has(name)};
