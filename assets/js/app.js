@@ -975,9 +975,12 @@ async function submitManualAppointment(e){
 }
 
 /* ------------------------------ ADMIN -------------------------------- */
-async function renderAdminDashboard() {
+async function renderAdminDashboard(options={}) {
     if (currentView !== 'admin') return;
-    if(PRO_MODE&&(DB.mode!=='supabase'||!(await DB.isAdmin()))){proLock();return;}
+    const background=PRO_MODE&&options.background===true,epoch=adminEpoch;
+    if(background&&window.ProLive&&!window.ProLive.safeData())return;
+    if(PRO_MODE){if(DB.mode!=='supabase'){proLock();return;}if(background){try{const {data,error}=await DB.sb.auth.getUser();if(epoch!==adminEpoch||currentView!=='admin')return;if(error){if([401,403].includes(error.status))proLock();return;}if(data?.user?.app_metadata?.role!=='admin'){proLock();return;}}catch{return;}}else if(!(await DB.isAdmin())){if(epoch===adminEpoch)proLock();return;}}
+    if(epoch!==adminEpoch||currentView!=='admin'||(background&&window.ProLive&&!window.ProLive.safeData()))return;
     const generation=++adminRenderGeneration;
     if(!PRO_MODE||!manualCatalog)void ensureManualCatalog();
     const isDemo = DB.mode === 'local';
@@ -987,11 +990,12 @@ async function renderAdminDashboard() {
 
     try {
         const [appointments, customers, orders] = await Promise.all([DB.getAppointments(), DB.getCustomers(), DB.getOrders()]);
-        if (generation !== adminRenderGeneration || currentView !== 'admin') return;
+        if (generation !== adminRenderGeneration || currentView !== 'admin'||epoch!==adminEpoch||(background&&window.ProLive&&!window.ProLive.safeData())) return;
         if(PRO_MODE&&window.ProFast&&proDashboardLoaded){if(JSON.stringify(adminData.customers)!==JSON.stringify(customers))window.ProFast.invalidate('packages');if(JSON.stringify(adminData.appointments)!==JSON.stringify(appointments)){window.ProFast.invalidate('finance:day:');window.ProFast.invalidate('profile:');}}
         adminData = { appointments, customers, orders };if(PRO_MODE)proDashboardLoaded=true;
     } catch (e) {
         if (generation !== adminRenderGeneration || currentView !== 'admin') return;
+        if(background)return;
         if(PRO_MODE)proLock();else clearAdminData();
         console.error(e); showToast(t('toast.error'), 'error'); return;
     }
@@ -1057,7 +1061,7 @@ async function renderAdminDashboard() {
 
     // CRM
     document.getElementById('campaign-send-label').textContent = t('campaign.preview');
-    if(!PRO_MODE||!proCampaignLoadedAt||document.getElementById('admin-view').dataset.screen==='campaign'){proCampaignLoadedAt=Date.now();void refreshCampaignCount();void refreshCampaignHistory();}
+    if(!PRO_MODE||!proCampaignLoadedAt||(document.getElementById('admin-view').dataset.screen==='campaign'&&(!background||Date.now()-proCampaignLoadedAt>20000))){proCampaignLoadedAt=Date.now();void refreshCampaignCount();void refreshCampaignHistory();}
     if(paintChanged('customers',customers))document.getElementById('admin-customers-tbody').innerHTML = customers.map(c => `
         <tr class="hover:bg-cream/60">
             <td class="py-3 px-2 font-bold text-charcoal">${esc(c.name)}<label class="block text-xs font-normal mt-1"><input type="checkbox" data-phone="${esc(c.phone)}" ${c.needlePaid?'checked':''} onchange="setNeedlePaid(this)"> ${esc(t('needle.paid'))}</label></td>
@@ -1110,7 +1114,8 @@ async function renderAdminDashboard() {
     }
     if(PRO_MODE)window.ProFast?.warm();
 }
-async function refreshProDashboard(){const epoch=adminEpoch;await renderAdminDashboard();if(PRO_MODE&&currentView==='admin'&&epoch===adminEpoch)window.dispatchEvent(new Event('pro-fast-refresh'));}
+let proRefreshFlight=null;
+async function refreshProDashboard(background=false){if(!PRO_MODE||currentView!=='admin')return;if(background&&window.ProLive&&!window.ProLive.safeData())return;if(proRefreshFlight)return proRefreshFlight;const epoch=adminEpoch;const run=(async()=>{await renderAdminDashboard({background});if(currentView==='admin'&&epoch===adminEpoch&&(!background||!window.ProLive||window.ProLive.safeData()))window.dispatchEvent(new CustomEvent('pro-fast-refresh',{detail:{background}}));})();proRefreshFlight=run;try{await run}finally{if(proRefreshFlight===run)proRefreshFlight=null;}}
 
 async function manageOrder(id,action,button){
     if(button.disabled||!confirm(t('order.confirm')+' '+t('order.action.'+action)))return;
@@ -1435,8 +1440,8 @@ window.addEventListener('DOMContentLoaded', async () => {
             proReady=true;document.getElementById('pro-login-submit').disabled=false;document.getElementById('pro-connection').textContent='';document.getElementById('pro-connection').removeAttribute('data-i18n');
             DB.sb.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT')proLock();});
             await switchMainTab('admin');
-            document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentView==='admin')void refreshProDashboard();});
-            window.addEventListener('pageshow',e=>{if(e.persisted&&currentView==='admin')void refreshProDashboard();});
+            document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentView==='admin')void refreshProDashboard(true);});
+            window.addEventListener('pageshow',e=>{if(e.persisted&&currentView==='admin')void refreshProDashboard(true);});
         }catch{proReady=false;proLock();document.getElementById('pro-login-submit').disabled=true;const e=document.getElementById('pro-connection');e.dataset.i18n='pro.connectionError';e.textContent=t('pro.connectionError');}
         return;
     }
