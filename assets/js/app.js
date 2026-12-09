@@ -64,17 +64,17 @@ let cart = [];
 let currentView = 'customer';
 let adminData = { appointments: [], customers: [], orders: [] };
 let adminEpoch = 0, adminRenderGeneration = 0;
-let proDashboardPaintKeys={},proCampaignLoadedAt=0;
+let proDashboardPaintKeys={},proCampaignLoadedAt=0,proDashboardLoaded=false;
 function clearAdminData() {
     adminEpoch++;
     adminRenderGeneration++;
-    if(PRO_MODE){window.ProFast?.reset();proDashboardPaintKeys={};proCampaignLoadedAt=0;}
+    if(PRO_MODE){window.ProFast?.reset();proDashboardPaintKeys={};proCampaignLoadedAt=0;proDashboardLoaded=false;}
     const cancelDialog=document.getElementById('appointment-cancel-dialog');
     if(cancelDialog?.open)cancelDialog.close();
     adminData = { appointments: [], customers: [], orders: [] };
     campaignDraftPreview = null;
     manualReset();
-    for (const id of ['admin-appointments-tbody','admin-customers-tbody','admin-orders-list','system-health-data','campaign-history','campaign-preview','campaign-cost','stat-appointments','stat-customers','stat-customers-sub','stat-orders','stat-revenue']) {
+    for (const id of ['admin-appointments-tbody','admin-customers-tbody','admin-orders-list','system-health-data','campaign-history','campaign-preview','campaign-cost','integration-status','stat-appointments','stat-customers','stat-customers-sub','stat-orders','stat-revenue']) {
         document.getElementById(id)?.replaceChildren();
     }
     const save=document.getElementById('campaign-save');
@@ -227,7 +227,7 @@ async function switchMainTab(tab) {
         try{settings=await DB.getSettings();settingsReady=true;}catch{proLock();showToast(t('pro.connectionError'),'error');return;}
         if(epoch!==adminEpoch||!(await DB.isAdmin())){proLock();return;}
         currentView='admin';closeLoginModal();const panel=document.getElementById('admin-view');panel.hidden=false;panel.classList.remove('hidden');
-        await renderAdminDashboard();return;
+        window.ProFast?.warm();await renderAdminDashboard();return;
     }
     if (tab === 'admin' && !(await DB.isAdmin())) { openLoginModal(); return; }
     if (tab === 'customer' && currentView === 'admin') clearAdminData();
@@ -988,8 +988,8 @@ async function renderAdminDashboard() {
     try {
         const [appointments, customers, orders] = await Promise.all([DB.getAppointments(), DB.getCustomers(), DB.getOrders()]);
         if (generation !== adminRenderGeneration || currentView !== 'admin') return;
-        if(PRO_MODE&&window.ProFast){if(JSON.stringify(adminData.customers)!==JSON.stringify(customers))window.ProFast.invalidate('packages');if(JSON.stringify(adminData.appointments)!==JSON.stringify(appointments)){window.ProFast.invalidate('finance:day:');window.ProFast.invalidate('profile:');}}
-        adminData = { appointments, customers, orders };
+        if(PRO_MODE&&window.ProFast&&proDashboardLoaded){if(JSON.stringify(adminData.customers)!==JSON.stringify(customers))window.ProFast.invalidate('packages');if(JSON.stringify(adminData.appointments)!==JSON.stringify(appointments)){window.ProFast.invalidate('finance:day:');window.ProFast.invalidate('profile:');}}
+        adminData = { appointments, customers, orders };if(PRO_MODE)proDashboardLoaded=true;
     } catch (e) {
         if (generation !== adminRenderGeneration || currentView !== 'admin') return;
         if(PRO_MODE)proLock();else clearAdminData();
@@ -1110,6 +1110,7 @@ async function renderAdminDashboard() {
     }
     if(PRO_MODE)window.ProFast?.warm();
 }
+async function refreshProDashboard(){const epoch=adminEpoch;await renderAdminDashboard();if(PRO_MODE&&currentView==='admin'&&epoch===adminEpoch)window.dispatchEvent(new Event('pro-fast-refresh'));}
 
 async function manageOrder(id,action,button){
     if(button.disabled||!confirm(t('order.confirm')+' '+t('order.action.'+action)))return;
@@ -1434,8 +1435,8 @@ window.addEventListener('DOMContentLoaded', async () => {
             proReady=true;document.getElementById('pro-login-submit').disabled=false;document.getElementById('pro-connection').textContent='';document.getElementById('pro-connection').removeAttribute('data-i18n');
             DB.sb.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT')proLock();});
             await switchMainTab('admin');
-            document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentView==='admin')void renderAdminDashboard();});
-            window.addEventListener('pageshow',e=>{if(e.persisted&&currentView==='admin')void renderAdminDashboard();});
+            document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentView==='admin')void refreshProDashboard();});
+            window.addEventListener('pageshow',e=>{if(e.persisted&&currentView==='admin')void refreshProDashboard();});
         }catch{proReady=false;proLock();document.getElementById('pro-login-submit').disabled=true;const e=document.getElementById('pro-connection');e.dataset.i18n='pro.connectionError';e.textContent=t('pro.connectionError');}
         return;
     }
