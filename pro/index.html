@@ -22,7 +22,7 @@
     
     
     <meta name="description" content="Altin Beauty Pro – private management">
-<meta name="pro-release" content="20261209-welcome-date-v9">
+<meta name="pro-release" content="20261209-welcome-date-v10">
     <style>
     /* Critical first-paint shell, independent of external styles and scripts. */
     /* Permit normal one-finger scrolling without pinch-to-zoom. */
@@ -399,14 +399,15 @@ html[data-app=pro] #pro-welcome{position:relative;overflow:hidden;display:block;
 #pro-welcome::before,#pro-welcome::after{content:"";position:absolute;pointer-events:none;border:1px solid #e7ca9750;border-radius:50%;width:220px;height:220px;inset-inline-end:-97px;top:-118px}
 #pro-welcome::after{width:180px;height:180px;inset-inline-end:-75px;top:-98px;border-color:#e7ca9725}
 #pro-welcome>div:first-child{position:relative;z-index:1;min-width:0}
-html[data-app=pro] #pro-welcome .pro-welcome-top{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:29px;margin:0 0 12px;direction:ltr}
-html[data-app=pro] #pro-welcome .pro-welcome-badge{display:inline-flex;align-items:center;gap:5px;min-width:0;max-width:calc(100% - 81px);background:#ead6b617;color:#f1dfc0;border:1px solid #ead6b64a;border-radius:999px;font-size:10px;font-weight:650;line-height:1.25;padding:5px 7px;margin:0}
-#pro-welcome .pro-welcome-badge i{flex:none}
-#pro-welcome .pro-welcome-badge span{min-width:0;overflow-wrap:normal}
-#pro-welcome-date{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:1px;white-space:nowrap;font-family:var(--pro-sans);font-variant-numeric:tabular-nums;line-height:1.15;color:#fff2d9}
-#pro-welcome-date .pro-date-number{font-size:12px;font-weight:750;letter-spacing:.25px;direction:ltr}
-#pro-welcome-date .pro-date-day{font-size:11px;font-weight:600;color:#ead0a6}
-@media(max-width:360px){html[data-app=pro] #pro-welcome .pro-welcome-badge{font-size:9px;padding:4px 5px;gap:4px}#pro-welcome-date .pro-date-number{font-size:11px}#pro-welcome-date .pro-date-day{font-size:10px}}
+html[data-app=pro] #pro-welcome>div:first-child>div{display:inline-flex!important;background:#ead6b617;color:#f1dfc0;border:1px solid #ead6b64a;font-size:11px;font-weight:650;line-height:1.3;padding:6px 10px;margin-bottom:12px}
+/* Keep the original welcome layout; date is an overlay in the unused top corner. */
+#pro-welcome .pro-date-overlay{position:absolute;inset-inline-end:0;top:0;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;height:29px;gap:3px;white-space:nowrap;line-height:1.08;font-family:var(--pro-sans);pointer-events:none}
+#pro-welcome .pro-date-overlay .pro-date-number{font-size:11px;font-weight:750;color:#fff2d9;letter-spacing:.15px;font-variant-numeric:tabular-nums}
+#pro-welcome .pro-date-overlay .pro-date-day{font-size:10px;font-weight:600;color:#e8cda4}
+#pro-welcome .pro-date-overlay[hidden]{display:none!important}
+#pro-welcome .pro-original-badge{transform:scale(var(--pro-badge-scale,1));transform-origin:left center}
+html[dir=rtl] #pro-welcome .pro-original-badge{transform-origin:right center}
+@media(min-width:600px){#pro-welcome .pro-date-overlay .pro-date-number{font-size:13px}#pro-welcome .pro-date-overlay .pro-date-day{font-size:11px}}
 html[data-app=pro] #admin-welcome{font-family:var(--pro-serif);font-size:clamp(27px,7vw,36px);font-weight:700;line-height:1.15;color:#fff9ed;margin:0 0 16px;overflow-wrap:anywhere}
 html[data-app=pro] #pro-welcome .pro-primary{background:linear-gradient(110deg,#f3e4cd,#e2c398);color:#35291e;border:1px solid #eddbbf;min-height:52px;border-radius:15px;margin:0;font-size:15px;font-weight:800;box-shadow:0 4px 14px #21170e24}
 html[data-app=pro] #pro-stats{gap:10px!important;margin-bottom:24px!important}
@@ -941,13 +942,11 @@ html[data-app=pro] #pro-services .sv-head h3{font-size:19px!important;font-weigh
 
         <div id="pro-welcome" class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 bg-white p-6 rounded-3xl border border-roseGold/20 shadow-sm">
             <div>
-                <div class="pro-welcome-top">
-                    <div class="pro-welcome-badge">
-                        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
-                        <span data-i18n="admin.badge" dir="auto"></span>
-                    </div>
-                    <time id="pro-welcome-date"><span class="pro-date-number" dir="ltr"></span><span class="pro-date-day" dir="auto"></span></time>
+                <div class="pro-original-badge inline-flex items-center gap-2 px-3 py-1 rounded-full bg-roseGold/15 text-roseDark text-xs font-bold mb-2">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span data-i18n="admin.badge"></span>
                 </div>
+                <time id="pro-welcome-date" class="pro-date-overlay" hidden><span class="pro-date-number" dir="ltr"></span><span class="pro-date-day" dir="auto"></span></time>
                 <h1 class="font-serif text-3xl font-bold text-charcoal" id="admin-welcome"></h1>
                 <p class="text-sm text-muted" data-i18n="admin.subtitle"></p>
                 <button type="button" class="pro-primary" data-open="new"><i class="fa-solid fa-plus"></i><span data-pro-text="new"></span></button>
@@ -1343,14 +1342,27 @@ document.addEventListener('DOMContentLoaded',install,{once:true});
   const weekday=new Intl.DateTimeFormat(locales[lang]||locales.tr,{timeZone:zone,weekday:'long'}).format(now);
   return {iso:parts.year+'-'+parts.month+'-'+parts.day,date:parts.day+'.'+parts.month+'.'+parts.year,weekday};
  }
+ function fit(){
+  const node=document.getElementById('pro-welcome-date'),badge=document.querySelector('#pro-welcome .pro-original-badge'),parent=node?.parentElement;
+  if(!node||!badge||!parent||!parent.clientWidth||!badge.offsetWidth)return;
+  const available=parent.clientWidth-node.offsetWidth-8;
+  const ratio=Math.min(1,available/badge.offsetWidth);
+  const scale=String(Math.max(.65,ratio));
+  if(badge.style.getPropertyValue('--pro-badge-scale')!==scale)badge.style.setProperty('--pro-badge-scale',scale);
+  node.hidden=ratio<.65;
+ }
  function render(){
   const node=document.getElementById('pro-welcome-date');if(!node)return;
   const v=dateValues(new Date(),document.documentElement.lang),d=node.querySelector('.pro-date-number'),w=node.querySelector('.pro-date-day');
   if(node.getAttribute('datetime')!==v.iso)node.setAttribute('datetime',v.iso);
   if(d.textContent!==v.date)d.textContent=v.date;
   if(w.textContent!==v.weekday)w.textContent=v.weekday;
+  node.hidden=false;fit();
  }
  render();
+ window.addEventListener('resize',render);
+ if(typeof ResizeObserver!=='undefined'){const parent=document.getElementById('pro-welcome-date')?.parentElement;if(parent)new ResizeObserver(render).observe(parent);}
+ document.fonts?.ready.then(render);
  setInterval(()=>{if(!document.hidden)render()},10000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
  window.addEventListener('pageshow',render);
