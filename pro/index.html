@@ -675,6 +675,34 @@ html[data-app=pro] #admin-customers-tbody .pp-settings summary{min-height:44px;f
 .pp-directory-empty{padding:14px;text-align:center;color:#6c6055;background:#fffefa;border:1px dashed #e3d7c6;border-radius:12px;font-size:13px}
 @media(max-width:350px){#pro-reschedule-dialog .pr-shell{padding:10px}#pro-reschedule-dialog .pr-panel{padding:10px}html[data-app=pro] #admin-view[data-screen=new] .pm-section{padding:10px 8px}}
 </style>
+<style id="pro-schedule-blocks-v1">
+html[data-app=pro] #pro-blocks-card{padding:14px!important;margin-bottom:12px;border-radius:18px!important}
+#pro-blocks-card .pb-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+#pro-blocks-card .pb-icon{display:grid;place-items:center;width:42px;height:42px;flex:none;background:#eddfcb;color:#805b3b;border-radius:13px;font-size:18px}
+#pro-blocks-card .pb-head h3{font-size:18px;margin:0;line-height:1.3}
+#pro-blocks-card .pb-info{font-size:12px;color:#6c6055;line-height:1.5;margin:0 0 12px}
+#pro-blocks-card .pb-form{display:grid;gap:10px;border:1px solid #e5d8c8;background:#faf5ed;border-radius:15px;padding:12px}
+#pro-blocks-card .pb-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+#pro-blocks-card .pb-grid[hidden]{display:none!important}
+#pro-blocks-card label{display:grid;gap:4px;min-width:0;font-size:13px;font-weight:650;color:#493725}
+#pro-blocks-card input:not([type=checkbox]){width:100%;min-width:0;box-sizing:border-box}
+#pro-blocks-card .pb-check{display:flex;align-items:center;gap:9px;min-height:44px}
+#pro-blocks-card .pb-check input{width:20px;height:20px;accent-color:#805b3b}
+#pro-blocks-card .pb-primary{min-height:49px;border-radius:12px;background:#352b25;color:#fff9ed;font-size:14px;font-weight:750;width:100%}
+#pro-blocks-card button:disabled{opacity:.5}
+#pro-blocks-card .pb-status{font-size:13px;color:#236b47;line-height:1.5}
+#pro-blocks-card .pb-status[data-error=true]{color:#a32638}
+#pro-blocks-card .pb-list{display:grid;gap:7px;margin-top:10px}
+#pro-blocks-card .pb-list-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;font-weight:750;color:#493725;font-size:14px}
+#pro-blocks-card .pb-list-head button,#pro-blocks-card .pb-remove{border:1px solid #e1d2bd;background:#fffefa;color:#634529;min-height:44px;border-radius:11px;padding:8px 11px;font-size:12px;font-weight:650}
+#pro-blocks-card .pb-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;border:1px solid #e6dacb;border-radius:13px;background:#fffefa;padding:10px}
+#pro-blocks-card .pb-row-info{min-width:0;display:grid;gap:3px;flex:1}
+#pro-blocks-card .pb-row-info strong{font-size:14px;color:#493725}
+#pro-blocks-card .pb-row-info span{font-size:12px;color:#6c6055}
+#pro-blocks-card .pb-remove[data-confirm=true]{background:#a32638;color:white;border-color:#a32638}
+#pro-blocks-card .pb-empty{padding:10px;font-size:13px;color:#6c6055}
+@media(min-width:390px){#pro-blocks-card .pb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body class="min-h-screen flex flex-col antialiased">
 <div id="pro-startup" role="status" aria-live="polite">
@@ -1403,6 +1431,48 @@ function install(){
  form.addEventListener('change',translate);form.addEventListener('reset',()=>queueMicrotask(()=>{fold.open=false;translate()}));
  new MutationObserver(translate).observe(list,{childList:true});new MutationObserver(translate).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  translate();
+}
+document.addEventListener('DOMContentLoaded',install,{once:true});
+})();
+</script>
+<script id="pro-schedule-blocks-v1-script">
+(function(){
+'use strict';
+const words={
+tr:{title:'İzin ve kapalı saatler',info:'Belirli günleri veya saatleri randevuya kapatın. Mevcut randevular iptal edilmez; çakışan izin kaydı kabul edilmez.',start:'Başlangıç tarihi',end:'Bitiş tarihi (dahil)',full:'Tüm gün kapalı',from:'Başlangıç saati',to:'Bitiş saati',add:'Takvime izin ekle',list:'Yaklaşan izinler',refresh:'Yenile',empty:'Henüz planlanmış izin yok.',closed:'Tüm gün kapalı',remove:'İzni kaldır',confirm:'Kaldırmayı onayla',saved:'İzin kaydedildi.',removed:'İzin kaldırıldı.',loading:'Yükleniyor…',busy:'Kaydediliyor…',bad:'Tarih ve saatleri kontrol edin. En fazla 90 gün ileriye izin ekleyebilirsiniz.',conflict:'Bu aralıkta mevcut bir randevu var. Önce randevuyu düzenleyin.',overlap:'Bu saatlerde zaten izin kaydı var.',error:'İşlem doğrulanamadı. Listeyi yenileyip kontrol edin.'},
+en:{title:'Days off and blocked hours',info:'Close selected dates or hours to bookings. Existing appointments are not cancelled; overlapping blocks are rejected.',start:'Start date',end:'End date (inclusive)',full:'Closed all day',from:'Start time',to:'End time',add:'Add time off',list:'Upcoming time off',refresh:'Refresh',empty:'No planned time off.',closed:'Closed all day',remove:'Remove block',confirm:'Confirm removal',saved:'Time off saved.',removed:'Block removed.',loading:'Loading…',busy:'Saving…',bad:'Check dates and times. Time off can be added up to 90 days ahead.',conflict:'An existing appointment overlaps. Edit it first.',overlap:'These hours are already blocked.',error:'Could not verify the operation. Refresh and check the list.'},
+he:{title:'חופשות ושעות חסומות',info:'סגירת ימים או שעות לקביעת תורים. תורים קיימים לא יבוטלו; חסימה חופפת תידחה.',start:'תאריך התחלה',end:'תאריך סיום (כולל)',full:'סגור כל היום',from:'שעת התחלה',to:'שעת סיום',add:'הוספת חופשה ליומן',list:'חופשות קרובות',refresh:'רענון',empty:'אין חופשות מתוכננות.',closed:'סגור כל היום',remove:'הסרת חסימה',confirm:'אישור הסרה',saved:'החופשה נשמרה.',removed:'החסימה הוסרה.',loading:'טוען…',busy:'שומר…',bad:'בדקו את התאריכים והשעות. ניתן לחסום עד 90 יום קדימה.',conflict:'קיים תור חופף. יש לערוך את התור תחילה.',overlap:'שעות אלו כבר חסומות.',error:'לא ניתן לאמת את הפעולה. רעננו ובדקו את הרשימה.'}};
+function install(){
+ const panel=document.getElementById('admin-view'),target=document.getElementById('admin-subtab-schedule');if(!panel||!target)return;
+ const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
+ const card=el('section','bg-white rounded-3xl border border-roseGold/20 shadow-sm');card.id='pro-blocks-card';
+ const head=el('div','pb-head'),icon=el('span','pb-icon'),i=el('i','fa-solid fa-calendar-xmark');i.setAttribute('aria-hidden','true');icon.append(i);const heading=el('h3','');head.append(icon,heading);
+ const info=el('p','pb-info'),form=el('form','pb-form'),dates=el('div','pb-grid'),times=el('div','pb-grid'),check=el('label','pb-check'),full=el('input','');full.type='checkbox';full.checked=true;const fullText=el('span','');check.append(full,fullText);
+ function field(type,wrap){const l=el('label',''),t=el('span',''),n=el('input','');n.type=type;n.required=true;if(type==='time')n.step='300';l.append(t,n);wrap.append(l);return {l,t,n}}
+ const first=field('date',dates),last=field('date',dates),from=field('time',times),to=field('time',times);from.n.value='10:00';to.n.value='12:00';
+ const submit=el('button','pb-primary');submit.type='submit';const status=el('p','pb-status');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+ form.append(dates,check,times,submit,status);
+ const listHead=el('div','pb-list-head'),listTitle=el('span',''),refresh=el('button','');refresh.type='button';listHead.append(listTitle,refresh);
+ const list=el('div','pb-list');list.setAttribute('aria-live','polite');card.append(head,info,form,listHead,list);target.prepend(card);
+ const w=()=>words[document.documentElement.lang]||words.tr;
+ let busy=false,loading=false,visible=false,generation=0,armed=null,rows=[];
+ const active=()=>currentView==='admin'&&!panel.hidden&&!panel.classList.contains('hidden')&&panel.dataset.screen==='schedule';
+ const msg=(text,error=false)=>{status.textContent=text;status.dataset.error=String(error)};
+ const shift=(key,n)=>new Date(Date.parse(key+'T12:00:00Z')+n*86400000).toISOString().slice(0,10);
+ const mins=t=>{const [h,m]=t.split(':').map(Number);return h*60+m};
+ const fmt=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+ function bounds(){const today=manualLocalNow().date,max=shift(today,90);for(const x of [first.n,last.n]){x.min=today;x.max=max;if(!x.value||x.value<today||x.value>max)x.value=today}if(last.n.value<first.n.value)last.n.value=first.n.value;last.n.min=first.n.value}
+ function sync(){const l=w();heading.textContent=l.title;info.textContent=l.info;first.t.textContent=l.start;last.t.textContent=l.end;fullText.textContent=l.full;from.t.textContent=l.from;to.t.textContent=l.to;listTitle.textContent=l.list;refresh.textContent=l.refresh;submit.textContent=busy?l.busy:l.add;times.hidden=full.checked;last.l.hidden=!full.checked;last.n.disabled=!full.checked||busy;from.n.disabled=to.n.disabled=full.checked||busy;first.n.disabled=full.disabled=busy;submit.disabled=busy||loading;refresh.disabled=busy||loading}
+ function paint(){const l=w();list.replaceChildren();if(loading){list.append(el('p','pb-empty',l.loading));return}if(!rows.length){list.append(el('p','pb-empty',l.empty));return}for(const b of rows){const row=el('article','pb-row'),details=el('div','pb-row-info');details.append(el('strong','',fmtDate(b.block_date,{day:'numeric',month:'long',year:'numeric'})),el('span','',b.start_min===0&&b.end_min===1440?l.closed:fmt(b.start_min)+' – '+fmt(b.end_min)));const rm=el('button','pb-remove',armed===b.id?l.confirm:l.remove);rm.type='button';rm.dataset.confirm=String(armed===b.id);rm.disabled=busy;rm.addEventListener('click',()=>{if(armed!==b.id){armed=b.id;paint();return}void remove(b.id)});row.append(details,rm);list.append(row)}}
+ async function load(){if(!active()||busy)return;const g=++generation,epoch=adminEpoch;loading=true;sync();paint();try{if(!(await DB.isAdmin())||!active()||epoch!==adminEpoch||g!==generation)return;const {data,error}=await DB.sb.from('pro_schedule_blocks').select('id,block_date,start_min,end_min').gte('block_date',manualLocalNow().date).order('block_date').order('start_min');if(!active()||epoch!==adminEpoch||g!==generation)return;if(error)throw error;rows=data||[];armed=null}catch{if(active()&&g===generation){rows=[];msg(w().error,true)}}finally{if(g===generation){loading=false;sync();paint()}}}
+ async function remove(id){if(busy||!active()||armed!==id)return;const epoch=adminEpoch;busy=true;armed=null;sync();paint();try{if(!(await DB.isAdmin())||!active()||epoch!==adminEpoch)throw Error('ADMIN_REQUIRED');const {data,error}=await DB.sb.from('pro_schedule_blocks').delete().eq('id',id).select('id');if(error||data?.length!==1)throw Error('REMOVE_FAILED');if(active()&&epoch===adminEpoch)msg(w().removed)}catch{if(active()&&epoch===adminEpoch)msg(w().error,true)}finally{busy=false;sync();if(active()&&epoch===adminEpoch)void load()}}
+ form.addEventListener('submit',async e=>{e.preventDefault();if(busy||loading||!active()||!form.reportValidity())return;bounds();const a=first.n.value,b=full.checked?last.n.value:a,lo=full.checked?0:mins(from.n.value),hi=full.checked?1440:mins(to.n.value);const today=manualLocalNow().date,max=shift(today,90);if(!a||!b||a<today||b<a||b>max||!Number.isInteger(lo)||!Number.isInteger(hi)||lo<0||hi>1440||lo>=hi||lo%5||hi%5){msg(w().bad,true);return}
+ const batch=[];for(let d=a;d<=b;d=shift(d,1)){batch.push({block_date:d,start_min:lo,end_min:hi});if(batch.length>91){msg(w().bad,true);return}}
+ const epoch=adminEpoch;busy=true;sync();paint();msg('');try{if(!(await DB.isAdmin())||!active()||epoch!==adminEpoch)throw Error('ADMIN_REQUIRED');const {data,error}=await DB.sb.from('pro_schedule_blocks').insert(batch).select('id');if(error)throw error;if(data?.length!==batch.length)throw Error('INSERT_UNCONFIRMED');if(active()&&epoch===adminEpoch)msg(w().saved)}catch(err){if(active()&&epoch===adminEpoch){const m=String(err?.message||'');msg(m.includes('BLOCK_HAS_APPOINTMENTS')?w().conflict:m.includes('BLOCK_OVERLAP')?w().overlap:m.includes('INVALID_BLOCK_DATE')?w().bad:w().error,true)}}finally{busy=false;sync();if(active()&&epoch===adminEpoch)void load()}
+ });
+ full.addEventListener('change',()=>{bounds();sync()});first.n.addEventListener('change',()=>{bounds();sync()});refresh.addEventListener('click',()=>{msg('');void load()});
+ function checkScreen(){const a=active();if(a&&!visible){visible=true;bounds();msg('');void load()}else if(!a&&visible){visible=false;generation++;rows=[];armed=null;loading=false;status.textContent='';first.n.value=last.n.value='';full.checked=true;sync();paint()}}
+ new MutationObserver(checkScreen).observe(panel,{attributes:true,attributeFilter:['class','hidden','data-screen']});new MutationObserver(()=>{sync();paint()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});sync();checkScreen();
 }
 document.addEventListener('DOMContentLoaded',install,{once:true});
 })();
