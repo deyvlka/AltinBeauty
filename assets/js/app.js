@@ -947,7 +947,7 @@ async function submitManualAppointment(e){
         if(!data)throw Error('UNKNOWN_RESULT');
         saved=true;
         if(epoch!==adminEpoch||currentView!=='admin')return;
-        form.reset();manualDateLimits();manualRenderSelection();
+        form.reset();if(PRO_MODE)window.ProLive?.markClean('new');manualDateLimits();manualRenderSelection();
         manualEl('time').replaceChildren(manualOption('',t('manual.chooseFirst')));manualEl('time').disabled=true;
         manualSetStatus(t('manual.success'));showToast(t('manual.success'));
         await renderAdminDashboard();
@@ -989,10 +989,10 @@ async function renderAdminDashboard(options={}) {
     document.getElementById('btn-logout').classList.toggle('hidden', isDemo);
 
     try {
-        const [appointments, customers, orders] = await Promise.all([DB.getAppointments(), DB.getCustomers(), DB.getOrders()]);
+        const [appointments, customers, orders, liveSettings] = await Promise.all([DB.getAppointments(), DB.getCustomers(), DB.getOrders(),background?DB.getSettings().catch(()=>null):Promise.resolve(null)]);
         if (generation !== adminRenderGeneration || currentView !== 'admin'||epoch!==adminEpoch||(background&&window.ProLive&&!window.ProLive.safeData())) return;
         if(PRO_MODE&&window.ProFast&&proDashboardLoaded){if(JSON.stringify(adminData.customers)!==JSON.stringify(customers))window.ProFast.invalidate('packages');if(JSON.stringify(adminData.appointments)!==JSON.stringify(appointments)){window.ProFast.invalidate('finance:day:');window.ProFast.invalidate('profile:');}}
-        adminData = { appointments, customers, orders };if(PRO_MODE)proDashboardLoaded=true;
+        adminData = { appointments, customers, orders };if(liveSettings)settings=liveSettings;if(PRO_MODE)proDashboardLoaded=true;
     } catch (e) {
         if (generation !== adminRenderGeneration || currentView !== 'admin') return;
         if(background)return;
@@ -1243,7 +1243,7 @@ async function saveScheduleSettings() {
     const next = {...settings,openDays,dailyHours};
     try {
         await DB.saveSettings(next);
-        settings = next;
+        settings = next;if(PRO_MODE)window.ProLive?.markClean('schedule');
         showToast(t('toast.schedSaved'));
     } catch (e) { console.error(e); showToast(t('toast.error'), 'error'); }
 }
