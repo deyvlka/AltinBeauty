@@ -799,6 +799,20 @@ html[data-app=pro] #pro-blocks-card{padding:14px!important;margin-bottom:12px;bo
 #pro-add-customer-dialog .pd-info,#pro-add-customer-dialog .pd-message{font-size:13px;line-height:1.5;color:#6c6055}
 #pro-add-customer-dialog .pd-message{color:#a32638}
 </style>
+<style id="pro-confirm-delete-v1">
+#pro-delete-customer-dialog{width:min(420px,calc(100% - 20px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid #dfd0bd;border-radius:21px;padding:18px;background:#fffefa;color:#352b25;box-sizing:border-box;font-family:var(--pro-sans)}
+#pro-delete-customer-dialog[open]{display:grid;gap:11px}
+#pro-delete-customer-dialog::backdrop{background:#30272299}
+#pro-delete-customer-dialog h2{font-size:21px;font-weight:750}
+#pro-delete-customer-dialog .pd-delete-name{font-size:16px;overflow-wrap:anywhere}
+#pro-delete-customer-dialog .pd-info,#pro-delete-customer-dialog .pd-message{font-size:13px;line-height:1.5;color:#6c6055}
+#pro-delete-customer-dialog .pd-message{color:#a32638}
+#pro-delete-customer-dialog .pd-message:empty{display:none}
+#pro-delete-customer-dialog button{min-height:49px;border-radius:12px;font-size:14px;font-weight:750;padding:9px}
+#pro-delete-customer-dialog .pd-cancel{background:#f2e9dc;color:#493725;border:1px solid #e0d0bd}
+#pro-delete-customer-dialog .pd-danger{background:#a32638;color:#fff}
+#pro-delete-customer-dialog button:disabled{opacity:.5}
+</style>
 </head>
 <body class="min-h-screen flex flex-col antialiased">
 <div id="pro-startup" role="status" aria-live="polite">
@@ -1195,7 +1209,7 @@ html[data-app=pro] #pro-blocks-card{padding:14px!important;margin-bottom:12px;bo
     <!-- App -->
     <script defer src="../assets/js/config.js?v=20261206-series"></script>
     <script defer src="../assets/js/i18n.js?v=20261208-treatment-ui"></script>
-    <script defer src="../assets/js/data.js?v=20261209-customer-archive"></script>
+    <script defer src="../assets/js/data.js?v=20261209-customer-delete"></script>
     <script defer src="../assets/js/notify.js?v=20261201-1"></script>
     <script defer src="../assets/js/app.js?v=20261208-cancel-confirm"></script>
 
@@ -1401,9 +1415,9 @@ en:{profile:'Client profile',view:'Open profile',search:'Search name or phone',c
 he:{profile:'פרופיל לקוח',view:'פתיחת פרופיל',search:'חיפוש לפי שם או טלפון',count:n=>n+' לקוחות',close:'סגירה',loading:'טוען היסטוריית תורים…',empty:'אין תורים רשומים.',error:'לא ניתן לטעון את היסטוריית התורים. נסו שוב.',retry:'ניסיון נוסף',total:'תורים רשומים',upcoming:'תורים קרובים',cancelled:'ביטולים',upcomingTitle:'תורים קרובים',historyTitle:'תורים קודמים וביטולים',confirmed:'התור מאושר',past:'תור קודם · לא נרשם סיום טיפול',done:'הושלם',no_show:'לא הגיע',cancelledStatus:'בוטל',price:'מחיר התור',note:'הערת תור',minutes:'דק׳',marketing:'אישור שיווקי',yes:'יש',no:'אין',more:'הצגת עוד',shown:(n,t)=>n+' / '+t+' רשומות מוצגות',partial:'המונים מתייחסים לרשומות שנטענו.',newBooking:'קביעת תור חדש'}
 };
 const management={
-tr:{add:'Yeni müşteri ekle',active:'Aktif müşteriler',archive:'Arşiv',remove:'Arşive taşı',restore:'Aktif listeye geri al',name:'Ad soyad',phone:'Telefon numarası',email:'E-posta (isteğe bağlı)',lang:'Dil',save:'Müşteriyi kaydet',close:'Kapat',info:'Müşteri kaydı oluşturulur. Mesaj gönderilmez ve kampanya izni otomatik açılmaz.',askRemove:n=>n+' arşive taşınsın mı? Kampanya izni kapatılır. Mevcut randevular ve geçmiş kayıtlar korunur; mevcut randevu bildirimleri devam eder.',askRestore:n=>n+' aktif listeye geri alınsın mı? Kampanya izni otomatik açılmaz.',added:'Müşteri eklendi.',removed:'Müşteri arşive taşındı.',restored:'Müşteri geri alındı.',duplicate:'Bu telefon numarası zaten kayıtlı. Arşivi de kontrol edin.',invalid:'İsim, telefon ve diğer bilgileri kontrol edin.',error:'İşlem doğrulanamadı. Listeyi yenileyerek kontrol edin.',busy:'Kaydediliyor…',empty:'Bu listede müşteri bulunamadı.'},
-en:{add:'Add new client',active:'Active clients',archive:'Archive',remove:'Move to archive',restore:'Restore to active list',name:'Full name',phone:'Phone number',email:'Email (optional)',lang:'Language',save:'Save client',close:'Close',info:'Creates a client record only. No message is sent and marketing consent remains off.',askRemove:n=>'Archive '+n+'? Marketing consent will be turned off. Existing appointments and records remain; existing appointment notifications continue.',askRestore:n=>'Restore '+n+' to the active list? Marketing consent remains off.',added:'Client added.',removed:'Client archived.',restored:'Client restored.',duplicate:'This phone is already registered. Check the archive too.',invalid:'Check the name, phone and other details.',error:'Could not verify. Refresh and check the list.',busy:'Saving…',empty:'No clients in this list.'},
-he:{add:'הוספת לקוח חדש',active:'לקוחות פעילים',archive:'ארכיון',remove:'העברה לארכיון',restore:'החזרה לרשימה הפעילה',name:'שם מלא',phone:'מספר טלפון',email:'דוא״ל (לא חובה)',lang:'שפה',save:'שמירת לקוח',close:'סגירה',info:'נוצר רישום לקוח בלבד. לא נשלחת הודעה ולא מופעל אישור שיווקי.',askRemove:n=>'להעביר את '+n+' לארכיון? האישור השיווקי יכובה. תורים קיימים והרשומות יישמרו והודעות התורים הקיימות ימשיכו.',askRestore:n=>'להחזיר את '+n+' לרשימה הפעילה? האישור השיווקי לא יופעל אוטומטית.',added:'הלקוח נוסף.',removed:'הלקוח הועבר לארכיון.',restored:'הלקוח הוחזר.',duplicate:'הטלפון כבר רשום. בדקו גם בארכיון.',invalid:'בדקו את השם, הטלפון והפרטים.',error:'לא ניתן לאמת. רעננו ובדקו את הרשימה.',busy:'שומר…',empty:'אין לקוחות ברשימה זו.'}};
+tr:{add:'Yeni müşteri ekle',remove:'Müşteriyi sil',name:'Ad soyad',phone:'Telefon numarası',lang:'Dil',save:'Müşteriyi kaydet',close:'Kapat',info:'Müşteri kaydı oluşturulur. Mesaj gönderilmez ve kampanya izni otomatik açılmaz.',askRemove:n=>n+' adlı müşteri kalıcı olarak silinsin mi?',warning:'Bu işlem geri alınamaz. Geçmiş randevu ve siparişler korunur. Aktif randevu veya korunan bağlı kayıt varsa silme engellenir.',cancel:'Vazgeç',confirm:'Evet, müşteriyi sil',added:'Müşteri eklendi.',removed:'Müşteri silindi.',duplicate:'Bu telefon numarası zaten kayıtlı.',invalid:'İsim, telefon ve diğer bilgileri kontrol edin.',error:'İşlem doğrulanamadı. Listeyi yenileyerek kontrol edin.',busy:'İşlem yapılıyor…',empty:'Müşteri bulunamadı.',booking:'Müşterinin aktif randevusu var. Randevuyu çözümlemeden müşteri silinemez.',packages:'Müşterinin bağlı bakım paketi var. Kayıtları korumak için silme engellendi.',linked:'Müşterinin korunan bağlı kayıtları var. Silme işlemi yapılmadı.'},
+en:{add:'Add new client',remove:'Delete client',name:'Full name',phone:'Phone number',lang:'Language',save:'Save client',close:'Close',info:'Creates a client record only. No message is sent and marketing consent remains off.',askRemove:n=>'Permanently delete '+n+'?',warning:'This cannot be undone. Past appointments and orders are retained. Active bookings or protected linked records prevent deletion.',cancel:'Cancel',confirm:'Yes, delete client',added:'Client added.',removed:'Client deleted.',duplicate:'This phone is already registered.',invalid:'Check the name, phone and other details.',error:'Could not verify. Refresh and check the list.',busy:'Working…',empty:'No clients found.',booking:'This client has an active appointment. Resolve it before deletion.',packages:'This client has a linked treatment package. Deletion was blocked to protect records.',linked:'Protected linked records prevent deletion.'},
+he:{add:'הוספת לקוח חדש',remove:'מחיקת לקוח',name:'שם מלא',phone:'מספר טלפון',lang:'שפה',save:'שמירת לקוח',close:'סגירה',info:'נוצר רישום לקוח בלבד. לא נשלחת הודעה ולא מופעל אישור שיווקי.',askRemove:n=>'למחוק לצמיתות את '+n+'?',warning:'לא ניתן לבטל פעולה זו. תורים והזמנות קודמים יישמרו. תור פעיל או רשומות מקושרות מוגנות מונעים מחיקה.',cancel:'ביטול',confirm:'כן, למחוק את הלקוח',added:'הלקוח נוסף.',removed:'הלקוח נמחק.',duplicate:'הטלפון כבר רשום.',invalid:'בדקו את השם, הטלפון והפרטים.',error:'לא ניתן לאמת. רעננו ובדקו את הרשימה.',busy:'מבצע פעולה…',empty:'לא נמצאו לקוחות.',booking:'ללקוח יש תור פעיל. יש לטפל בתור לפני המחיקה.',packages:'ללקוח יש חבילת טיפולים מקושרת. המחיקה נחסמה להגנה על הרשומות.',linked:'רשומות מקושרות מוגנות מונעות מחיקה.'}};
 const normalize=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f\u0591-\u05c7]/g,'').toLocaleLowerCase('tr').replace(/ı/g,'i');
 const digits=s=>String(s||'').replace(/\D/g,'');
 function matches(c,q){const value=normalize(q.trim()),d=digits(q),p=digits(c.phone);if(!value)return true;return normalize(c.name).includes(value)||normalize(c.phone).includes(value)||(/^[+0-9()\s-]+$/.test(q)&&d.length>0&&(p.includes(d)||p.replace(/^972/,'0').includes(d)))}
@@ -1416,7 +1430,7 @@ function install(){
  const search=document.createElement('input');search.type='search';search.autocomplete='off';
  const count=document.createElement('p');count.id='pro-customer-search-count';count.setAttribute('aria-live','polite');const searchIcon=document.createElement('i');searchIcon.className='fa-solid fa-magnifying-glass pp-search-icon';searchIcon.setAttribute('aria-hidden','true');wrapper.append(searchIcon,search,count);
  const tableWrap=table.closest('.overflow-x-auto');if(!tableWrap)return;tableWrap.before(wrapper);
- let dialog=null,generation=0,addDialog=null,archiveMode=false,manageBusy=false;
+ let dialog=null,generation=0,addDialog=null,deleteDialog=null,manageBusy=false;
  const w=()=>words[document.documentElement.lang]||words.tr;
  const authenticated=()=>currentView==='admin'&&!panel.hidden&&!panel.classList.contains('hidden');
  const active=()=>authenticated()&&panel.dataset.screen==='customers';
@@ -1425,17 +1439,22 @@ function install(){
  function closeProfile(){generation++;if(dialog){const d=dialog;dialog=null;if(d.open)d.close();d.remove()}}
 
  const mw=()=>management[document.documentElement.lang]||management.tr;
- const tools=el('div','');tools.id='pro-directory-tools';const add=button('',()=>openAdd(),'pd-add'),tabs=el('div','pd-tabs'),live=button('',()=>{archiveMode=false;decorate()}),archived=button('',()=>{archiveMode=true;decorate()}),manageStatus=el('p','pd-status');manageStatus.setAttribute('role','status');tabs.append(live,archived);tools.append(add,tabs,manageStatus);wrapper.before(tools);
+ const tools=el('div','');tools.id='pro-directory-tools';const add=button('',()=>openAdd(),'pd-add'),manageStatus=el('p','pd-status');manageStatus.setAttribute('role','status');tools.append(add,manageStatus);wrapper.before(tools);
  function setManageStatus(t,err=false){manageStatus.textContent=t;manageStatus.dataset.error=String(err)}
- function updateTools(){const l=mw();add.textContent='+ '+l.add;live.textContent=l.active;archived.textContent=l.archive;live.setAttribute('aria-pressed',String(!archiveMode));archived.setAttribute('aria-pressed',String(archiveMode));add.disabled=manageBusy}
+ function updateTools(){const l=mw();add.textContent='+ '+l.add;add.disabled=manageBusy}
  function closeAdd(){if(addDialog){const d=addDialog;addDialog=null;if(d.open)d.close();d.remove()}}
- async function setArchived(c){
-  if(!active()||manageBusy)return;const l=mw(),restore=!!c.archivedAt;
-  if(!window.confirm(restore?l.askRestore(c.name):l.askRemove(c.name)))return;
-  const epoch=adminEpoch;manageBusy=true;updateTools();setManageStatus(l.busy);
-  try{if(!(await DB.isAdmin())||!active()||epoch!==adminEpoch)throw Error('ADMIN_REQUIRED');const {data,error}=await DB.sb.rpc('pro_set_customer_archived',{p_phone:c.phone,p_archived:!restore});if(error||data!==true)throw error||Error('UNVERIFIED');if(active()&&epoch===adminEpoch){setManageStatus(restore?l.restored:l.removed);await renderAdminDashboard()}}
-  catch{if(active()&&epoch===adminEpoch)setManageStatus(l.error,true)}
-  finally{manageBusy=false;if(active()&&epoch===adminEpoch)decorate()}
+ function closeDelete(){if(deleteDialog){const d=deleteDialog;deleteDialog=null;if(d.open)d.close();d.remove()}}
+ function openDelete(c){
+  if(!active()||manageBusy||deleteDialog||!c?.id)return;const l=mw(),epoch=adminEpoch,lng=document.documentElement.lang,d=el('dialog','');d.id='pro-delete-customer-dialog';d.lang=lng;d.dir=lng==='he'?'rtl':'ltr';d.setAttribute('aria-labelledby','pd-delete-title');deleteDialog=d;
+  const title=el('h2','',''+l.remove);title.id='pd-delete-title';const name=el('strong','pd-delete-name',l.askRemove(c.name)),phone=el('bdi','pd-info',c.phone),warning=el('p','pd-info',l.warning),msg=el('p','pd-message');msg.setAttribute('role','status');
+  const cancel=button(l.cancel,()=>{if(!manageBusy)closeDelete()},'pd-cancel'),yes=button(l.confirm,()=>void commit(),'pd-danger');cancel.autofocus=true;d.append(title,name,phone,warning,msg,cancel,yes);document.body.append(d);
+  d.addEventListener('cancel',e=>{if(manageBusy)e.preventDefault()});d.addEventListener('close',()=>{if(deleteDialog===d)closeDelete()},{once:true});
+  async function commit(){if(!active()||epoch!==adminEpoch||manageBusy||deleteDialog!==d)return;manageBusy=true;cancel.disabled=yes.disabled=true;yes.textContent=l.busy;msg.textContent='';updateTools();
+   try{if(!(await DB.isAdmin())||!active()||epoch!==adminEpoch||deleteDialog!==d)throw Error('ADMIN_REQUIRED');const {data,error}=await DB.sb.rpc('pro_delete_customer',{p_id:c.id,p_phone:c.phone,p_confirm:true});if(error||data!==true)throw error||Error('UNVERIFIED');if(active()&&epoch===adminEpoch&&deleteDialog===d){closeDelete();setManageStatus(l.removed);await renderAdminDashboard()}}
+   catch(err){if(active()&&epoch===adminEpoch&&deleteDialog===d){const m=String(err?.message||'');msg.textContent=m.includes('CUSTOMER_ACTIVE_BOOKING')?l.booking:m.includes('CUSTOMER_HAS_PACKAGES')?l.packages:m.includes('CUSTOMER_LINKED_RECORDS')?l.linked:l.error}}
+   finally{manageBusy=false;if(active()&&epoch===adminEpoch){if(deleteDialog===d){cancel.disabled=yes.disabled=false;yes.textContent=l.confirm}decorate()}}
+  }
+  try{d.showModal();cancel.focus({preventScroll:true})}catch{closeDelete()}
  }
  function openAdd(){
   if(!active()||manageBusy||addDialog)return;const l=mw(),epoch=adminEpoch,lng=document.documentElement.lang;const d=el('dialog','');d.id='pro-add-customer-dialog';d.lang=lng;d.dir=lng==='he'?'rtl':'ltr';addDialog=d;d.setAttribute('aria-labelledby','pd-title');
@@ -1444,12 +1463,12 @@ function install(){
   const name=field('name','text'),phone=field('phone','tel'),lang=field('lang','select');name.required=phone.required=true;name.maxLength=150;phone.maxLength=25;phone.dir='ltr';name.autocomplete='name';phone.autocomplete='tel';for(const [v,t] of [['he','עברית'],['tr','Türkçe'],['en','English']]){const o=el('option','',t);o.value=v;lang.append(o)}lang.value='he';
   const info=el('p','pd-info',l.info),msg=el('p','pd-message'),save=el('button','pd-save',l.save);msg.setAttribute('role','status');save.type='submit';form.append(info,msg,save);d.append(head,form);document.body.append(d);
   d.addEventListener('cancel',e=>{if(manageBusy)e.preventDefault()});d.addEventListener('close',()=>{if(addDialog===d)closeAdd()},{once:true});
-  form.addEventListener('submit',async e=>{e.preventDefault();if(!active()||epoch!==adminEpoch||manageBusy||!form.reportValidity())return;if(!name.value.trim()||!phone.value.trim()){msg.textContent=l.invalid;return}manageBusy=true;for(const n of [name,phone,lang,save,close])n.disabled=true;save.textContent=l.busy;msg.textContent='';try{if(!(await DB.isAdmin())||!active()||epoch!==adminEpoch||addDialog!==d)throw Error('ADMIN_REQUIRED');const {data,error}=await DB.sb.rpc('pro_add_customer',{p_name:name.value.trim(),p_phone:phone.value.trim(),p_email:null,p_lang:lang.value});if(error||!data)throw error||Error('UNVERIFIED');if(active()&&epoch===adminEpoch&&addDialog===d){closeAdd();archiveMode=false;search.value='';setManageStatus(l.added);await renderAdminDashboard()}}catch(err){if(active()&&epoch===adminEpoch&&addDialog===d){const m=String(err?.message||'');msg.textContent=err?.code==='23505'?l.duplicate:m.includes('INVALID_CUSTOMER')?l.invalid:l.error}}finally{manageBusy=false;if(active()&&epoch===adminEpoch){if(addDialog===d){for(const n of [name,phone,lang,save,close])n.disabled=false;save.textContent=l.save}decorate()}}});
+  form.addEventListener('submit',async e=>{e.preventDefault();if(!active()||epoch!==adminEpoch||manageBusy||!form.reportValidity())return;if(!name.value.trim()||!phone.value.trim()){msg.textContent=l.invalid;return}manageBusy=true;for(const n of [name,phone,lang,save,close])n.disabled=true;save.textContent=l.busy;msg.textContent='';try{if(!(await DB.isAdmin())||!active()||epoch!==adminEpoch||addDialog!==d)throw Error('ADMIN_REQUIRED');const {data,error}=await DB.sb.rpc('pro_add_customer',{p_name:name.value.trim(),p_phone:phone.value.trim(),p_email:null,p_lang:lang.value});if(error||!data)throw error||Error('UNVERIFIED');if(active()&&epoch===adminEpoch&&addDialog===d){closeAdd();search.value='';setManageStatus(l.added);await renderAdminDashboard()}}catch(err){if(active()&&epoch===adminEpoch&&addDialog===d){const m=String(err?.message||'');msg.textContent=err?.code==='23505'?l.duplicate:m.includes('INVALID_CUSTOMER')?l.invalid:l.error}}finally{manageBusy=false;if(active()&&epoch===adminEpoch){if(addDialog===d){for(const n of [name,phone,lang,save,close])n.disabled=false;save.textContent=l.save}decorate()}}});
   try{d.showModal();close.focus({preventScroll:true})}catch{closeAdd()}
  }
  function decorate(){
-  if(!authenticated()){closeProfile();closeAdd();archiveMode=false;search.value='';count.textContent='';setManageStatus('');return}
-  if(!active()){closeProfile();closeAdd();return}
+  if(!authenticated()){closeProfile();closeAdd();closeDelete();search.value='';count.textContent='';setManageStatus('');return}
+  if(!active()){closeProfile();closeAdd();closeDelete();return}
   updateTools();const l=w();search.placeholder=l.search;search.setAttribute('aria-label',l.search);
   const directory=({tr:{settings:'Müşteri ayarları',consent:'Kampanya izni',visits:n=>n+' ziyaret kaydı',empty:'Aramanıza uygun müşteri bulunamadı.',email:'E-posta',language:'Dil'},en:{settings:'Client settings',consent:'Marketing consent',visits:n=>n+' visit records',empty:'No matching clients.',email:'Email',language:'Language'},he:{settings:'הגדרות לקוח',consent:'אישור שיווקי',visits:n=>n+' ביקורים רשומים',empty:'לא נמצאו לקוחות מתאימים.',email:'דוא״ל',language:'שפה'}}[document.documentElement.lang]||{settings:'Client settings',consent:'Marketing consent',visits:n=>n+' visit records',empty:'No matching clients.',email:'Email',language:'Language'});
   let n=0;
@@ -1464,13 +1483,13 @@ function install(){
     const meta=el('div','pp-directory-meta'),visits=el('span','pp-visits',directory.visits(c.visits??0)),consent=el('span','pp-consent',directory.consent+': '+(c.consentMarketing?l.yes:l.no));consent.dataset.allowed=String(!!c.consentMarketing);meta.append(visits,consent);
     const settings=el('details','pp-settings'),summary=el('summary','',directory.settings),detail=el('div','pp-setting-detail');
     if(c.email)detail.append(el('p','',directory.email+': '+c.email));if(c.lang)detail.append(el('p','',directory.language+': '+String(c.lang).toUpperCase()));
-    if(needle)detail.append(needle);if(marketing)detail.append(marketing);const archiveBtn=button('',()=>void setArchived((adminData.customers||[]).find(x=>x.phone===c.phone)||c),'pd-action');detail.append(archiveBtn);settings.append(summary,detail);cell.replaceChildren(b,meta,settings);row.classList.add('pp-compact-row');
+    if(needle)detail.append(needle);if(marketing)detail.append(marketing);const deleteBtn=button('',()=>openDelete(c),'pd-action');detail.append(deleteBtn);settings.append(summary,detail);cell.replaceChildren(b,meta,settings);row.classList.add('pp-compact-row');
    }else{
     b.querySelector('.pp-row-text strong').textContent=c.name;b.querySelector('.pp-row-text small').textContent=l.view;
     row.querySelector('.pp-visits').textContent=directory.visits(c.visits??0);const consent=row.querySelector('.pp-consent');consent.textContent=directory.consent+': '+(c.consentMarketing?l.yes:l.no);consent.dataset.allowed=String(!!c.consentMarketing);
     row.querySelector('.pp-settings summary').textContent=directory.settings;
    }
-   row.dataset.archived=String(!!c.archivedAt);const archiveBtn=row.querySelector('.pd-action');if(archiveBtn){archiveBtn.textContent=c.archivedAt?mw().restore:mw().remove;archiveBtn.dataset.restore=String(!!c.archivedAt);archiveBtn.disabled=manageBusy}row.hidden=!!c.archivedAt!==archiveMode||!matches(c,search.value);if(!row.hidden)n++
+   const deleteBtn=row.querySelector('.pd-action');if(deleteBtn){deleteBtn.textContent=mw().remove;deleteBtn.disabled=manageBusy||!c.id}row.hidden=!matches(c,search.value);if(!row.hidden)n++
   }
   count.textContent=l.count(n);let empty=container.querySelector('.pp-directory-empty');if(n===0){if(!empty){empty=el('p','pp-directory-empty');tableWrap.after(empty)}empty.textContent=search.value.trim()?directory.empty:mw().empty}else empty?.remove();
  }
@@ -1524,7 +1543,7 @@ function install(){
  search.addEventListener('input',decorate);
  new MutationObserver(decorate).observe(table,{childList:true});
  new MutationObserver(decorate).observe(panel,{attributes:true,attributeFilter:['hidden','class','data-screen']});
- new MutationObserver(()=>{closeProfile();closeAdd();decorate()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ new MutationObserver(()=>{closeProfile();closeAdd();closeDelete();decorate()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  decorate()
 }
 document.addEventListener('DOMContentLoaded',install,{once:true});
