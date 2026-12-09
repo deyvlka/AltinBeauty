@@ -17,13 +17,22 @@ let bookedSlots = [];
 let availabilityDate = null;
 let availabilityRequest = 0;
 let availabilityLoading = false;
+let publicBookingSubmitting=false, publicSlotsAt=0, publicSlotMarkup=null;
+const PUBLIC_SLOT_REFRESH_MS=5000, PUBLIC_METADATA_REFRESH_MS=30000, PUBLIC_SLOT_MAX_AGE_MS=25000;
 let initialCalendarReady = false;
 let settingsReady = false;
 let selectedServiceIds = [];
 const originalServiceMetadata=new Map(CFG.services.map(s=>[s.id,s]));
 let catalogReady=PRO_MODE||DB.mode!=='supabase',catalogFailed=false;
 const catalogMessage=()=>({tr:'Hizmet listesi güncellendi. Lütfen hizmet ve saati yeniden kontrol edin.',en:'The service list changed. Please review your service and time again.',he:'רשימת הטיפולים עודכנה. יש לבדוק שוב את הטיפול והשעה.'}[lang]);
-async function refreshPublicCatalog(){if(PRO_MODE||DB.mode!=='supabase')return;const {data,error}=await DB.sb.from('services').select('id,name,duration,price,icon,active').eq('active',true).order('created_at').order('id');if(error||!Array.isArray(data))throw error||Error('CATALOG_UNAVAILABLE');const order=new Map([...originalServiceMetadata.keys()].map((id,i)=>[id,i]));CFG.services=data.filter(x=>x.id!=='__manual__').map(x=>({...originalServiceMetadata.get(x.id),...x,price:Number(x.price),duration:Number(x.duration)})).sort((a,b)=>(order.get(a.id)??999)-(order.get(b.id)??999));selectedServiceIds=selectedServiceIds.filter(id=>CFG.services.some(s=>s.id===id));catalogReady=true;catalogFailed=false;}
+async function readPublicCatalog(){
+    const {data,error}=await DB.sb.from('services').select('id,name,duration,price,icon,active').eq('active',true).order('created_at').order('id');
+    if(error||!Array.isArray(data))throw error||Error('CATALOG_UNAVAILABLE');
+    const order=new Map([...originalServiceMetadata.keys()].map((id,i)=>[id,i]));
+    return data.filter(x=>x.id!=='__manual__').map(x=>({...originalServiceMetadata.get(x.id),...x,price:Number(x.price),duration:Number(x.duration)})).sort((a,b)=>(order.get(a.id)??999)-(order.get(b.id)??999));
+}
+function applyPublicCatalog(items){CFG.services=items;selectedServiceIds=selectedServiceIds.filter(id=>items.some(s=>s.id===id));catalogReady=true;catalogFailed=false;}
+async function refreshPublicCatalog(){if(PRO_MODE||DB.mode!=='supabase')return;applyPublicCatalog(await readPublicCatalog());}
 
 let electrolysisRegions=1;
 function setElectrolysisRegions(n){electrolysisRegions=Number(n);renderBookingSection();}
@@ -57,7 +66,7 @@ function combineServices(items,regions=1){
 }
 function selectedBookingService(){return combineServices(selectedServiceIds.map(serviceById).filter(Boolean),electrolysisRegions);}
 
-let selectedDate = toISODate(new Date());
+let selectedDate = PUBLIC_MODE?publicToday():toISODate(new Date());
 let selectedTime = null;
 let showAllBookingTimes = false;
 let cart = [];
@@ -363,11 +372,13 @@ async function refreshBookedSlots() {
         if (request !== availabilityRequest || date !== selectedDate) return;
         bookedSlots = slots;
         availabilityDate = date;
+        if(PUBLIC_MODE)publicSlotsAt=Date.now();
     } catch (e) {
         if (request !== availabilityRequest) return;
         console.error(e);
         bookedSlots = [];
         selectedTime = null;
+        if(PUBLIC_MODE)publicSlotsAt=0;
     } finally {
         if (request === availabilityRequest) availabilityLoading = false;
     }
@@ -449,6 +460,88 @@ function initMobileBookingCompact(){
     if(typeof ResizeObserver!=='undefined'){const section=document.getElementById('randevu-bolumu');if(section)new ResizeObserver(refresh).observe(section);}
     refresh();
 }
+// Public, privacy-preserving synchronization. Only the existing availability RPC,
+// public services and business hours are queried; no private appointment rows.
+function publicToday(now=new Date()){
+    const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).map(x=>[x.type,x.value]));
+    return p.year+'-'+p.month+'-'+p.day;
+}
+function publicShiftDate(key,days){const d=new Date(key+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10);}
+function publicCanRefresh(){return PUBLIC_MODE&&DB.mode==='supabase'&&!!DB.sb&&currentView==='customer'&&!document.hidden&&!publicBookingSubmitting;}
+function publicReadWithTimeout(read,ms=8000){
+    let timer;return Promise.race([Promise.resolve().then(read),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('PUBLIC_READ_TIMEOUT')),ms)})]).finally(()=>clearTimeout(timer));
+}
+let publicSlotsFlight=null,publicMetaFlight=null,publicMetaAt=0,publicDay='';
+async function refreshPublicSlotsQuiet(){
+    if(!publicCanRefresh()||availabilityLoading||!settingsReady||!catalogReady)return;
+    if(publicSlotsFlight)return publicSlotsFlight;
+    const date=selectedDate,request=availabilityRequest;
+    const task=(async()=>{
+      const stillCurrent=()=>publicCanRefresh()&&date===selectedDate&&request===availabilityRequest&&!availabilityLoading;
+      try{
+        const slots=await publicReadWithTimeout(()=>DB.getBookedSlots(date));
+        if(!Array.isArray(slots)||!stillCurrent())return;
+        bookedSlots=slots;availabilityDate=date;publicSlotsAt=Date.now();
+      }catch{
+        if(!stillCurrent())return;
+        if(availabilityDate!==date||Date.now()-publicSlotsAt>=PUBLIC_SLOT_MAX_AGE_MS){availabilityDate=null;bookedSlots=[];selectedTime=null;}
+      }
+      if(!stillCurrent())return;
+      const chosen=selectedTime;
+      renderTimeSlots();
+      if(chosen!==selectedTime)updateBookingSummary();
+      if(chosen&&!selectedTime&&availabilityDate===date)showToast(t(bookingLeadAllowed(date,chosen)?'toast.slotTaken':'toast.bookingLeadTime'),'error');
+    })();
+    publicSlotsFlight=task;try{await task}finally{if(publicSlotsFlight===task)publicSlotsFlight=null;}
+}
+async function refreshPublicMetadata(force=false){
+    if(!publicCanRefresh())return;
+    if(publicMetaFlight)return publicMetaFlight;
+    if(!force&&Date.now()-publicMetaAt<PUBLIC_METADATA_REFRESH_MS&&catalogReady&&settingsReady)return;
+    const task=(async()=>{
+      const results=await Promise.allSettled([publicReadWithTimeout(()=>readPublicCatalog()),publicReadWithTimeout(()=>DB.getSettings())]);
+      if(!publicCanRefresh())return;
+      const [catalog,schedule]=results;
+      const before=JSON.stringify(CFG.services),previous=JSON.stringify(settings),wasReady=catalogReady&&settingsReady;
+      const oldQuote=JSON.stringify(selectedBookingService()),oldTime=selectedTime;
+      if(catalog.status==='fulfilled')applyPublicCatalog(catalog.value);
+      if(schedule.status==='fulfilled'){settings=schedule.value;settingsReady=true;}
+      if(catalog.status==='fulfilled'&&schedule.status==='fulfilled')publicMetaAt=Date.now();
+      if(!catalogReady||!settingsReady)return;
+      const today=publicToday(),newDay=publicDay!==today;publicDay=today;
+      if(selectedDate<today){selectedDate=today;selectedTime=null;availabilityDate=null;availabilityRequest++;publicSlotsAt=0;}
+      if(!initialCalendarReady){initialCalendarReady=true;document.getElementById('booking-submit').disabled=false;}
+      if(!wasReady||before!==JSON.stringify(CFG.services)||previous!==JSON.stringify(settings)||newDay){
+        if(oldTime&&oldQuote!==JSON.stringify(selectedBookingService())){selectedTime=null;showToast(catalogMessage(),'error');}
+        const chosen=selectedTime;renderBookingSection();
+        if(chosen&&!selectedTime)showToast(t('toast.slotTaken'),'error');
+      }
+      void refreshPublicSlotsQuiet();
+    })();
+    publicMetaFlight=task;try{await task}finally{if(publicMetaFlight===task)publicMetaFlight=null;}
+}
+function startPublicLive(){
+    if(!PUBLIC_MODE||DB.mode!=='supabase'||!DB.sb)return;
+    publicDay=publicToday();publicMetaAt=settingsReady&&catalogReady?Date.now():0;
+    const tick=(force=false)=>{
+      if(!publicCanRefresh())return;
+      const today=publicToday();
+      if(today!==publicDay){
+        publicDay=today;if(selectedDate<today){selectedDate=today;selectedTime=null;availabilityDate=null;availabilityRequest++;publicSlotsAt=0;}
+        if(initialCalendarReady&&catalogReady&&settingsReady)renderBookingSection();
+      }
+      void refreshPublicSlotsQuiet();void refreshPublicMetadata(force);
+    };
+    setInterval(tick,PUBLIC_SLOT_REFRESH_MS);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick(true)});
+    window.addEventListener('pageshow',()=>tick(true));
+    window.addEventListener('online',()=>tick(true));
+    tick();
+}
+function paintPublicSlotGrid(grid,markup){
+    if(!PUBLIC_MODE||publicSlotMarkup!==markup){grid.innerHTML=markup;if(PUBLIC_MODE)publicSlotMarkup=markup;}
+}
+
 function renderBookingSection() {
     document.getElementById('hero-working-hours').textContent = !settingsReady ? '' : `${hhmm(dailyHours(parseISODate(selectedDate).getDay()).start)} - ${hhmm(dailyHours(parseISODate(selectedDate).getDay()).end)}`;
 
@@ -492,8 +585,8 @@ function renderBookingSection() {
     // Next 30 days (including today)
     let dateHtml = '';
     for (let i = 0; i < 30; i++) {
-        const d = new Date();
-        d.setDate(d.getDate() + i);
+        const d = PUBLIC_MODE?parseISODate(publicShiftDate(publicToday(),i)):new Date();
+        if(!PUBLIC_MODE)d.setDate(d.getDate() + i);
         const dateStr = toISODate(d);
         const dayIndex = d.getDay();
         const dayName = i === 0 ? t('date.today') : (i === 1 ? t('date.tomorrow') : weekdayName(dayIndex, 'short'));
@@ -542,12 +635,12 @@ function bookingTimeFits(timeStr,duration=bookingCalendarDuration(),now=Date.now
 }
 function renderTimeSlots() {
     const slotsGrid = document.getElementById('time-slots-grid');
-    if (!initialCalendarReady||!catalogReady) { slotsGrid.innerHTML = ''; return; }
+    if (!initialCalendarReady||!catalogReady) { paintPublicSlotGrid(slotsGrid,''); return; }
     const closedBanner = document.getElementById('closed-day-banner');
     const dayOfWeek = parseISODate(selectedDate).getDay();
 
     if (!settings.openDays.includes(dayOfWeek)) {
-        slotsGrid.innerHTML = '';
+        paintPublicSlotGrid(slotsGrid,'');
         closedBanner.classList.remove('hidden');
         selectedTime = null;
         return;
@@ -555,7 +648,7 @@ function renderTimeSlots() {
     closedBanner.classList.add('hidden');
 
     if (availabilityDate !== selectedDate) {
-        slotsGrid.innerHTML = availabilityLoading ? '<p class="col-span-full text-sm text-muted" role="status">' + esc(t('calendar.loading')) + '</p>' : '<button type="button" class="col-span-full p-3 rounded-xl border border-roseGold/30" onclick="selectDate(selectedDate)">' + esc(t('calendar.retry')) + '</button>';
+        paintPublicSlotGrid(slotsGrid,availabilityLoading ? '<p class="col-span-full text-sm text-muted" role="status">' + esc(t('calendar.loading')) + '</p>' : '<button type="button" class="col-span-full p-3 rounded-xl border border-roseGold/30" onclick="selectDate(selectedDate)">' + esc(t('calendar.retry')) + '</button>');
         return;
     }
     const now = Date.now();
@@ -583,7 +676,7 @@ function renderTimeSlots() {
     if (!html) html = '<p class="col-span-full text-sm text-muted">' + esc(t('slot.none')) + '</p>';
     else if(!selectedServiceIds.length)html='<p class="col-span-full text-xs text-muted" role="note">'+esc(t('slot.previewNote'))+'</p>'+html;
     if (hiddenCount || showAllBookingTimes) html += '<button type="button" class="col-span-full py-3 rounded-xl border border-roseGold/30 text-sm font-semibold text-roseDark" onclick="toggleBookingTimes()">' + esc(t(showAllBookingTimes ? 'slot.less' : 'slot.more')) + '</button>';
-    slotsGrid.innerHTML = html;
+    paintPublicSlotGrid(slotsGrid,html);
 }
 
 function toggleBookingTimes() { showAllBookingTimes = !showAllBookingTimes; renderTimeSlots(); }
@@ -620,8 +713,13 @@ function updateBookingSummary() {
 
 async function handleBookingSubmit(e) {
     e.preventDefault();
+    if(PUBLIC_MODE){if(publicBookingSubmitting)return;publicBookingSubmitting=true;try{await submitBookingCore(e)}finally{publicBookingSubmitting=false;void refreshPublicSlotsQuiet();}return;}
+    return submitBookingCore(e);
+}
+async function submitBookingCore(e) {
+    e.preventDefault();
     if (!catalogReady) {showToast(t('toast.error'),'error');return;}
-    if (availabilityDate !== selectedDate || availabilityLoading || !selectedTime) { showToast(t('toast.pickTime'), 'error'); return; }
+    if (availabilityDate !== selectedDate || availabilityLoading || !selectedTime || (PUBLIC_MODE&&Date.now()-publicSlotsAt>=PUBLIC_SLOT_MAX_AGE_MS)) { showToast(t('toast.pickTime'), 'error'); return; }
 
     if(!bookingLeadAllowed(selectedDate,selectedTime)){selectedTime=null;renderTimeSlots();updateBookingSummary();showToast(t('toast.bookingLeadTime'),'error');return;}
     const srv = selectedBookingService();
@@ -1485,7 +1583,7 @@ window.addEventListener('DOMContentLoaded', async () => {
         settingsReady = true;
         if (!settings.openDays.includes(parseISODate(selectedDate).getDay())) {
             for (let i = 0; i < 30; i++) {
-                const d = new Date(); d.setDate(d.getDate() + i);
+                const d = PUBLIC_MODE?parseISODate(publicShiftDate(publicToday(),i)):new Date(); if(!PUBLIC_MODE)d.setDate(d.getDate() + i);
                 if (settings.openDays.includes(d.getDay())) { selectedDate = toISODate(d); break; }
             }
         }
@@ -1494,10 +1592,10 @@ window.addEventListener('DOMContentLoaded', async () => {
         initialCalendarReady = true;
         renderAll();
         document.getElementById('booking-submit').disabled = false;
-        document.addEventListener('visibilitychange',async()=>{if(!document.hidden&&currentView==='customer'){const before=JSON.stringify(CFG.services),wasUnavailable=!catalogReady;try{await refreshPublicCatalog();if(before!==JSON.stringify(CFG.services)||wasUnavailable){selectedTime=null;renderBookingSection();}}catch{catalogReady=false;catalogFailed=true;renderBookingSection();}}});
+        if(PUBLIC_MODE)startPublicLive();else document.addEventListener('visibilitychange',async()=>{if(!document.hidden&&currentView==='customer'){const before=JSON.stringify(CFG.services),wasUnavailable=!catalogReady;try{await refreshPublicCatalog();if(before!==JSON.stringify(CFG.services)||wasUnavailable){selectedTime=null;renderBookingSection();}}catch{catalogReady=false;catalogFailed=true;renderBookingSection();}}});
         if (!PUBLIC_MODE&&location.hash === '#admin') switchMainTab('admin');
         await productsTask;
-    } catch (e) { console.error(e);catalogReady=false;catalogFailed=true;renderBookingSection(); }
+    } catch (e) { console.error(e);catalogReady=false;catalogFailed=true;renderBookingSection();if(PUBLIC_MODE)startPublicLive(); }
 });
 
 // System status deployment revision.
