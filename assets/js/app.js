@@ -290,12 +290,28 @@ async function refreshSystemHealth() {
  }catch{if(!isCurrent())return;const p=document.createElement('p');p.textContent=t('health.history_error');history.append(p);}
  }catch{if(isCurrent())out.textContent=t('health.error');}
 }
+function paintScheduleForm(){
+    const root=document.getElementById('admin-days-checkboxes');if(!root)return;
+    if(PRO_MODE&&root.children.length&&window.ProLive?.hasDirty('schedule'))return;
+    const sig=lang+'|'+JSON.stringify(settings);
+    if(PRO_MODE&&proDashboardPaintKeys.schedule===sig&&root.children.length)return;
+    const hourOpts = sel => Array.from({length: 289},(_,i)=>i*5).map(m=>`<option value="${m}" ${m===sel?'selected':''}>${hhmm(m)}</option>`).join('');
+    document.getElementById('admin-days-checkboxes').innerHTML = [0,1,2,3,4,5,6].map(idx=>`
+      <div class="flex flex-wrap items-center gap-2 p-2.5 rounded-xl bg-cream border border-roseGold/20">
+        <label class="flex items-center gap-2 flex-1 min-w-[100px] text-xs font-semibold"><input type="checkbox" value="${idx}" class="schedule-day-cb rounded text-roseGold" ${settings.openDays.includes(idx)?'checked':''}><span>${esc(weekdayName(idx))}</span></label>
+        <select aria-label="${esc(weekdayName(idx))} – start" id="day-start-${idx}" class="rounded-lg border border-roseGold/30 p-2 text-sm" dir="ltr">${hourOpts(dailyHours(idx).start)}</select>
+        <span>–</span><select aria-label="${esc(weekdayName(idx))} – end" id="day-end-${idx}" class="rounded-lg border border-roseGold/30 p-2 text-sm" dir="ltr">${hourOpts(dailyHours(idx).end)}</select>
+      </div>`).join('');
+    if(PRO_MODE)proDashboardPaintKeys.schedule=sig;
+}
+
 function switchAdminSubTab(subtab) {
     if(subtab==='health') refreshSystemHealth();
-    if(subtab==='appointments'){void ensureManualCatalog();}
-    if(PRO_MODE&&subtab==='crm'&&document.getElementById('admin-view').dataset.screen==='campaign'&&Date.now()-proCampaignLoadedAt>20000){proCampaignLoadedAt=Date.now();void refreshCampaignCount();void refreshCampaignHistory();}
+    if(subtab==='appointments'&&(!PRO_MODE||document.getElementById('admin-view').dataset.screen==='new')){void ensureManualCatalog();}
+    if(PRO_MODE&&subtab==='crm'&&document.getElementById('admin-view').dataset.screen==='campaign'&&(!proCampaignLoadedAt||Date.now()-proCampaignLoadedAt>20000)){void refreshProDashboard();}
     document.querySelectorAll('.admin-subtab-content').forEach(el => el.classList.add('hidden'));
     document.getElementById(`admin-subtab-${subtab}`).classList.remove('hidden');
+    if(PRO_MODE&&subtab==='schedule')paintScheduleForm();
     document.querySelectorAll('.admin-subtab-btn').forEach(btn => {
         btn.className = 'admin-subtab-btn px-5 py-2.5 rounded-t-xl font-semibold text-sm bg-white text-muted hover:text-charcoal transition whitespace-nowrap';
     });
@@ -802,6 +818,7 @@ async function handleCheckout(e) {
 
 /* ----------------------- MANUAL APPOINTMENTS ------------------------- */
 let manualCatalog = null, manualCatalogLoading = false, manualTimeGeneration = 0, manualSaving = false;
+let manualRenderedCatalog=null,manualRenderedLang='';
 const manualEl = id => document.getElementById('manual-'+id);
 function manualLocalNow(){
     const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
@@ -859,6 +876,7 @@ function manualRenderSelection(){
 function manualRenderCatalog(){
     if(!manualEl('form'))return;
     const select=manualEl('service'),old=select.value,list=manualEl('service-list');
+    if(PRO_MODE&&manualCatalog&&manualRenderedCatalog===manualCatalog&&manualRenderedLang===lang&&list.children.length){manualRenderSelection();manualSetBusy();return;}
     const checked=new Set([...list.querySelectorAll('input:checked')].map(x=>x.value));
     select.replaceChildren(manualOption('',({tr:'Özel hizmet ekle (isteğe bağlı)',en:'Custom service (optional)',he:'טיפול מותאם אישית (לא חובה)'})[lang]),manualOption('__manual__',t('manual.custom')));
     select.value=old==='__manual__'?old:'';
@@ -868,6 +886,7 @@ function manualRenderCatalog(){
         const box=document.createElement('input');box.type='checkbox';box.value=srv.id;box.checked=checked.has(srv.id);box.addEventListener('change',()=>manualToggleService(box));
         const name=document.createElement('span');name.textContent=L(srv.name);label.append(box,name);list.append(label);
     }
+    manualRenderedCatalog=manualCatalog;manualRenderedLang=lang;
     manualRenderSelection();manualSetBusy();
 }
 async function ensureManualCatalog(){
@@ -893,7 +912,7 @@ async function ensureManualCatalog(){
 }
 function manualReset(){
     manualTimeGeneration++;
-    manualCatalog=null;manualCatalogLoading=false;manualSaving=false;
+    manualCatalog=null;manualCatalogLoading=false;manualSaving=false;manualRenderedCatalog=null;manualRenderedLang='';
     const form=manualEl('form');if(!form)return;
     form.reset();
     manualEl('service').replaceChildren(manualOption('',t('manual.choose')));
@@ -988,7 +1007,7 @@ async function renderAdminDashboard(options={}) {
     if(PRO_MODE){if(DB.mode!=='supabase'){proLock();return;}if(background){try{const {data,error}=await DB.sb.auth.getUser();if(epoch!==adminEpoch||currentView!=='admin')return;if(error){if([401,403].includes(error.status))proLock();return;}if(data?.user?.app_metadata?.role!=='admin'){proLock();return;}}catch{return;}}else if(!(await DB.isAdmin())){if(epoch===adminEpoch)proLock();return;}}
     if(epoch!==adminEpoch||currentView!=='admin'||(background&&window.ProLive&&!window.ProLive.safeData()))return;
     const generation=++adminRenderGeneration;
-    if(!PRO_MODE||!manualCatalog)void ensureManualCatalog();
+    if(!PRO_MODE||document.getElementById('admin-view').dataset.screen==='new')void ensureManualCatalog();
     const isDemo = DB.mode === 'local';
     document.getElementById('demo-banner').classList.toggle('hidden', !isDemo);
     document.getElementById('btn-reset-demo').classList.toggle('hidden', !isDemo);
@@ -1059,20 +1078,12 @@ async function renderAdminDashboard(options={}) {
         }).join('');
     }
 
-    // Schedule form
-    if(paintChanged('schedule',settings)){
-    const hourOpts = sel => Array.from({length: 289},(_,i)=>i*5).map(m=>`<option value="${m}" ${m===sel?'selected':''}>${hhmm(m)}</option>`).join('');
-    document.getElementById('admin-days-checkboxes').innerHTML = [0,1,2,3,4,5,6].map(idx=>`
-      <div class="flex flex-wrap items-center gap-2 p-2.5 rounded-xl bg-cream border border-roseGold/20">
-        <label class="flex items-center gap-2 flex-1 min-w-[100px] text-xs font-semibold"><input type="checkbox" value="${idx}" class="schedule-day-cb rounded text-roseGold" ${settings.openDays.includes(idx)?'checked':''}><span>${esc(weekdayName(idx))}</span></label>
-        <select aria-label="${esc(weekdayName(idx))} – start" id="day-start-${idx}" class="rounded-lg border border-roseGold/30 p-2 text-sm" dir="ltr">${hourOpts(dailyHours(idx).start)}</select>
-        <span>–</span><select aria-label="${esc(weekdayName(idx))} – end" id="day-end-${idx}" class="rounded-lg border border-roseGold/30 p-2 text-sm" dir="ltr">${hourOpts(dailyHours(idx).end)}</select>
-      </div>`).join('');
-    }
+    // Build the large working-hours editor only on demand in the mobile app.
+    if(!PRO_MODE||document.getElementById('admin-view').dataset.screen==='schedule')paintScheduleForm();
 
     // CRM
     document.getElementById('campaign-send-label').textContent = t('campaign.preview');
-    if(!PRO_MODE||!proCampaignLoadedAt||(document.getElementById('admin-view').dataset.screen==='campaign'&&(!background||Date.now()-proCampaignLoadedAt>20000))){proCampaignLoadedAt=Date.now();void refreshCampaignCount();void refreshCampaignHistory();}
+    if(!PRO_MODE||(document.getElementById('admin-view').dataset.screen==='campaign'&&(!proCampaignLoadedAt||!background||Date.now()-proCampaignLoadedAt>20000))){proCampaignLoadedAt=Date.now();void refreshCampaignCount();void refreshCampaignHistory();}
     if(paintChanged('customers',customers))document.getElementById('admin-customers-tbody').innerHTML = customers.map(c => `
         <tr class="hover:bg-cream/60">
             <td class="py-3 px-2 font-bold text-charcoal">${esc(c.name)}<label class="block text-xs font-normal mt-1"><input type="checkbox" data-phone="${esc(c.phone)}" ${c.needlePaid?'checked':''} onchange="setNeedlePaid(this)"> ${esc(t('needle.paid'))}</label></td>
@@ -1089,7 +1100,7 @@ async function renderAdminDashboard(options={}) {
     const statusRow = (label, on) => `<li class="flex items-center justify-between gap-2"><span class="text-charcoal">${esc(label)}</span>
         <span class="px-2 py-0.5 rounded-full font-semibold ${on ? 'bg-emerald-50 text-emerald-700' : 'bg-gray-100 text-gray-500'}">${esc(on ? t('integ.on') : t('integ.off'))}</span></li>`;
     const integrationStatus=document.getElementById('integration-status');
-    if(!PRO_MODE||!integrationStatus.children.length||document.getElementById('admin-view').dataset.screen==='campaign'){
+    if(!PRO_MODE||document.getElementById('admin-view').dataset.screen==='campaign'){
     integrationStatus.innerHTML=statusRow(t('integ.db'),DB.mode==='supabase');
     if(DB.mode==='supabase'){
         const current=()=>generation===adminRenderGeneration&&currentView==='admin';
@@ -1123,7 +1134,6 @@ async function renderAdminDashboard(options={}) {
                 ${DB.mode==='supabase'&&/^[0-9a-f-]{36}$/i.test(o.id)?(o.status==='cancelled'?['delete']:o.status==='preparing'?['delivered','cancelled']:o.status==='new'?['preparing','cancelled']:[]).map(action=>`<button class="px-3 py-2 border rounded-lg" onclick="manageOrder('${o.id}','${action}',this)">${esc(t('order.action.'+action))}</button>`).join(' '):''}</div>
             </div>`).join('');
     }
-    if(PRO_MODE)window.ProFast?.warm();
 }
 let proRefreshFlight=null;
 async function refreshProDashboard(background=false){if(!PRO_MODE||currentView!=='admin')return;if(background&&window.ProLive&&!window.ProLive.safeData())return;if(proRefreshFlight)return proRefreshFlight;const epoch=adminEpoch;const run=(async()=>{await renderAdminDashboard({background});if(currentView==='admin'&&epoch===adminEpoch&&(!background||!window.ProLive||window.ProLive.safeData()))window.dispatchEvent(new CustomEvent('pro-fast-refresh',{detail:{background}}));})();proRefreshFlight=run;try{await run}finally{if(proRefreshFlight===run)proRefreshFlight=null;}}
