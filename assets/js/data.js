@@ -135,6 +135,7 @@
     id: r.id, name: r.name, phone: r.phone, email: r.email, visits: r.visits, needlePaid: r.needle_paid, consentMarketing: r.consent_marketing, lang: r.lang, archivedAt: r.pro_archived_at || null
   });
   function check({ data, error }) { if (error) throw error; return data; }
+  async function allRows(build){const rows=[];const size=500;for(let start=0;start<50000;start+=size){const batch=check(await build().range(start,start+size-1));if(!Array.isArray(batch))throw Error('READ_FAILED');rows.push(...batch);if(batch.length<size)return rows;}throw Error('READ_LIMIT');}
 
   const Remote = {
     mode: 'supabase',
@@ -196,8 +197,8 @@
       return { ...a, id: data, status: 'confirmed' };
     },
     async getAppointments() {
-      const rows = check(await this.sb.from('appointments').select('*').eq('status', 'confirmed')
-        .gte('date', daysFromNow(-30)).order('date').order('time'));
+      const rows = await allRows(()=>this.sb.from('appointments').select('*').eq('status', 'confirmed')
+        .gte('date', daysFromNow(-30)).order('date').order('time').order('id'));
       return rows.map(mapApt);
     },
     async cancelAppointment(id) {
@@ -216,7 +217,7 @@
       return check(await this.sb.from('orders').select('*').order('created_at', { ascending: false }).limit(200)).map(mapOrder);
     },
     async getCustomers() {
-      return check(await this.sb.from('customers').select('*').order('created_at', { ascending: false })).map(mapCustomer);
+      return (await allRows(()=>this.sb.from('customers').select('*').order('created_at', { ascending: false }).order('id'))).map(mapCustomer);
     },
 
     reset() {}
