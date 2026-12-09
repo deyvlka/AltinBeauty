@@ -20,6 +20,11 @@ let availabilityLoading = false;
 let initialCalendarReady = false;
 let settingsReady = false;
 let selectedServiceIds = [];
+const originalServiceMetadata=new Map(CFG.services.map(s=>[s.id,s]));
+let catalogReady=PRO_MODE||DB.mode!=='supabase';
+const catalogMessage=()=>({tr:'Hizmet listesi güncellendi. Lütfen hizmet ve saati yeniden kontrol edin.',en:'The service list changed. Please review your service and time again.',he:'רשימת הטיפולים עודכנה. יש לבדוק שוב את הטיפול והשעה.'}[lang]);
+async function refreshPublicCatalog(){if(PRO_MODE||DB.mode!=='supabase')return;const {data,error}=await DB.sb.from('services').select('id,name,duration,price,icon,active').eq('active',true).order('created_at').order('id');if(error||!Array.isArray(data))throw error||Error('CATALOG_UNAVAILABLE');const order=new Map([...originalServiceMetadata.keys()].map((id,i)=>[id,i]));CFG.services=data.filter(x=>x.id!=='__manual__').map(x=>({...originalServiceMetadata.get(x.id),...x,price:Number(x.price),duration:Number(x.duration)})).sort((a,b)=>(order.get(a.id)??999)-(order.get(b.id)??999));selectedServiceIds=selectedServiceIds.filter(id=>CFG.services.some(s=>s.id===id));catalogReady=true;}
+
 let electrolysisRegions=1;
 function setElectrolysisRegions(n){electrolysisRegions=Number(n);renderBookingSection();}
 async function setNeedlePaid(el){try{const {error}=await DB.sb.rpc('admin_set_needle_paid',{p_phone:el.dataset.phone,p_paid:el.checked});if(error)throw error;await renderAdminDashboard();}catch(e){el.checked=!el.checked;showToast(t('toast.error'),'error');}}
@@ -50,7 +55,7 @@ function combineServices(items,regions=1){
     const duration=items.reduce((n,x)=>n+Number(x.duration)*factor(x),0)-(allWax?items.filter(x=>waxIds.includes(x.id)).reduce((n,x)=>n+Number(x.duration),0)-60:0);
     return {...items[0],name:Object.fromEntries(['tr','he','en'].map(l=>[l,sorted.map(x=>x.name[l]+(x.id==='electrolysis'?' × '+regions:'')).join(' + ')])),price:items.reduce((n,x)=>n+Number(x.price)*factor(x),0),duration,sessions:items.some(x=>x.sessions),hasElectrolysis:items.some(x=>x.id==='electrolysis')};
 }
-function selectedBookingService(){return combineServices(selectedServiceIds.map(serviceById),electrolysisRegions);}
+function selectedBookingService(){return combineServices(selectedServiceIds.map(serviceById).filter(Boolean),electrolysisRegions);}
 
 let selectedDate = toISODate(new Date());
 let selectedTime = null;
@@ -423,7 +428,7 @@ function renderBookingSection() {
     document.getElementById('hero-working-hours').textContent = !settingsReady ? '' : `${hhmm(dailyHours(parseISODate(selectedDate).getDay()).start)} - ${hhmm(dailyHours(parseISODate(selectedDate).getDay()).end)}`;
 
     // Services
-    document.getElementById('service-selection-grid').innerHTML = CFG.services.map(srv => {
+    document.getElementById('service-selection-grid').innerHTML = (catalogReady?CFG.services:[]).map(srv => {
         const isSelected = selectedServiceIds.includes(srv.id);
         if(PUBLIC_MODE)return `
             <button type="button" aria-pressed="${isSelected}" onclick="selectService(this.dataset.serviceId)" data-service-id="${esc(srv.id)}" class="ab-treatment-card">
@@ -511,7 +516,7 @@ function bookingTimeFits(timeStr,duration=bookingCalendarDuration(),now=Date.now
 }
 function renderTimeSlots() {
     const slotsGrid = document.getElementById('time-slots-grid');
-    if (!initialCalendarReady) { slotsGrid.innerHTML = ''; return; }
+    if (!initialCalendarReady||!catalogReady) { slotsGrid.innerHTML = ''; return; }
     const closedBanner = document.getElementById('closed-day-banner');
     const dayOfWeek = parseISODate(selectedDate).getDay();
 
@@ -558,7 +563,7 @@ function renderTimeSlots() {
 function toggleBookingTimes() { showAllBookingTimes = !showAllBookingTimes; renderTimeSlots(); }
 function selectService(id) {
     showAllBookingTimes = false;
-    if(!CFG.services.some(x=>x.id===id))return;
+    if(!catalogReady||!CFG.services.some(x=>x.id===id))return;
     if(selectedServiceIds.includes(id))selectedServiceIds=selectedServiceIds.filter(x=>x!==id);
     else selectedServiceIds.push(id);
     const restoreFocus=PUBLIC_MODE&&document.activeElement?.dataset?.serviceId===id;
@@ -589,6 +594,7 @@ function updateBookingSummary() {
 
 async function handleBookingSubmit(e) {
     e.preventDefault();
+    if (!catalogReady) {showToast(t('toast.error'),'error');return;}
     if (availabilityDate !== selectedDate || availabilityLoading || !selectedTime) { showToast(t('toast.pickTime'), 'error'); return; }
 
     if(!bookingLeadAllowed(selectedDate,selectedTime)){selectedTime=null;renderTimeSlots();updateBookingSummary();showToast(t('toast.bookingLeadTime'),'error');return;}
@@ -610,6 +616,7 @@ async function handleBookingSubmit(e) {
         serviceIds: [...selectedServiceIds],
         serviceName: L(srv.name),
         price: srv.price,
+        expectedDuration:srv.duration,
         date: selectedDate,
         time: selectedTime,
         lang
@@ -621,6 +628,8 @@ async function handleBookingSubmit(e) {
         btn.disabled = false;
         if (isRateLimited(err)) {
             showToast(rateLimitMessage(), 'error');
+        } else if (/SERVICE_QUOTE_CHANGED|INVALID_SERVICE/.test(String(err?.message||''))) {
+            selectedTime=null;try{await refreshPublicCatalog();}catch{catalogReady=false;}renderBookingSection();showToast(catalogMessage(),'error');
         } else if (/ACTIVE_BOOKING_EXISTS/.test(String(err?.message||''))) {
             showToast(t('toast.activeBookingExists'),'error');
         } else if (/BOOKING_LEAD_TIME/.test(String(err?.message||''))) {
@@ -920,10 +929,10 @@ async function submitManualAppointment(e){
     e.preventDefault();
     const form=manualEl('form');
     if(manualSaving||currentView!=='admin'||!DB.sb||!form.reportValidity())return;
-    const epoch=adminEpoch,{id,ids,custom,regions}=manualSelection();
+    const epoch=adminEpoch,{id,ids,custom,regions,srv}=manualSelection();
     const p={customer_name:manualEl('name').value.trim(),phone:manualEl('phone').value.trim(),service_id:id,
         date:manualEl('date').value,time:manualEl('time').value,whatsapp_consent:true,electrolysis_regions:regions};
-    if(!custom)p.service_ids=ids;
+    if(!custom){p.service_ids=ids;if(srv){p.expected_base_price=srv.price;p.expected_duration=srv.duration;}}
     if(custom){p.custom_service_name=manualEl('custom-name').value.trim();p.custom_price=manualEl('price').value;p.custom_duration=manualEl('duration').value;}
     if(!p.time||!id)return;
     manualSaving=true;manualSetBusy();manualSetStatus('');
@@ -955,7 +964,8 @@ async function submitManualAppointment(e){
         else if(/ADMIN_REQUIRED|Forbidden/.test(message)||err?.code==='42501')key='manual.auth';
         else if(/INVALID_PRICE|INVALID_DURATION/.test(message))key='manual.priceError';
         else if(/CLOSED|INVALID_DATE/.test(message))key='manual.closed';
-        else if(/INVALID_CUSTOMER|INVALID_SERVICE/.test(message))key='manual.invalid';
+        else if(/SERVICE_QUOTE_CHANGED|INVALID_SERVICE/.test(message)){manualCatalog=null;await ensureManualCatalog();await refreshManualTimes();manualSetStatus(catalogMessage(),true);return;}
+        else if(/INVALID_CUSTOMER/.test(message))key='manual.invalid';
         manualSetStatus(isRateLimited(err)?rateLimitMessage():t(key),true);
         if(key==='toast.slotTaken')await refreshManualTimes();
     }finally{if(epoch===adminEpoch){manualSaving=false;manualSetBusy();}}
@@ -1430,6 +1440,7 @@ window.addEventListener('DOMContentLoaded', async () => {
             }
         });
         const productsTask = DB.getProducts().then(items => { products = items; renderAll(); }).catch(e => console.error(e));
+        await refreshPublicCatalog();
         settings = await DB.getSettings();
         settingsReady = true;
         if (!settings.openDays.includes(parseISODate(selectedDate).getDay())) {
@@ -1443,6 +1454,7 @@ window.addEventListener('DOMContentLoaded', async () => {
         initialCalendarReady = true;
         renderAll();
         document.getElementById('booking-submit').disabled = false;
+        document.addEventListener('visibilitychange',async()=>{if(!document.hidden&&currentView==='customer'){const before=JSON.stringify(CFG.services);try{await refreshPublicCatalog();if(before!==JSON.stringify(CFG.services)){selectedTime=null;renderBookingSection();}}catch{catalogReady=false;renderBookingSection();}}});
         if (!PUBLIC_MODE&&location.hash === '#admin') switchMainTab('admin');
         await productsTask;
     } catch (e) { console.error(e); }
