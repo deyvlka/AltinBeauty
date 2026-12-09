@@ -20,8 +20,9 @@
      currentView='admin';closeLoginModal();
      const panel=document.getElementById('admin-view');
      panel.hidden=false;panel.classList.remove('hidden');
-     // Existing dashboard independently verifies the user again, then loads data under RLS.
-     // Keep the startup overlay until that check and the initial data load settle.
+     // The secure session and settings are ready; show the shell immediately.
+     // Dashboard and private screen data finish independently under existing RLS.
+     complete();window.ProFast?.warm();
      await renderAdminDashboard();
    }finally{complete();}
  };
