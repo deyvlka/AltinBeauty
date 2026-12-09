@@ -21,9 +21,9 @@ let initialCalendarReady = false;
 let settingsReady = false;
 let selectedServiceIds = [];
 const originalServiceMetadata=new Map(CFG.services.map(s=>[s.id,s]));
-let catalogReady=PRO_MODE||DB.mode!=='supabase';
+let catalogReady=PRO_MODE||DB.mode!=='supabase',catalogFailed=false;
 const catalogMessage=()=>({tr:'Hizmet listesi güncellendi. Lütfen hizmet ve saati yeniden kontrol edin.',en:'The service list changed. Please review your service and time again.',he:'רשימת הטיפולים עודכנה. יש לבדוק שוב את הטיפול והשעה.'}[lang]);
-async function refreshPublicCatalog(){if(PRO_MODE||DB.mode!=='supabase')return;const {data,error}=await DB.sb.from('services').select('id,name,duration,price,icon,active').eq('active',true).order('created_at').order('id');if(error||!Array.isArray(data))throw error||Error('CATALOG_UNAVAILABLE');const order=new Map([...originalServiceMetadata.keys()].map((id,i)=>[id,i]));CFG.services=data.filter(x=>x.id!=='__manual__').map(x=>({...originalServiceMetadata.get(x.id),...x,price:Number(x.price),duration:Number(x.duration)})).sort((a,b)=>(order.get(a.id)??999)-(order.get(b.id)??999));selectedServiceIds=selectedServiceIds.filter(id=>CFG.services.some(s=>s.id===id));catalogReady=true;}
+async function refreshPublicCatalog(){if(PRO_MODE||DB.mode!=='supabase')return;const {data,error}=await DB.sb.from('services').select('id,name,duration,price,icon,active').eq('active',true).order('created_at').order('id');if(error||!Array.isArray(data))throw error||Error('CATALOG_UNAVAILABLE');const order=new Map([...originalServiceMetadata.keys()].map((id,i)=>[id,i]));CFG.services=data.filter(x=>x.id!=='__manual__').map(x=>({...originalServiceMetadata.get(x.id),...x,price:Number(x.price),duration:Number(x.duration)})).sort((a,b)=>(order.get(a.id)??999)-(order.get(b.id)??999));selectedServiceIds=selectedServiceIds.filter(id=>CFG.services.some(s=>s.id===id));catalogReady=true;catalogFailed=false;}
 
 let electrolysisRegions=1;
 function setElectrolysisRegions(n){electrolysisRegions=Number(n);renderBookingSection();}
@@ -53,7 +53,7 @@ function combineServices(items,regions=1){
     const factor=x=>x.id==='electrolysis'?regions:1;
     const allWax=waxIds.every(id=>items.some(x=>x.id===id));
     const duration=items.reduce((n,x)=>n+Number(x.duration)*factor(x),0)-(allWax?items.filter(x=>waxIds.includes(x.id)).reduce((n,x)=>n+Number(x.duration),0)-60:0);
-    return {...items[0],name:Object.fromEntries(['tr','he','en'].map(l=>[l,sorted.map(x=>x.name[l]+(x.id==='electrolysis'?' × '+regions:'')).join(' + ')])),price:items.reduce((n,x)=>n+Number(x.price)*factor(x),0),duration,sessions:items.some(x=>x.sessions),hasElectrolysis:items.some(x=>x.id==='electrolysis')};
+    return {...items[0],name:Object.fromEntries(['tr','he','en'].map(l=>[l,sorted.map(x=>x.name[l]+(x.id==='electrolysis'?' × '+regions:'')).join(' + ')])),price:items.reduce((n,x)=>n+Math.round(Number(x.price)*100)*factor(x),0)/100,duration,sessions:items.some(x=>x.sessions),hasElectrolysis:items.some(x=>x.id==='electrolysis')};
 }
 function selectedBookingService(){return combineServices(selectedServiceIds.map(serviceById).filter(Boolean),electrolysisRegions);}
 
@@ -457,6 +457,7 @@ function renderBookingSection() {
             </button>`;
     }).join('');
 
+    if(!catalogReady){const grid=document.getElementById('service-selection-grid');const notice=document.createElement(catalogFailed?'button':'p');notice.className='col-span-full rounded-xl p-3 text-sm text-muted border border-roseGold/20';notice.textContent=catalogFailed?t('calendar.retry'):t('calendar.loading');if(catalogFailed){notice.type='button';notice.onclick=()=>location.reload();}grid.append(notice);}
     updateMobileServiceList();
     const countLabel=document.getElementById('ab-treatment-count');
     if(countLabel)countLabel.textContent=t('service.selectedCount',{n:selectedServiceIds.length});
@@ -629,7 +630,7 @@ async function handleBookingSubmit(e) {
         if (isRateLimited(err)) {
             showToast(rateLimitMessage(), 'error');
         } else if (/SERVICE_QUOTE_CHANGED|INVALID_SERVICE/.test(String(err?.message||''))) {
-            selectedTime=null;try{await refreshPublicCatalog();}catch{catalogReady=false;}renderBookingSection();showToast(catalogMessage(),'error');
+            selectedTime=null;try{await refreshPublicCatalog();}catch{catalogReady=false;catalogFailed=true;}renderBookingSection();showToast(catalogMessage(),'error');
         } else if (/ACTIVE_BOOKING_EXISTS/.test(String(err?.message||''))) {
             showToast(t('toast.activeBookingExists'),'error');
         } else if (/BOOKING_LEAD_TIME/.test(String(err?.message||''))) {
@@ -1454,10 +1455,10 @@ window.addEventListener('DOMContentLoaded', async () => {
         initialCalendarReady = true;
         renderAll();
         document.getElementById('booking-submit').disabled = false;
-        document.addEventListener('visibilitychange',async()=>{if(!document.hidden&&currentView==='customer'){const before=JSON.stringify(CFG.services);try{await refreshPublicCatalog();if(before!==JSON.stringify(CFG.services)){selectedTime=null;renderBookingSection();}}catch{catalogReady=false;renderBookingSection();}}});
+        document.addEventListener('visibilitychange',async()=>{if(!document.hidden&&currentView==='customer'){const before=JSON.stringify(CFG.services),wasUnavailable=!catalogReady;try{await refreshPublicCatalog();if(before!==JSON.stringify(CFG.services)||wasUnavailable){selectedTime=null;renderBookingSection();}}catch{catalogReady=false;catalogFailed=true;renderBookingSection();}}});
         if (!PUBLIC_MODE&&location.hash === '#admin') switchMainTab('admin');
         await productsTask;
-    } catch (e) { console.error(e); }
+    } catch (e) { console.error(e);catalogReady=false;catalogFailed=true;renderBookingSection(); }
 });
 
 // System status deployment revision.
