@@ -65,6 +65,8 @@ let currentView = 'customer';
 let adminData = { appointments: [], customers: [], orders: [] };
 let adminEpoch = 0, adminRenderGeneration = 0;
 let proDashboardPaintKeys={},proCampaignLoadedAt=0,proDashboardLoaded=false;
+function proInitialDashboardRead(){return Promise.all([DB.getAppointments(),DB.getCustomers(),DB.getOrders(),Promise.resolve(null)]).then(value=>({value}),error=>({error}));}
+function setProStatsLoading(){if(!PRO_MODE||proDashboardLoaded)return;const root=document.getElementById('pro-stats');if(!root)return;root.classList.add('pro-stats-loading');root.setAttribute('aria-busy','true');const label=({tr:'Yükleniyor…',he:'טוען…',en:'Loading…'})[lang]||'Loading…';for(const id of ['stat-appointments','stat-customers','stat-orders','stat-revenue'])document.getElementById(id).textContent=label;}
 function clearAdminData() {
     adminEpoch++;
     adminRenderGeneration++;
@@ -226,8 +228,8 @@ async function switchMainTab(tab) {
         const epoch=adminEpoch;
         try{settings=await DB.getSettings();settingsReady=true;}catch{proLock();showToast(t('pro.connectionError'),'error');return;}
         if(epoch!==adminEpoch||!(await DB.isAdmin())){proLock();return;}
-        currentView='admin';closeLoginModal();const panel=document.getElementById('admin-view');panel.hidden=false;panel.classList.remove('hidden');
-        window.ProFast?.warm();await renderAdminDashboard();return;
+        currentView='admin';closeLoginModal();setProStatsLoading();const panel=document.getElementById('admin-view');panel.hidden=false;panel.classList.remove('hidden');
+        await renderAdminDashboard();return;
     }
     if (tab === 'admin' && !(await DB.isAdmin())) { openLoginModal(); return; }
     if (tab === 'customer' && currentView === 'admin') clearAdminData();
@@ -989,7 +991,9 @@ async function renderAdminDashboard(options={}) {
     document.getElementById('btn-logout').classList.toggle('hidden', isDemo);
 
     try {
-        const [appointments, customers, orders, liveSettings] = await Promise.all([DB.getAppointments(), DB.getCustomers(), DB.getOrders(),background?DB.getSettings().catch(()=>null):Promise.resolve(null)]);
+        const initial=PRO_MODE&&!background&&options.initialData?await options.initialData:null;
+        if(initial&&!initial.value)throw initial.error||Error('DASHBOARD_UNAVAILABLE');
+        const [appointments, customers, orders, liveSettings] = initial?initial.value:await Promise.all([DB.getAppointments(), DB.getCustomers(), DB.getOrders(),background?DB.getSettings().catch(()=>null):Promise.resolve(null)]);
         if (generation !== adminRenderGeneration || currentView !== 'admin'||epoch!==adminEpoch||(background&&window.ProLive&&!window.ProLive.safeData())) return;
         if(PRO_MODE&&window.ProFast&&proDashboardLoaded){if(JSON.stringify(adminData.customers)!==JSON.stringify(customers))window.ProFast.invalidate('packages');if(JSON.stringify(adminData.appointments)!==JSON.stringify(appointments)){window.ProFast.invalidate('finance:day:');window.ProFast.invalidate('profile:');}}
         adminData = { appointments, customers, orders };if(liveSettings)settings=liveSettings;if(PRO_MODE)proDashboardLoaded=true;
@@ -1009,6 +1013,7 @@ async function renderAdminDashboard(options={}) {
     document.getElementById('stat-orders').textContent = orders.filter(o=>o.status!=='cancelled').length;
     const revenue = appointments.reduce((s, a) => s + (a.price || 0), 0) + orders.filter(o=>o.status!=='cancelled').reduce((s, o) => s + (o.total || 0), 0);
     document.getElementById('stat-revenue').textContent = money(revenue);
+    if(PRO_MODE){const root=document.getElementById('pro-stats');root?.classList.remove('pro-stats-loading');root?.removeAttribute('aria-busy');}
 
     const paintChanged=(key,value)=>{if(!PRO_MODE)return true;const sig=lang+'|'+JSON.stringify(value);if(proDashboardPaintKeys[key]===sig)return false;proDashboardPaintKeys[key]=sig;return true};
     // Appointments table
