@@ -1306,6 +1306,7 @@ async function saveCampaignDraft() {
         const {error}=await DB.sb.rpc('admin_campaign_save_draft',{p_id:p.id,p_service:p.service,p_offer:p.offer,p_expiry:p.date,p_expected_count:p.count});
         if(error)throw Error();
         campaignDraftPreview=null;
+        if(PRO_MODE)window.ProLive?.markClean('campaign');
         showToast(t('campaign.saved'));
         await refreshCampaignHistory();
     } catch {showToast(t('campaign.saveError'),'error');b.disabled=false;}
@@ -1399,7 +1400,7 @@ async function handleAddProduct(e) {
     try {
         await DB.addProduct(p);
         products = await DB.getProducts();
-        e.target.reset();
+        e.target.reset();if(PRO_MODE)window.ProLive?.markClean('products');
         showToast(t('toast.productAdded', { name: L(p.name) }));
     } catch (err) { console.error(err); showToast(t('toast.error'), 'error'); }
 }
