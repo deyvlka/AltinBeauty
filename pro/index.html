@@ -22,6 +22,7 @@
     
     
     <meta name="description" content="Altin Beauty Pro – private management">
+<meta name="pro-release" content="20261209-live-v1">
     <style>
     /* Critical first-paint shell, independent of external styles and scripts. */
     /* Permit normal one-finger scrolling without pinch-to-zoom. */
@@ -45,9 +46,9 @@
     <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
     <link rel="preload" as="script" href="../assets/js/config.js?v=20261206-series">
     <link rel="preload" as="script" href="../assets/js/i18n.js?v=20261208-treatment-ui">
-    <link rel="preload" as="script" href="../assets/js/data.js?v=20261207-optional-price">
-    <link rel="preload" as="script" href="../assets/js/app.js?v=20261208-cancel-confirm">
-    <link rel="preload" as="script" href="startup.js?v=2">
+    <link rel="preload" as="script" href="../assets/js/data.js?v=20261209-service-quote">
+    <link rel="preload" as="script" href="../assets/js/app.js?v=20261209-live-v1">
+    <link rel="preload" as="script" href="startup.js?v=3">
     <!-- Tailwind CSS -->
     <script defer src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans (Latin) + Frank Ruhl Libre & Heebo (Hebrew fallback) -->
@@ -874,6 +875,7 @@ html[data-app=pro] #pro-services .sv-head h3{font-size:19px!important;font-weigh
 #pro-services .sv-service-price{font-weight:750;color:#805b3b;white-space:nowrap;unicode-bidi:isolate}
 #pro-services .sv-service-duration{font-weight:600;color:#584c40;white-space:nowrap;unicode-bidi:isolate;padding-inline-start:10px;border-inline-start:1px solid #ded0bc}
 </style>
+<style id="pro-live-update-css">#pro-live-notice{position:fixed;z-index:95;bottom:calc(85px + env(safe-area-inset-bottom));inset-inline:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #d8c3a7;border-radius:15px;background:#fff9ed;color:#352b25;padding:10px 12px;box-shadow:0 4px 22px #352b2526;font-size:13px;font-weight:700}#pro-live-notice[hidden]{display:none!important}#pro-live-notice button{border:0;border-radius:10px;background:#352b25;color:#fff9ed;padding:9px 13px;min-height:44px;white-space:nowrap}</style>
 </head>
 <body class="min-h-screen flex flex-col antialiased">
 <div id="pro-startup" role="status" aria-live="polite">
@@ -895,7 +897,7 @@ html[data-app=pro] #pro-services .sv-head h3{font-size:19px!important;font-weigh
    if(link.dataset.proStyle){resolve();return;}
    link.addEventListener('load',resolve,{once:true});link.addEventListener('error',resolve,{once:true});
  })));
- window.finishProStartup=function(){if(root.dataset.proBoot!=='pending')return;void stylesReady.then(()=>{if(root.dataset.proBoot!=='pending')return;clearTimeout(timeout);delete root.dataset.proBoot;});};
+ window.finishProStartup=function(){if(root.dataset.proBoot!=='pending')return;void Promise.race([stylesReady,new Promise(resolve=>setTimeout(resolve,350))]).then(()=>{if(root.dataset.proBoot!=='pending')return;clearTimeout(timeout);delete root.dataset.proBoot;});};
 })();
 </script>
 <header class="pro-header"><div class="pro-brand"><img src="icon-192.png" alt="" width="46" height="46"><div><strong>Altin Beauty</strong><span>PRO · <span data-i18n="pro.management"></span></span></div></div><div class="pro-lang" aria-label="Language"><button type="button" class="lang-btn" data-lang="tr" onclick="setLang('tr')">TR</button><button type="button" class="lang-btn" data-lang="he" onclick="setLang('he')">עב</button><button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button></div></header>
@@ -954,22 +956,22 @@ html[data-app=pro] #pro-services .sv-head h3{font-size:19px!important;font-weigh
         <div id="pro-stats" class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
             <div class="bg-white p-5 rounded-2xl border border-roseGold/20 shadow-sm">
                 <span class="text-xs text-muted font-medium" data-i18n="stat.appointments"></span>
-                <div class="text-2xl font-bold text-charcoal mt-1" id="stat-appointments">0</div><i class="fa-solid fa-calendar-check pro-stat-icon" aria-hidden="true"></i>
+                <div class="text-2xl font-bold text-charcoal mt-1" id="stat-appointments">—</div><i class="fa-solid fa-calendar-check pro-stat-icon" aria-hidden="true"></i>
                 <span class="text-[11px] text-emerald-600 font-semibold"><i class="fa-brands fa-whatsapp"></i> <span data-i18n="stat.appointmentsSub"></span></span>
             </div>
             <div class="bg-white p-5 rounded-2xl border border-roseGold/20 shadow-sm">
                 <span class="text-xs text-muted font-medium" data-i18n="stat.customers"></span>
-                <div class="text-2xl font-bold text-charcoal mt-1" id="stat-customers">0</div><i class="fa-solid fa-users pro-stat-icon" aria-hidden="true"></i>
+                <div class="text-2xl font-bold text-charcoal mt-1" id="stat-customers">—</div><i class="fa-solid fa-users pro-stat-icon" aria-hidden="true"></i>
                 <span class="text-[11px] text-roseDark font-semibold" id="stat-customers-sub"></span>
             </div>
             <div class="bg-white p-5 rounded-2xl border border-roseGold/20 shadow-sm">
                 <span class="text-xs text-muted font-medium" data-i18n="stat.orders"></span>
-                <div class="text-2xl font-bold text-charcoal mt-1" id="stat-orders">0</div><i class="fa-solid fa-bag-shopping pro-stat-icon" aria-hidden="true"></i>
+                <div class="text-2xl font-bold text-charcoal mt-1" id="stat-orders">—</div><i class="fa-solid fa-bag-shopping pro-stat-icon" aria-hidden="true"></i>
                 <span class="text-[11px] text-muted" data-i18n="stat.ordersSub"></span>
             </div>
             <div class="bg-white p-5 rounded-2xl border border-roseGold/20 shadow-sm">
                 <span class="text-xs text-muted font-medium" data-i18n="stat.revenue"></span>
-                <div class="text-2xl font-bold text-roseDark mt-1" id="stat-revenue">0</div><i class="fa-solid fa-chart-line pro-stat-icon" aria-hidden="true"></i>
+                <div class="text-2xl font-bold text-roseDark mt-1" id="stat-revenue">—</div><i class="fa-solid fa-chart-line pro-stat-icon" aria-hidden="true"></i>
                 <span class="text-[11px] text-muted" data-i18n="stat.revenueSub"></span>
             </div>
         </div>
@@ -1272,14 +1274,50 @@ html[data-app=pro] #pro-services .sv-head h3{font-size:19px!important;font-weigh
     <script defer src="../assets/js/i18n.js?v=20261208-treatment-ui"></script>
     <script defer src="../assets/js/data.js?v=20261209-service-quote"></script>
     <script defer src="../assets/js/notify.js?v=20261201-1"></script>
-    <script defer src="../assets/js/app.js?v=20261209-pro-fast-v2"></script>
+    <script defer src="../assets/js/app.js?v=20261209-live-v1"></script>
 
     
-<script defer src="startup.js?v=2"></script>
+<script defer src="startup.js?v=3"></script>
 <script defer src="zoom-lock.js?v=1"></script>
-<script defer src="pro.js?v=6-fast"></script>
+<script defer src="pro.js?v=7-live"></script>
 <script defer src="contacts.js?v=2"></script>
 <script defer src="product-photo.js?v=5"></script>
+<script id="pro-live-update-v1">
+(function(){'use strict';
+const dirty=new Set();let lastAction=0,screen='home',edited=false,checking=false,available=false,validator='',lastCheck=0;
+const words={tr:{update:'Yeni sürüm hazır',apply:'Şimdi güncelle',warning:'Kaydedilmemiş değişiklikler kaybolabilir. Uygulamayı güncellemek istiyor musunuz?'},en:{update:'New version available',apply:'Update now',warning:'Unsaved changes may be lost. Update the app?'},he:{update:'גרסה חדשה זמינה',apply:'עדכון עכשיו',warning:'שינויים שלא נשמרו עלולים להימחק. לעדכן את האפליקציה?'}};
+const panel=()=>document.getElementById('admin-view');
+function active(){return typeof adminEpoch!=='undefined'&&currentView==='admin'&&!panel()?.hidden&&!panel()?.classList.contains('hidden')}
+function dialogOpen(){return !!document.querySelector('dialog[open],#appointment-cancel-dialog[open]')||['whatsapp-preview-modal','cart-modal'].some(id=>{const n=document.getElementById(id);return n&&!n.hidden&&!n.classList.contains('hidden')})}
+function focusEditing(){return !!document.activeElement?.matches('input,textarea,select,[contenteditable=true]')}
+function safeData(){return active()&&!document.hidden&&!dialogOpen()&&!focusEditing()&&!dirty.has(screen)&&Date.now()-lastAction>3500}
+function safeReload(){return !document.hidden&&!dialogOpen()&&!focusEditing()&&!edited&&Date.now()-lastAction>5000&&(!active()||['home','more'].includes(screen))}
+function markClean(name){dirty.delete(name)}
+function reset(){dirty.clear();edited=false;lastAction=Date.now()}
+function onScreen(next){screen=next;lastAction=Date.now();if(available)showNotice()}
+const staticSignature=doc=>JSON.stringify([doc.querySelector('meta[name=pro-release]')?.content||'',...Array.from(doc.querySelectorAll('script[src],script[id],style[id]')).map(n=>[n.tagName,n.id,n.getAttribute('src')||'',n.hasAttribute('src')?'':n.textContent.trim()])]);
+let signature=null,notice=null;
+function showNotice(){if(!notice)return;const l=words[document.documentElement.lang]||words.tr;notice.hidden=!available;notice.firstElementChild.textContent=l.update;notice.lastElementChild.textContent=l.apply}
+function reload(){if(!available||dialogOpen())return;location.reload()}
+function maybeReload(){if(available&&safeReload())reload()}
+async function check(force=false){if(document.hidden||checking||(!force&&Date.now()-lastCheck<55000))return;checking=true;lastCheck=Date.now();try{
+ const url=new URL('index.html',location.href);const head=await fetch(url,{method:'HEAD',cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(7000)});if(!head.ok)return;const tag=head.headers.get('etag')||head.headers.get('last-modified')||'';if(tag&&tag===validator){maybeReload();return}
+ const r=await fetch(url,{cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(10000)});if(!r.ok)return;const doc=new DOMParser().parseFromString(await r.text(),'text/html');if(doc.documentElement.dataset.app!=='pro'||!doc.querySelector('meta[name=pro-release]'))return;
+ validator=tag;const remote=staticSignature(doc);if(signature!==null&&remote!==signature){available=true;showNotice();maybeReload()}
+ }catch{}finally{checking=false}}
+function install(){signature=staticSignature(document);notice=document.createElement('div');notice.id='pro-live-notice';notice.hidden=true;notice.setAttribute('role','status');const label=document.createElement('span'),button=document.createElement('button');button.type='button';button.onclick=()=>{if(dialogOpen())return;const l=words[document.documentElement.lang]||words.tr;if(edited&&!confirm(l.warning))return;reload()};notice.append(label,button);document.body.append(notice);showNotice();
+ document.addEventListener('input',e=>{if(!active()||!e.target?.matches('input,textarea,select,[contenteditable=true]'))return;lastAction=Date.now();if(e.target.type!=='search'){dirty.add(screen);edited=true}},true);
+ document.addEventListener('change',e=>{if(!active()||!e.target?.matches('input,textarea,select'))return;lastAction=Date.now();if(e.target.type!=='search'){dirty.add(screen);edited=true}},true);
+ document.addEventListener('click',e=>{if(!active())return;lastAction=Date.now();const b=e.target.closest('button');if(b&&b.closest('.admin-subtab-content,dialog')&&!b.closest('[data-open]'))edited=true},true);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){void check(true);maybeReload()}});
+ window.addEventListener('pageshow',e=>{if(e.persisted)void check(true)});
+ new MutationObserver(showNotice).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ setTimeout(()=>void check(true),1500);setInterval(()=>{void check();maybeReload()},15000)
+}
+window.ProLive={safeData,onScreen,reset,markClean};
+document.addEventListener('DOMContentLoaded',install,{once:true});
+})();
+</script>
 <script id="pro-fast-data-v1">
 (function(){'use strict';
 const cache=new Map(),TTL=20000,MAX_AGE=90000;let scope=-1;
