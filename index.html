@@ -860,7 +860,7 @@ html body #customer-view > section.ab-hero .ab-intro > * + *{margin-block-start:
  if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;},{threshold:.1}).observe(track);else visible=true;
  function frame(now){
  const dt=Math.min(40,now-last);last=now;
- if(matchMedia('(max-width: 767px)').matches && visible&&!document.hidden&&!reduced.matches&&!hovered&&!focused&&now>until){
+ if(visible&&!document.hidden&&!reduced.matches&&!hovered&&!focused&&now>until){
  const max=track.scrollWidth-track.clientWidth;
  if(max>2){
  const rtl=getComputedStyle(track).direction==='rtl';
