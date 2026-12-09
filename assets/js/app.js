@@ -463,7 +463,7 @@ function initMobileBookingCompact(){
 // Public, privacy-preserving synchronization. Only the existing availability RPC,
 // public services and business hours are queried; no private appointment rows.
 function publicToday(now=new Date()){
-    const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).map(x=>[x.type,x.value]));
+    const p=Object.fromEntries((publicToday.formatter??=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem',year:'numeric',month:'2-digit',day:'2-digit'})).formatToParts(now).map(x=>[x.type,x.value]));
     return p.year+'-'+p.month+'-'+p.day;
 }
 function publicShiftDate(key,days){const d=new Date(key+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10);}
@@ -478,6 +478,7 @@ async function refreshPublicSlotsQuiet(){
     const date=selectedDate,request=availabilityRequest;
     const task=(async()=>{
       const stillCurrent=()=>publicCanRefresh()&&date===selectedDate&&request===availabilityRequest&&!availabilityLoading;
+      const chosen=selectedTime;
       try{
         const slots=await publicReadWithTimeout(()=>DB.getBookedSlots(date));
         if(!Array.isArray(slots)||!stillCurrent())return;
@@ -487,7 +488,6 @@ async function refreshPublicSlotsQuiet(){
         if(availabilityDate!==date||Date.now()-publicSlotsAt>=PUBLIC_SLOT_MAX_AGE_MS){availabilityDate=null;bookedSlots=[];selectedTime=null;}
       }
       if(!stillCurrent())return;
-      const chosen=selectedTime;
       renderTimeSlots();
       if(chosen!==selectedTime)updateBookingSummary();
       if(chosen&&!selectedTime&&availabilityDate===date)showToast(t(bookingLeadAllowed(date,chosen)?'toast.slotTaken':'toast.bookingLeadTime'),'error');
@@ -509,7 +509,7 @@ async function refreshPublicMetadata(force=false){
       if(catalog.status==='fulfilled'&&schedule.status==='fulfilled')publicMetaAt=Date.now();
       if(!catalogReady||!settingsReady)return;
       const today=publicToday(),newDay=publicDay!==today;publicDay=today;
-      if(selectedDate<today){selectedDate=today;selectedTime=null;availabilityDate=null;availabilityRequest++;publicSlotsAt=0;}
+      if(selectedDate<today){selectedDate=today;selectedTime=null;availabilityDate=null;availabilityRequest++;availabilityLoading=false;publicSlotsAt=0;}
       if(!initialCalendarReady){initialCalendarReady=true;document.getElementById('booking-submit').disabled=false;}
       if(!wasReady||before!==JSON.stringify(CFG.services)||previous!==JSON.stringify(settings)||newDay){
         if(oldTime&&oldQuote!==JSON.stringify(selectedBookingService())){selectedTime=null;showToast(catalogMessage(),'error');}
@@ -527,7 +527,7 @@ function startPublicLive(){
       if(!publicCanRefresh())return;
       const today=publicToday();
       if(today!==publicDay){
-        publicDay=today;if(selectedDate<today){selectedDate=today;selectedTime=null;availabilityDate=null;availabilityRequest++;publicSlotsAt=0;}
+        publicDay=today;if(selectedDate<today){selectedDate=today;selectedTime=null;availabilityDate=null;availabilityRequest++;availabilityLoading=false;publicSlotsAt=0;}
         if(initialCalendarReady&&catalogReady&&settingsReady)renderBookingSection();
       }
       void refreshPublicSlotsQuiet();void refreshPublicMetadata(force);
@@ -575,7 +575,7 @@ function renderBookingSection() {
             </button>`;
     }).join('');
 
-    if(!catalogReady){const grid=document.getElementById('service-selection-grid');const notice=document.createElement(catalogFailed?'button':'p');notice.className='col-span-full rounded-xl p-3 text-sm text-muted border border-roseGold/20';notice.textContent=catalogFailed?t('calendar.retry'):t('calendar.loading');if(catalogFailed){notice.type='button';notice.onclick=()=>location.reload();}grid.append(notice);}
+    if(!catalogReady){const grid=document.getElementById('service-selection-grid');const notice=document.createElement(catalogFailed?'button':'p');notice.className='col-span-full rounded-xl p-3 text-sm text-muted border border-roseGold/20';notice.textContent=catalogFailed?t('calendar.retry'):t('calendar.loading');if(catalogFailed){notice.type='button';notice.onclick=()=>{if(PUBLIC_MODE)void refreshPublicMetadata(true);else location.reload();};}grid.append(notice);}
     updateMobileServiceList();
     const countLabel=document.getElementById('ab-treatment-count');
     if(countLabel)countLabel.textContent=t('service.selectedCount',{n:selectedServiceIds.length});
@@ -584,8 +584,9 @@ function renderBookingSection() {
     regionBox.innerHTML=regionBox.hidden?'':`<label class="text-sm font-semibold">${esc(t('needle.regions'))} <select class="p-2 rounded-xl border" onchange="setElectrolysisRegions(this.value)">${Array.from({length:10},(_,i)=>`<option value="${i+1}" ${electrolysisRegions===i+1?'selected':''}>${i+1}</option>`).join('')}</select></label><p class="text-xs text-muted mt-2">${esc(t('needle.fee'))}</p>`;
     // Next 30 days (including today)
     let dateHtml = '';
+    const dateBase=PUBLIC_MODE?publicToday():null;
     for (let i = 0; i < 30; i++) {
-        const d = PUBLIC_MODE?parseISODate(publicShiftDate(publicToday(),i)):new Date();
+        const d = PUBLIC_MODE?parseISODate(publicShiftDate(dateBase,i)):new Date();
         if(!PUBLIC_MODE)d.setDate(d.getDate() + i);
         const dateStr = toISODate(d);
         const dayIndex = d.getDay();
@@ -612,7 +613,7 @@ function renderBookingSection() {
 function dailyHours(day) { return settings.dailyHours?.[day] || {start:settings.startHour*60,end:settings.endHour*60}; }
 function bookingLeadAllowed(date,time,now=Date.now()){
     const threshold=new Date(now+60*60*1000);
-    const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(threshold);
+    const parts=(bookingLeadAllowed.formatter??=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'})).formatToParts(threshold);
     const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));
     const cutoff=p.year+'-'+p.month+'-'+p.day+'T'+p.hour+':'+p.minute+':'+p.second;
     const candidate=date+'T'+time+':00';
@@ -713,7 +714,7 @@ function updateBookingSummary() {
 
 async function handleBookingSubmit(e) {
     e.preventDefault();
-    if(PUBLIC_MODE){if(publicBookingSubmitting)return;publicBookingSubmitting=true;try{await submitBookingCore(e)}finally{publicBookingSubmitting=false;void refreshPublicSlotsQuiet();}return;}
+    if(PUBLIC_MODE){if(publicBookingSubmitting)return;publicBookingSubmitting=true;try{await submitBookingCore(e)}finally{publicBookingSubmitting=false;document.getElementById('booking-submit').disabled=!(initialCalendarReady&&catalogReady&&settingsReady);void refreshPublicSlotsQuiet();}return;}
     return submitBookingCore(e);
 }
 async function submitBookingCore(e) {
