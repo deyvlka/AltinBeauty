@@ -22,7 +22,7 @@
     
     
     <meta name="description" content="Altin Beauty Pro – private management">
-<meta name="pro-release" content="20261209-quality-v16">
+<meta name="pro-release" content="20261209-quality-v17">
     <style>
     /* Critical first-paint shell, independent of external styles and scripts. */
     /* Permit normal one-finger scrolling without pinch-to-zoom. */
@@ -1333,11 +1333,20 @@ async function check(force=false){
  checking=true;lastCheck=Date.now();
  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),10000);
  try{
- const url=new URL('index.html',location.href);url.searchParams.set('_',String(Date.now()));
- const r=await fetch(url,{cache:'no-store',credentials:'same-origin',signal:controller.signal});if(!r.ok)return;
- const doc=new DOMParser().parseFromString(await r.text(),'text/html');
- if(doc.documentElement.dataset.app!=='pro')return;
- const remote=readRelease(doc);if(!/^[a-zA-Z0-9._-]{1,96}$/.test(remote)||!installedRelease)return;
+ const opts={cache:'no-store',credentials:'same-origin',signal:controller.signal};
+ const validRelease=v=>typeof v==='string'&&/^[a-zA-Z0-9._-]{1,96}$/.test(v);
+ let remote='';
+ // The public release manifest is generated from the deployed HTML and its local assets.
+ const manifest=new URL('release.json',location.href);manifest.searchParams.set('_',String(Date.now()));
+ try{const r=await fetch(manifest,opts);if(r.ok){const raw=await r.text();if(raw.length<=512){const p=JSON.parse(raw);if(p.schema===1&&validRelease(p.release))remote=p.release;}}}catch{}
+ // Compatible with earlier deployments or a temporarily unavailable manifest.
+ if(!remote&&!controller.signal.aborted){
+  const url=new URL('index.html',location.href);url.searchParams.set('_',String(Date.now()));
+  const r=await fetch(url,opts);if(!r.ok)return;
+  const doc=new DOMParser().parseFromString(await r.text(),'text/html');if(doc.documentElement.dataset.app!=='pro')return;
+  remote=readRelease(doc);
+ }
+ if(!validRelease(remote)||!installedRelease)return;
  if(remote!==installedRelease){releaseKey=remote;available=true;maybeReload()}else{available=false;}
  }catch{}finally{clearTimeout(timeout);checking=false;}
 }
