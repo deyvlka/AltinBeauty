@@ -22,7 +22,7 @@
     
     
     <meta name="description" content="Altin Beauty Pro – private management">
-<meta name="pro-release" content="20261209-auto-fetch-v15">
+<meta name="pro-release" content="20261209-quality-v16">
     <style>
     /* Critical first-paint shell, independent of external styles and scripts. */
     /* Permit normal one-finger scrolling without pinch-to-zoom. */
@@ -46,8 +46,8 @@
     <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
     <link rel="preload" as="script" href="../assets/js/config.js?v=20261206-series">
     <link rel="preload" as="script" href="../assets/js/i18n.js?v=20261208-treatment-ui">
-    <link rel="preload" as="script" href="../assets/js/data.js?v=20261209-service-quote">
-    <link rel="preload" as="script" href="../assets/js/app.js?v=20261209-silent-auto-v12">
+    <link rel="preload" as="script" href="../assets/js/data.js?v=20261209-quality-v16">
+    <link rel="preload" as="script" href="../assets/js/app.js?v=20261209-quality-v16">
     <link rel="preload" as="script" href="startup.js?v=5">
     <!-- Tailwind CSS -->
     <script defer src="https://cdn.tailwindcss.com"></script>
@@ -886,6 +886,16 @@ html[data-app=pro] #pro-services .sv-head h3{font-size:19px!important;font-weigh
 #pro-services .sv-service-duration{font-weight:600;color:#584c40;white-space:nowrap;unicode-bidi:isolate;padding-inline-start:10px;border-inline-start:1px solid #ded0bc}
 </style>
 <style id="pro-live-update-css">#pro-live-notice{display:none!important}</style>
+<style id="pro-quality-layout-v16">
+html[data-app=pro] body.pro-authenticated #toast-container{bottom:calc(78px + env(safe-area-inset-bottom,0px));max-width:min(24rem,100%);}
+html[data-app=pro] #admin-view .admin-subtab-content{min-width:0;max-width:100%;}
+html[data-app=pro] #admin-view input:not([type=checkbox]):not([type=radio]),html[data-app=pro] #admin-view select,html[data-app=pro] #admin-view textarea{min-width:0;max-width:100%;box-sizing:border-box;}
+html[data-app=pro] #admin-days-checkboxes>div>label{min-width:0;flex:1 1 100%;}
+html[data-app=pro] #admin-days-checkboxes>div>select{flex:1 1 0;min-width:0;max-width:calc(50% - 12px);font-size:16px;}
+html[data-app=pro] #pro-bottom-nav button{min-width:0;overflow-wrap:anywhere;}
+html[data-app=pro] #admin-orders-list>div>div{min-width:0;overflow-wrap:anywhere;}
+@media(max-width:360px){#pro-calendar-root .pc-agenda-actions{gap:3px}#pro-calendar-root .pc-agenda-title{min-width:0}#pro-calendar-root .pc-day-nav{width:36px}#pro-calendar-root .pc-today{padding-inline:6px}}
+</style>
 </head>
 <body class="min-h-screen flex flex-col antialiased">
 <div id="pro-startup" role="status" aria-live="polite">
@@ -1283,16 +1293,16 @@ html[data-app=pro] #pro-services .sv-head h3{font-size:19px!important;font-weigh
     <!-- App -->
     <script defer src="../assets/js/config.js?v=20261206-series"></script>
     <script defer src="../assets/js/i18n.js?v=20261208-treatment-ui"></script>
-    <script defer src="../assets/js/data.js?v=20261209-service-quote"></script>
+    <script defer src="../assets/js/data.js?v=20261209-quality-v16"></script>
     <script defer src="../assets/js/notify.js?v=20261201-1"></script>
-    <script defer src="../assets/js/app.js?v=20261209-silent-auto-v12"></script>
+    <script defer src="../assets/js/app.js?v=20261209-quality-v16"></script>
 
     
 <script defer src="startup.js?v=5"></script>
 <script defer src="zoom-lock.js?v=1"></script>
-<script defer src="pro.js?v=8-auto-screen"></script>
+<script defer src="pro.js?v=9-quality"></script>
 <script defer src="contacts.js?v=2"></script>
-<script defer src="product-photo.js?v=5"></script>
+<script defer src="product-photo.js?v=6-quality"></script>
 <script id="pro-live-update-v1">
 (function(){'use strict';
 const dirty=new Set();let lastAction=0,screen='home',checking=false,available=false,lastCheck=0,reloading=false;
@@ -1414,9 +1424,9 @@ new MutationObserver(()=>{if(document.documentElement.dataset.proBoot!=='pending
 </script>
 <script id="pro-fast-data-v1">
 (function(){'use strict';
-const cache=new Map(),TTL=20000,MAX_AGE=90000;let scope=-1;
+const cache=new Map(),TTL=20000,MAX_AGE=90000;let scope=-1,lastWarm=0;
 function valid(){return typeof adminEpoch!=='undefined'&&currentView==='admin'&&DB.mode==='supabase'&&!!DB.sb}
-function reset(){cache.clear();scope=-1}
+function reset(){cache.clear();scope=-1;lastWarm=0}
 function session(){if(!valid()){reset();throw Error('ADMIN_REQUIRED')}if(scope!==adminEpoch){cache.clear();scope=adminEpoch}for(const [k,x] of cache)if(!x.promise&&Date.now()-x.at>=MAX_AGE)cache.delete(k);if(cache.size>64)for(const [k,x] of cache){if(cache.size<=64)break;if(!x.promise)cache.delete(k)}return scope}
 function peek(key){if(!valid()||scope!==adminEpoch)return null;const x=cache.get(key);return x?.value!==undefined&&Date.now()-x.at<MAX_AGE?x.value:null}
 function fresh(key){const x=cache.get(key);return peek(key)!==null&&Date.now()-x.at<TTL}
@@ -1429,7 +1439,7 @@ const packageQuery=()=>Promise.all([all(()=>DB.sb.from('customers').select('id,n
 function ledgerQuery(today){const sunday=new Date(today+'T12:00:00Z');sunday.setUTCDate(sunday.getUTCDate()-sunday.getUTCDay());const week=sunday.toISOString().slice(0,10),month=today.slice(0,7)+'-01',start=week<month?week:month;return all(()=>DB.sb.from('pro_finance_entries').select('id,kind,appointment_id,amount_cents,entry_date,method,description,voided_at,appointments(customer_name,service_name)').gte('entry_date',start).lte('entry_date',today).order('entry_date',{ascending:false}).order('created_at',{ascending:false}).order('id'),10000)}
 async function dayQuery(date){const apps=await all(()=>DB.sb.from('appointments').select('id,customer_name,service_name,date,time,price,status').eq('date',date).eq('status','confirmed').order('time').order('id'),10000);const payments=apps.length?await all(()=>DB.sb.from('pro_finance_entries').select('id,appointment_id,kind,amount_cents,voided_at').in('appointment_id',apps.map(a=>a.id)).is('voided_at',null).order('id'),10000):[];return [apps,payments]}
 const blockQuery=today=>all(()=>DB.sb.from('pro_schedule_blocks').select('id,block_date,start_min,end_min').gte('block_date',today).order('block_date').order('start_min'));
-function warm(){if(!valid())return;const epoch=adminEpoch,today=manualLocalNow().date;const jobs=[['services',serviceQuery],['packages',packageQuery],['finance:ledger:'+today,()=>ledgerQuery(today)],['finance:day:'+today,()=>dayQuery(today)],['blocks:'+today,()=>blockQuery(today)]];for(const [i,[key,fn]] of jobs.entries())setTimeout(()=>{if(valid()&&epoch===adminEpoch)void read(key,fn).catch(()=>{})},i*120)}
+function warm(){if(!valid()||document.hidden||Date.now()-lastWarm<1500)return;lastWarm=Date.now();const epoch=adminEpoch,today=manualLocalNow().date;const jobs=[['services',serviceQuery],['packages',packageQuery],['finance:ledger:'+today,()=>ledgerQuery(today)],['finance:day:'+today,()=>dayQuery(today)],['blocks:'+today,()=>blockQuery(today)]];for(const [i,[key,fn]] of jobs.entries())setTimeout(()=>{if(valid()&&epoch===adminEpoch&&!document.hidden)void read(key,fn).catch(()=>{})},i*220)}
 window.ProFast={peek,fresh,read,reset,invalidate,warm,serviceQuery,packageQuery,ledgerQuery,dayQuery,blockQuery};
 })();
 </script>
