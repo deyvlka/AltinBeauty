@@ -478,13 +478,15 @@ async function refreshPublicSlotsQuiet(){
     const date=selectedDate,request=availabilityRequest;
     const task=(async()=>{
       const stillCurrent=()=>publicCanRefresh()&&date===selectedDate&&request===availabilityRequest&&!availabilityLoading;
-      const chosen=selectedTime;
+      let chosen;
       try{
         const slots=await publicReadWithTimeout(()=>DB.getBookedSlots(date));
         if(!Array.isArray(slots)||!stillCurrent())return;
+        chosen=selectedTime;
         bookedSlots=slots;availabilityDate=date;publicSlotsAt=Date.now();
       }catch{
         if(!stillCurrent())return;
+        chosen=selectedTime;
         if(availabilityDate!==date||Date.now()-publicSlotsAt>=PUBLIC_SLOT_MAX_AGE_MS){availabilityDate=null;bookedSlots=[];selectedTime=null;}
       }
       if(!stillCurrent())return;
