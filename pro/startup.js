@@ -20,16 +20,17 @@
      if(epoch!==adminEpoch){proLock();return;}
      if(result.failed){proLock();showToast(t('pro.connectionError'),'error');return;}
      settings=result.value;settingsReady=true;
-     currentView='admin';closeLoginModal();setProStatsLoading();
+     currentView='admin';
+     // Keep the existing startup cover until all four real statistics have been painted.
+     // Authentication and the three dashboard queries are still overlapped.
+     await renderAdminDashboard({initialData});
+     if(epoch!==adminEpoch||currentView!=='admin')return;
+     if(!proDashboardLoaded){proLock();return;}
+     closeLoginModal();
      const panel=document.getElementById('admin-view');
      panel.hidden=false;panel.classList.remove('hidden');
-     // Prioritize dashboard statistics over secondary-screen prefetches.
-     // A short bounded grace period avoids flashing placeholders on fast connections.
-     const dashboard=renderAdminDashboard({initialData});
-     await Promise.race([dashboard,new Promise(resolve=>setTimeout(resolve,200))]);
-     complete();
-     await dashboard;
-   }finally{complete();}
+   }catch(error){proLock();showToast(t('pro.connectionError'),'error');}
+   finally{complete();}
  };
  const connection=document.getElementById('pro-connection');
  const observer=new MutationObserver(()=>{
