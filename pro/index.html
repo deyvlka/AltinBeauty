@@ -22,7 +22,7 @@
     
     
     <meta name="description" content="Altin Beauty Pro – private management">
-<meta name="pro-release" content="20261209-calendar-ready-v13">
+<meta name="pro-release" content="20261209-calendar-ready-v14">
     <style>
     /* Critical first-paint shell, independent of external styles and scripts. */
     /* Permit normal one-finger scrolling without pinch-to-zoom. */
@@ -1290,7 +1290,7 @@ html[data-app=pro] #pro-services .sv-head h3{font-size:19px!important;font-weigh
     
 <script defer src="startup.js?v=5"></script>
 <script defer src="zoom-lock.js?v=1"></script>
-<script defer src="pro.js?v=7-live"></script>
+<script defer src="pro.js?v=8-auto-screen"></script>
 <script defer src="contacts.js?v=2"></script>
 <script defer src="product-photo.js?v=5"></script>
 <script id="pro-live-update-v1">
@@ -1302,7 +1302,7 @@ function dialogOpen(){return !!document.querySelector('dialog[open],#appointment
 function focusEditing(){return !!document.activeElement?.matches('input,textarea,select,[contenteditable=true]')}
 function isDraftField(n){return n.type!=='search'&&!!n.closest('form,#admin-days-checkboxes,#campaign-title,#campaign-message,#campaign-expiry,dialog')}
 function safeData(){return active()&&!document.hidden&&!dialogOpen()&&!focusEditing()&&!dirty.has(screen)&&Date.now()-lastAction>3500}
-function safeReload(){return document.documentElement.dataset.proBoot!=='pending'&&!document.hidden&&!dialogOpen()&&!focusEditing()&&dirty.size===0&&!document.getElementById('login-password')?.value&&!document.getElementById('pro-login-submit')?.disabled&&!(typeof manualSaving!=='undefined'&&manualSaving)&&Date.now()-lastAction>5000&&(!active()||['home','more'].includes(screen))}
+function safeReload(){return document.documentElement.dataset.proBoot!=='pending'&&!document.hidden&&!dialogOpen()&&!focusEditing()&&dirty.size===0&&!document.getElementById('login-password')?.value&&!document.getElementById('pro-login-submit')?.disabled&&!(typeof manualSaving!=='undefined'&&manualSaving)&&!(typeof appointmentCancelPending!=='undefined'&&appointmentCancelPending)&&Date.now()-lastAction>5000&&(!active()||['home','more'].includes(screen)||(screen==='appointments'&&!document.querySelector('#pro-calendar-root details[open]')))}
 function markClean(name){dirty.delete(name)}
 function reset(){dirty.clear();lastAction=Date.now()}
 function onScreen(next){if(next!==screen&&['services','packages','finance'].includes(screen))dirty.delete(screen);screen=next;lastAction=Date.now()}
@@ -1318,7 +1318,7 @@ function rememberAttempt(){
  localAttempt={key:releaseKey,at:Date.now(),count:previous?.key===releaseKey?previous.count+1:0};
  try{sessionStorage.setItem('altin-pro-auto-retry',JSON.stringify(localAttempt))}catch{}
 }
-function maybeReload(){if(available&&!reloading&&safeReload()&&retryAllowed()){rememberAttempt();reloading=true;location.reload()}}
+function maybeReload(){if(available&&!reloading&&safeReload()&&retryAllowed()){rememberAttempt();reloading=true;try{sessionStorage.removeItem('altin-pro-auto-screen');if(active()&&screen==='appointments')sessionStorage.setItem('altin-pro-auto-screen','appointments')}catch{}location.reload()}}
 async function check(force=false){if(document.hidden||checking||(!force&&Date.now()-lastCheck<55000))return;checking=true;lastCheck=Date.now();try{
  const url=new URL('index.html',location.href);const head=await fetch(url,{method:'HEAD',cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(7000)});if(!head.ok)return;const tag=head.headers.get('etag')||head.headers.get('last-modified')||'';if(tag&&tag===validator){maybeReload();return}
  const r=await fetch(url,{cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(10000)});if(!r.ok)return;const doc=new DOMParser().parseFromString(await r.text(),'text/html');if(doc.documentElement.dataset.app!=='pro'||!doc.querySelector('meta[name=pro-release]'))return;
