@@ -22,7 +22,7 @@
     
     
     <meta name="description" content="Altin Beauty Pro – private management">
-<meta name="pro-release" content="20261209-silent-auto-v12">
+<meta name="pro-release" content="20261209-calendar-ready-v13">
     <style>
     /* Critical first-paint shell, independent of external styles and scripts. */
     /* Permit normal one-finger scrolling without pinch-to-zoom. */
@@ -1448,7 +1448,7 @@ function install(){
  if(!panel||!table||!container)return;
  const legacy=table.closest('.overflow-x-auto');if(!legacy)return;
  const root=document.createElement('div');root.id='pro-calendar-root';root.hidden=true;legacy.classList.add('pro-calendar-legacy');legacy.before(root);
- let mode='week',selected=todayKey(),sessionOpen=false,loaded=false,openId=null;
+ let mode='week',selected=todayKey(),sessionOpen=false,openId=null;
  function el(tag,cls,content){const e=document.createElement(tag);if(cls)e.className=cls;if(content!==undefined)e.textContent=content;return e}
  function btn(cls,text,action){const b=el('button',cls,text);b.type='button';b.addEventListener('click',action);return b}
 
@@ -1561,7 +1561,7 @@ function decorateLegacy(){
 }
  function render(){
   const active=currentView==='admin'&&!panel.hidden&&!panel.classList.contains('hidden');
-  if(!active){if(editDialog?.open)editDialog.close();root.replaceChildren();root.hidden=true;legacy.hidden=false;sessionOpen=false;loaded=false;openId=null;return}
+  if(!active){if(editDialog?.open)editDialog.close();root.replaceChildren();root.hidden=true;legacy.hidden=false;sessionOpen=false;openId=null;return}
   if(!sessionOpen){sessionOpen=true;selected=todayKey();mode='week';openId=null}
   if(panel.dataset.screen!=='appointments')return;
   const lng=document.documentElement.lang, w=labels[lng]||labels.tr, locale=locales[lng]||locales.tr;
@@ -1591,7 +1591,8 @@ function decorateLegacy(){
   const dateInfo=el('div','pc-agenda-title'),title=el('strong','',fmt(selected,{weekday:'long',day:'numeric',month:'long'})),counter=el('span','pc-agenda-count',w.count(appointments.length));dateInfo.setAttribute('aria-live','polite');dateInfo.append(title,counter);
   const dateActions=el('div','pc-agenda-actions'),dayPrev=navArrow('pc-day-nav',w.previousDay,()=>selectDate(shift(selected,-1)),rtl),dayNext=navArrow('pc-day-nav',w.nextDay,()=>selectDate(shift(selected,1)),!rtl),reset=btn('pc-today',w.today,()=>selectDate(todayKey()));dateActions.append(dayPrev,reset,dayNext);agendaHead.append(dateInfo,dateActions);root.append(agendaHead);
   const agenda=el('div','pc-agenda');agenda.setAttribute('aria-label',w.agenda);
-  if(!loaded||appointments.length===0)agenda.append(el('p','pc-empty',loaded?w.empty:w.loading));
+  // The shared dashboard loads before the mobile panel becomes visible. Its authenticated readiness is authoritative.
+  if(appointments.length===0)agenda.append(el('p','pc-empty',proDashboardLoaded?w.empty:w.loading));
   for(const a of appointments){
    const status=a.attendanceResponse==='attending'||a.attendanceResponse==='declined'?a.attendanceResponse:a.whatsappConsent===false?'disabled':'pending';
    const card=el('details','pc-booking');card.dataset.status=status;card.open=openId===a.id;
@@ -1607,7 +1608,7 @@ function decorateLegacy(){
   const reminderInfo=el('details','pc-reminder-note'),reminderTitle=el('summary','',({tr:'Otomatik hatırlatma bilgisi',en:'Automatic reminder information',he:'מידע על תזכורות אוטומטיות'}[lng]||'Reminder information')),reminderText=el('p','',document.getElementById('auto-reminder-label')?.textContent||'');reminderInfo.append(reminderTitle,reminderText);root.append(reminderInfo);
  }
  function safeRender(){try{render()}catch(e){console.error('Calendar display fallback',e);root.hidden=true;root.replaceChildren();legacy.hidden=false}}
- const observer=new MutationObserver(()=>{if(currentView==='admin'&&table.children.length)loaded=true;safeRender()});observer.observe(table,{childList:true});
+ const observer=new MutationObserver(safeRender);observer.observe(table,{childList:true});
  new MutationObserver(safeRender).observe(panel,{attributes:true,attributeFilter:['hidden','class','data-screen']});
  new MutationObserver(safeRender).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  safeRender();
