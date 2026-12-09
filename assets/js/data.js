@@ -186,6 +186,7 @@
       const { data, error } = await this.sb.rpc('book_appointment', { p: {
         customer_name: a.customerName, phone: a.phone, email: a.email, service_id: a.serviceId, service_ids: a.serviceIds || [a.serviceId], electrolysis_regions: a.electrolysisRegions || 1,
         service_name: a.serviceName, price: a.price, date: a.date, time: a.time, note: a.note,
+        ...(a.expectedDuration!=null?{expected_duration:a.expectedDuration,expected_base_price:a.price}:{}),
         consent_marketing: !!a.consentMarketing, whatsapp_consent: a.whatsappConsent === true, lang: a.lang
       } });
       if (error) {
