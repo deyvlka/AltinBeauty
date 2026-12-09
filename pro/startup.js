@@ -13,17 +13,22 @@
      // Capture the settings error immediately even if the user has no valid session.
      const schedule=Promise.resolve().then(()=>DB.getSettings()).then(value=>({value}),()=>({failed:true}));
      if(!(await DB.isAdmin())||epoch!==adminEpoch){proLock();return;}
+     // Start private reads only after the server confirms the administrator role.
+     // Overlap remaining settings work and dashboard authorization; never persist private data.
+     const initialData=proInitialDashboardRead();
      const result=await schedule;
      if(epoch!==adminEpoch){proLock();return;}
      if(result.failed){proLock();showToast(t('pro.connectionError'),'error');return;}
      settings=result.value;settingsReady=true;
-     currentView='admin';closeLoginModal();
+     currentView='admin';closeLoginModal();setProStatsLoading();
      const panel=document.getElementById('admin-view');
      panel.hidden=false;panel.classList.remove('hidden');
-     // The secure session and settings are ready; show the shell immediately.
-     // Dashboard and private screen data finish independently under existing RLS.
-     complete();window.ProFast?.warm();
-     await renderAdminDashboard();
+     // Prioritize dashboard statistics over secondary-screen prefetches.
+     // A short bounded grace period avoids flashing placeholders on fast connections.
+     const dashboard=renderAdminDashboard({initialData});
+     await Promise.race([dashboard,new Promise(resolve=>setTimeout(resolve,200))]);
+     complete();
+     await dashboard;
    }finally{complete();}
  };
  const connection=document.getElementById('pro-connection');
