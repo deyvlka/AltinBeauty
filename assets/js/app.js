@@ -226,10 +226,14 @@ async function switchMainTab(tab) {
     if(PRO_MODE){
         if(tab!=='admin'||!proReady||DB.mode!=='supabase'||!(await DB.isAdmin())){proLock();return;}
         const epoch=adminEpoch;
-        try{settings=await DB.getSettings();settingsReady=true;}catch{proLock();showToast(t('pro.connectionError'),'error');return;}
-        if(epoch!==adminEpoch||!(await DB.isAdmin())){proLock();return;}
-        currentView='admin';closeLoginModal();setProStatsLoading();const panel=document.getElementById('admin-view');panel.hidden=false;panel.classList.remove('hidden');
-        await renderAdminDashboard();return;
+        const initialData=proInitialDashboardRead();
+        try{settings=await DB.getSettings();settingsReady=true;}catch{if(epoch===adminEpoch){proLock();showToast(t('pro.connectionError'),'error');}return;}
+        if(epoch!==adminEpoch)return;
+        currentView='admin';
+        await renderAdminDashboard({initialData});
+        if(epoch!==adminEpoch||currentView!=='admin')return;
+        if(!proDashboardLoaded){proLock();return;}
+        closeLoginModal();const panel=document.getElementById('admin-view');panel.hidden=false;panel.classList.remove('hidden');return;
     }
     if (tab === 'admin' && !(await DB.isAdmin())) { openLoginModal(); return; }
     if (tab === 'customer' && currentView === 'admin') clearAdminData();
@@ -996,7 +1000,7 @@ async function renderAdminDashboard(options={}) {
         const [appointments, customers, orders, liveSettings] = initial?initial.value:await Promise.all([DB.getAppointments(), DB.getCustomers(), DB.getOrders(),background?DB.getSettings().catch(()=>null):Promise.resolve(null)]);
         if (generation !== adminRenderGeneration || currentView !== 'admin'||epoch!==adminEpoch||(background&&window.ProLive&&!window.ProLive.safeData())) return;
         if(PRO_MODE&&window.ProFast&&proDashboardLoaded){if(JSON.stringify(adminData.customers)!==JSON.stringify(customers))window.ProFast.invalidate('packages');if(JSON.stringify(adminData.appointments)!==JSON.stringify(appointments)){window.ProFast.invalidate('finance:day:');window.ProFast.invalidate('profile:');}}
-        adminData = { appointments, customers, orders };if(liveSettings)settings=liveSettings;if(PRO_MODE)proDashboardLoaded=true;
+        adminData = { appointments, customers, orders };if(liveSettings)settings=liveSettings;
     } catch (e) {
         if (generation !== adminRenderGeneration || currentView !== 'admin') return;
         if(background)return;
@@ -1007,13 +1011,15 @@ async function renderAdminDashboard(options={}) {
 
     // Stats
     const optedIn = customers.filter(c => c.consentMarketing).length;
-    document.getElementById('stat-appointments').textContent = appointments.length;
-    document.getElementById('stat-customers').textContent = customers.length;
-    document.getElementById('stat-customers-sub').textContent = t('stat.customersSub', { n: optedIn });
-    document.getElementById('stat-orders').textContent = orders.filter(o=>o.status!=='cancelled').length;
-    const revenue = appointments.reduce((s, a) => s + (a.price || 0), 0) + orders.filter(o=>o.status!=='cancelled').reduce((s, o) => s + (o.total || 0), 0);
-    document.getElementById('stat-revenue').textContent = money(revenue);
-    if(PRO_MODE){const root=document.getElementById('pro-stats');root?.classList.remove('pro-stats-loading');root?.removeAttribute('aria-busy');}
+    const activeOrders=orders.filter(o=>o.status!=='cancelled');
+    const writeStat=(id,value)=>{const node=document.getElementById(id),next=String(value);if(node.textContent!==next)node.textContent=next;};
+    writeStat('stat-appointments',appointments.length);
+    writeStat('stat-customers',customers.length);
+    writeStat('stat-customers-sub',t('stat.customersSub', { n: optedIn }));
+    writeStat('stat-orders',activeOrders.length);
+    const revenue = appointments.reduce((s, a) => s + (a.price || 0), 0) + activeOrders.reduce((s, o) => s + (o.total || 0), 0);
+    writeStat('stat-revenue',money(revenue));
+    if(PRO_MODE){proDashboardLoaded=true;const root=document.getElementById('pro-stats');root?.classList.remove('pro-stats-loading');root?.removeAttribute('aria-busy');}
 
     const paintChanged=(key,value)=>{if(!PRO_MODE)return true;const sig=lang+'|'+JSON.stringify(value);if(proDashboardPaintKeys[key]===sig)return false;proDashboardPaintKeys[key]=sig;return true};
     // Appointments table
