@@ -211,7 +211,7 @@ window.handleProProduct=async function(e){
    if(result.error||!result.data)throw result.error||Error('unconfirmed');
   }
   if(!same())return;
-  draft=null;resetPhoto();form.reset();productSay('saved');showToast(words().saved);
+  draft=null;resetPhoto();form.reset();window.ProLive?.markClean('products');productSay('saved');showToast(words().saved);
  }catch(err){if(same())productSay(err?.message==='auth'?'auth':'retry');}
  finally{if(epoch===adminEpoch){saving=false;setControls();}}
 };
