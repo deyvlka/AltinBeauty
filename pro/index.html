@@ -813,6 +813,48 @@ html[data-app=pro] #pro-blocks-card{padding:14px!important;margin-bottom:12px;bo
 #pro-delete-customer-dialog .pd-danger{background:#a32638;color:#fff}
 #pro-delete-customer-dialog button:disabled{opacity:.5}
 </style>
+<style id="pro-calendar-comfort-v2">
+html[data-app=pro] #admin-view[data-screen=appointments] #pro-appointment-list{padding:10px!important}
+#pro-calendar-root{gap:12px!important}
+#pro-calendar-root .pc-modes button{font-size:13px;min-height:48px;touch-action:manipulation}
+#pro-calendar-root .pc-head{gap:7px}
+#pro-calendar-root .pc-nav{display:grid;place-items:center;flex:0 0 48px;min-height:53px;border:1px solid #ddc9ae;background:#f4e8d8;border-radius:14px;color:#775131;touch-action:manipulation}
+#pro-calendar-root .pc-date-heading{display:grid;gap:4px;justify-items:center;flex:1;min-width:0;text-align:center}
+#pro-calendar-root .pc-date-heading strong{font-size:16px;line-height:1.35}
+#pro-calendar-root .pc-jump{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:5px 12px;border:1px solid #dfd0ba;border-radius:10px;background:#fffaf2;color:#775131;font-size:12px;font-weight:700;cursor:pointer;overflow:hidden}
+#pro-calendar-root .pc-jump:focus-within{outline:2px solid #a17b50;outline-offset:2px}
+#pro-calendar-root .pc-date-input{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-width:0;margin:0;padding:0;cursor:pointer;font-size:16px}
+#pro-calendar-root .pc-date-input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;cursor:pointer}
+#pro-calendar-root .pc-days{gap:4px}
+#pro-calendar-root .pc-weekday{font-size:11px;font-weight:750;white-space:nowrap}
+#pro-calendar-root .pc-day{min-height:61px!important;border:1px solid #e6d8c6;border-radius:11px;background:#f7f0e6;gap:4px;font-size:17px;font-weight:800;padding:5px 0;touch-action:manipulation}
+#pro-calendar-root .pc-days[data-mode=month] .pc-day{min-height:55px!important}
+#pro-calendar-root .pc-day[data-outside=true]{background:#faf7f2;color:#8d8275}
+#pro-calendar-root .pc-day[aria-current=date]{border:2px solid #b8956d}
+#pro-calendar-root .pc-day[aria-pressed=true]{background:#795735;color:white;border-color:#795735;box-shadow:0 3px 8px #79573535}
+#pro-calendar-root .pc-day-count{font-size:11px;min-width:18px;padding:2px 4px;line-height:1.1}
+#pro-calendar-root .pc-agenda-head{padding-top:13px;gap:7px;align-items:center;flex-wrap:wrap}
+#pro-calendar-root .pc-agenda-title{flex:1;min-width:120px;display:grid;gap:3px}
+#pro-calendar-root .pc-agenda-title strong{font-size:17px;font-weight:800;line-height:1.3}
+#pro-calendar-root .pc-agenda-count{font-size:12px;color:#775131;font-weight:700}
+#pro-calendar-root .pc-agenda-actions{display:flex;gap:4px;align-items:center;margin-inline-start:auto}
+#pro-calendar-root .pc-day-nav{display:grid;place-items:center;width:40px;min-height:44px;background:#f4e8d8;border:1px solid #dfd0ba;color:#775131;border-radius:10px;touch-action:manipulation}
+#pro-calendar-root .pc-today{min-height:44px;font-size:13px;padding:5px 9px;touch-action:manipulation}
+#pro-calendar-root .pc-agenda{gap:10px}
+#pro-calendar-root .pc-booking{border-color:#dfd1be;border-radius:16px;box-shadow:0 3px 10px #352b250c}
+#pro-calendar-root .pc-booking summary{grid-template-columns:59px 4px minmax(0,1fr) 14px;min-height:87px;padding:12px 10px;gap:8px;touch-action:manipulation}
+#pro-calendar-root .pc-time{font-size:20px;font-weight:800;letter-spacing:-.6px;color:#352b25;gap:3px}
+#pro-calendar-root .pc-duration{font-size:12px;color:#695747}
+#pro-calendar-root .pc-booking-info{gap:4px}
+#pro-calendar-root .pc-name{font-size:18px;font-weight:750;line-height:1.3}
+#pro-calendar-root .pc-service{font-size:14px;line-height:1.4;color:#53473c}
+#pro-calendar-root .pc-status{font-size:12px;font-weight:650;line-height:1.4}
+#pro-calendar-root .pc-details{font-size:14px;line-height:1.5}
+#pro-calendar-root .pc-actions button{font-size:14px;min-height:48px}
+#pro-calendar-root .pc-booking[open] .pc-chevron{transform:rotate(90deg)}
+html[dir=rtl] #pro-calendar-root .pc-booking[open] .pc-chevron{transform:rotate(-90deg)}
+@media(max-width:360px){#pro-calendar-root .pc-days{gap:3px}#pro-calendar-root .pc-day{font-size:16px;min-height:59px!important}#pro-calendar-root .pc-nav{flex-basis:44px}#pro-calendar-root .pc-booking summary{grid-template-columns:55px 3px minmax(0,1fr) 12px;padding:10px 7px;gap:6px}#pro-calendar-root .pc-name{font-size:17px}#pro-calendar-root .pc-time{font-size:19px}#pro-calendar-root .pc-service{font-size:14px}}
+</style>
 </head>
 <body class="min-h-screen flex flex-col antialiased">
 <div id="pro-startup" role="status" aria-live="polite">
@@ -1223,9 +1265,9 @@ html[data-app=pro] #pro-blocks-card{padding:14px!important;margin-bottom:12px;bo
 (function(){
 'use strict';
 const labels={
-tr:{day:'Gün',week:'Hafta',month:'Ay',list:'Liste',today:'Bugün',prev:'Önceki',next:'Sonraki',empty:'Bu gün için kayıtlı randevu yok.',loading:'Randevular yükleniyor…',count:n=>n+' randevu',agenda:'Günlük program',details:'Randevu detayları',phone:'Telefon',price:'Fiyat',note:'Not',refresh:'Yenile'},
-en:{day:'Day',week:'Week',month:'Month',list:'List',today:'Today',prev:'Previous',next:'Next',empty:'No appointments recorded for this day.',loading:'Loading appointments…',count:n=>n+' appointments',agenda:'Daily schedule',details:'Appointment details',phone:'Phone',price:'Price',note:'Note',refresh:'Refresh'},
-he:{day:'יום',week:'שבוע',month:'חודש',list:'רשימה',today:'היום',prev:'הקודם',next:'הבא',empty:'אין תורים רשומים ליום זה.',loading:'טוען תורים…',count:n=>n+' תורים',agenda:'תורים ליום',details:'פרטי תור',phone:'טלפון',price:'מחיר',note:'הערה',refresh:'רענון'}
+tr:{day:'Gün',week:'Hafta',month:'Ay',list:'Liste',today:'Bugün',prev:'Önceki',next:'Sonraki',empty:'Bu gün için kayıtlı randevu yok.',loading:'Randevular yükleniyor…',count:n=>n+' randevu',agenda:'Günlük program',details:'Randevu detayları',phone:'Telefon',price:'Fiyat',note:'Not',refresh:'Yenile',jump:'Tarihe git',pick:'Tarih seç',previousDay:'Önceki gün',nextDay:'Sonraki gün'},
+en:{day:'Day',week:'Week',month:'Month',list:'List',today:'Today',prev:'Previous',next:'Next',empty:'No appointments recorded for this day.',loading:'Loading appointments…',count:n=>n+' appointments',agenda:'Daily schedule',details:'Appointment details',phone:'Phone',price:'Price',note:'Note',refresh:'Refresh',jump:'Go to date',pick:'Choose date',previousDay:'Previous day',nextDay:'Next day'},
+he:{day:'יום',week:'שבוע',month:'חודש',list:'רשימה',today:'היום',prev:'הקודם',next:'הבא',empty:'אין תורים רשומים ליום זה.',loading:'טוען תורים…',count:n=>n+' תורים',agenda:'תורים ליום',details:'פרטי תור',phone:'טלפון',price:'מחיר',note:'הערה',refresh:'רענון',jump:'מעבר לתאריך',pick:'בחירת תאריך',previousDay:'היום הקודם',nextDay:'היום הבא'}
 };
 const locales={tr:'tr-TR',en:'en-GB',he:'he-IL'};
 function dateKey(d){return d.toISOString().slice(0,10)}
@@ -1366,21 +1408,24 @@ function decorateLegacy(){
   for(const m of ['day','week','month','list']){const b=btn('',w[m],()=>{mode=m;openId=null;render()});b.setAttribute('aria-pressed',String(mode===m));modes.append(b)}const toolbar=el('div','pc-toolbar'),refresh=btn('pc-refresh','↻',()=>{void renderAdminDashboard()});refresh.setAttribute('aria-label',w.refresh);toolbar.append(modes,refresh);root.append(toolbar);
   if(mode==='list'){decorateLegacy();return;}
   const head=el('div','pc-head'),rtl=lng==='he';
-  const move=n=>{selected=mode==='month'?monthShift(selected,n):shift(selected,n*(mode==='week'?7:1));openId=null;render()};
-  const prev=btn('',rtl?'›':'‹',()=>move(-1)),next=btn('',rtl?'‹':'›',()=>move(1));prev.setAttribute('aria-label',w.prev);next.setAttribute('aria-label',w.next);
-  head.append(prev,el('strong','',fmt(selected,mode==='day'?{day:'numeric',month:'long',year:'numeric'}:{month:'long',year:'numeric'})),next);root.append(head);
-  if(mode!=='day'){
-   const grid=el('div','pc-days'),days=cells(selected,mode),start=weekStart(selected);
-   for(let i=0;i<7;i++)grid.append(el('div','pc-weekday',fmt(shift(start,i),{weekday:'short'})));
-   for(const key of days){
-    const count=(group.get(key)||[]).length,b=btn('pc-day',String(Number(key.slice(-2))),()=>{selected=key;openId=null;render()});
-    b.setAttribute('aria-pressed',String(key===selected));b.setAttribute('aria-label',fmt(key,{weekday:'long',day:'numeric',month:'long'})+', '+w.count(count));if(key===today)b.setAttribute('aria-current','date');if(mode==='month'&&key.slice(0,7)!==selected.slice(0,7))b.dataset.outside='true';
-    const dot=el('span','pc-day-count',count?String(count):'0');dot.dataset.empty=String(!count);dot.setAttribute('aria-hidden','true');b.append(dot);grid.append(b)
-   }root.append(grid)
-  }
+  function selectDate(key,focusKey=null){if(!/^\d{4}-\d{2}-\d{2}$/.test(key)||!Number.isFinite(Date.parse(key+'T12:00:00Z')))return;selected=key;openId=null;render();if(focusKey)root.querySelector('[data-date="'+focusKey+'"]')?.focus({preventScroll:true})}
+  const move=n=>selectDate(mode==='month'?monthShift(selected,n):shift(selected,n*(mode==='week'?7:1)));
+  function navArrow(cls,label,fn,pointsRight){const b=btn(cls,'',fn),svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS('http://www.w3.org/2000/svg','path');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('width','22');svg.setAttribute('height','22');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','2.2');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');p.setAttribute('d',pointsRight?'M9 5 L16 12 L9 19':'M15 5 L8 12 L15 19');svg.append(p);b.append(svg);b.setAttribute('aria-label',label);return b}
+  const prev=navArrow('pc-nav',w.prev,()=>move(-1),rtl),next=navArrow('pc-nav',w.next,()=>move(1),!rtl);
+  const heading=el('div','pc-date-heading'),month=el('strong','',fmt(selected,mode==='day'?{day:'numeric',month:'long',year:'numeric'}:{month:'long',year:'numeric'}));
+  if(mode==='week'){const first=weekStart(selected),last=shift(first,6);month.textContent=fmt(first,{day:'numeric',month:'short'})+' – '+fmt(last,{day:'numeric',month:'short',year:'numeric'})}
+  const jump=el('label','pc-jump'),jumpIcon=el('i','fa-regular fa-calendar');jumpIcon.setAttribute('aria-hidden','true');const jumpText=el('span','',w.jump),picker=el('input','pc-date-input');picker.type='date';picker.value=selected;picker.min='1900-01-01';picker.max='2199-12-31';picker.setAttribute('aria-label',w.pick);picker.addEventListener('change',()=>{if(picker.value)selectDate(picker.value)});jump.append(jumpIcon,jumpText,picker);heading.append(month,jump);head.append(prev,heading,next);root.append(head);
+  const grid=el('div','pc-days'),days=cells(selected,mode==='day'?'week':mode),start=weekStart(selected);grid.dataset.mode=mode;
+  for(let i=0;i<7;i++)grid.append(el('div','pc-weekday',fmt(shift(start,i),{weekday:'short'})));
+  for(const key of days){
+   const count=(group.get(key)||[]).length,b=btn('pc-day','',()=>selectDate(key,key));
+   b.dataset.date=key;b.append(el('span','pc-day-number',String(Number(key.slice(-2)))));
+   b.setAttribute('aria-pressed',String(key===selected));b.setAttribute('aria-label',fmt(key,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+', '+w.count(count));if(key===today)b.setAttribute('aria-current','date');if(mode==='month'&&key.slice(0,7)!==selected.slice(0,7))b.dataset.outside='true';
+   const dot=el('span','pc-day-count',count?String(count):'0');dot.dataset.empty=String(!count);dot.setAttribute('aria-hidden','true');b.append(dot);grid.append(b)
+  }root.append(grid);
   const appointments=group.get(selected)||[],agendaHead=el('div','pc-agenda-head');
-  const title=el('strong','',fmt(selected,{weekday:'long',day:'numeric',month:'long'})+' · '+w.count(appointments.length));
-  const reset=btn('pc-today',w.today,()=>{selected=todayKey();openId=null;render()});agendaHead.append(title,reset);root.append(agendaHead);
+  const dateInfo=el('div','pc-agenda-title'),title=el('strong','',fmt(selected,{weekday:'long',day:'numeric',month:'long'})),counter=el('span','pc-agenda-count',w.count(appointments.length));dateInfo.setAttribute('aria-live','polite');dateInfo.append(title,counter);
+  const dateActions=el('div','pc-agenda-actions'),dayPrev=navArrow('pc-day-nav',w.previousDay,()=>selectDate(shift(selected,-1)),rtl),dayNext=navArrow('pc-day-nav',w.nextDay,()=>selectDate(shift(selected,1)),!rtl),reset=btn('pc-today',w.today,()=>selectDate(todayKey()));dateActions.append(dayPrev,reset,dayNext);agendaHead.append(dateInfo,dateActions);root.append(agendaHead);
   const agenda=el('div','pc-agenda');agenda.setAttribute('aria-label',w.agenda);
   if(!loaded||appointments.length===0)agenda.append(el('p','pc-empty',loaded?w.empty:w.loading));
   for(const a of appointments){
@@ -1388,7 +1433,7 @@ function decorateLegacy(){
    const card=el('details','pc-booking');card.dataset.status=status;card.open=openId===a.id;
    const sum=el('summary',''),info=el('div','pc-booking-info'),svc=serviceById(a.serviceId),service=(a.serviceIds?.length>1||a.serviceId==='electrolysis')?a.serviceName:svc?L(svc.name):a.serviceName;
    info.append(el('strong','pc-name',a.customerName),el('span','pc-service',service||''),el('span','pc-status',t('attendance.'+status)));
-   const arrow=el('span','pc-chevron',rtl?'‹':'›');arrow.setAttribute('aria-hidden','true');
+   const arrow=el('span','pc-chevron');arrow.setAttribute('aria-hidden','true');const ai=el('i',rtl?'fa-solid fa-chevron-left':'fa-solid fa-chevron-right');arrow.append(ai);
    const timeBox=el('span','pc-time',String(a.time).slice(0,5));if(a.durationMinutes>0)timeBox.append(el('span','pc-duration',a.durationMinutes+' '+({tr:'dk',en:'min',he:'דק׳'}[lng]||'min')));sum.append(timeBox,el('span','pc-accent'),info,arrow);card.append(sum);
    card.addEventListener('toggle',()=>{if(card.open){openId=a.id;for(const other of agenda.querySelectorAll('details[open]'))if(other!==card)other.open=false}else if(openId===a.id)openId=null});
    const detail=el('div','pc-details');if(a.phone)detail.append(el('p','',w.phone+': '+a.phone));if(a.price!=null)detail.append(el('p','',w.price+': '+money(a.price)));if(a.note)detail.append(el('p','',w.note+': '+a.note));
