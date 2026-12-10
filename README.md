@@ -14,7 +14,7 @@ assets/js/i18n.js           כל הטקסטים ב-3 שפות | all UI text (he/
 assets/js/data.js           שמירת נתונים (דמו / Supabase) | storage layer
 assets/js/notify.js         וואטסאפ + מייל | notifications
 assets/js/app.js            לוגיקה | app logic
-supabase/schema.sql         מסד נתונים | database
+supabase/schema.sql         retired bootstrap (do not execute)
 content/BUSINESS-DETAILS.md מה צריך לאסוף מהלקוחה | info to collect
 content/images/             תמונות | images
 docs/INTEGRATIONS.md        חיבור Supabase, וואטסאפ, מייל | integration guide
@@ -30,6 +30,6 @@ npx serve .
 
 ## שלבים לעלייה לאוויר | Go-live steps
 1. למלא את `content/BUSINESS-DETAILS.md` ולעדכן את `assets/js/config.js`.
-2. לחבר Supabase, וואטסאפ ומייל לפי `docs/INTEGRATIONS.md`.
+2. Historical integration guide: `docs/INTEGRATIONS.md` (not a current setup procedure). See `docs/SECURITY.md`.
 3. להעלות ל-GitHub ולפרסם לפי `docs/DEPLOY.md`.
 4. להוסיף מדיניות פרטיות, הצהרת נגישות ומדיניות ביטולים.

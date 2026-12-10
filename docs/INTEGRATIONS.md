@@ -1,3 +1,6 @@
+<!-- Historical guide; do not execute legacy setup instructions. -->
+> **Archived setup guide — do not follow as a live deployment procedure.** The current production schema, access policies, and WhatsApp automation are managed via reviewed Supabase migrations and Edge Functions. Never rerun the retired bootstrap or expose a service-role key. See [security and maintenance](SECURITY.md).
+
 # חיבורים: יומן משותף, וואטסאפ ומייל | Integrations
 
 בלי חיבורים האתר רץ ב**מצב דמו**: הכל עובד, אבל הנתונים נשמרים רק בדפדפן של מי שגולש, והודעות לא נשלחות באמת.
@@ -14,7 +17,7 @@
 ## 1. Supabase: יומן משותף + כניסת מנהלת
 
 1. פותחים פרויקט ב-[supabase.com](https://supabase.com) (אזור Frankfurt).
-2. SQL Editor ← New query ← מדביקים את כל `supabase/schema.sql` ← Run.
+2. Retired: do not execute `supabase/schema.sql`. Use a verified schema export and reviewed migrations.
 3. Authentication ← Providers ← Email ← מכבים את **Allow new users to sign up**.
 4. Authentication ← Users ← Add user ← מייל וסיסמה של הקוסמטיקאית.
 5. Project Settings ← API ← מעתיקים ל-config:
